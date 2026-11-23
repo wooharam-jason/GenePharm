@@ -4,7 +4,7 @@ Dokumen ini memuat peta jalan (*roadmap*) dan pembagian tugas bertahap (*step-by
 
 ---
 
-## 📌 Status Pelacakan Proyek (Project Tracker)
+## 📌 Status Pelacakan Proyek (Project Tracker) — 100% Selesai
 
 - [x] **Fase 0: Setup & Initial Push** *(Selesai)*
   - [x] Simpan kode terbaru ke `index.html`
@@ -12,20 +12,26 @@ Dokumen ini memuat peta jalan (*roadmap*) dan pembagian tugas bertahap (*step-by
   - [x] Inisialisasi Git & hubungkan ke GitHub `wooharam-jason/GenePharm`
   - [x] Push commit perdana ke branch `main`
 - [x] **Fase 1: State Management & Data Persistence (`localStorage`)** *(Selesai)*
-  - [x] **Tugas 1.1: Sinkronisasi Otomatis `localStorage`**
-  - [x] **Tugas 1.2: Tombol Reset ke Standar Klinis**
+  - [x] **Tugas 1.1: Sinkronisasi Otomatis `localStorage`** (`genepharm_master_db_v2`)
+  - [x] **Tugas 1.2: Tombol Reset ke Standar Klinis** (7 Penyakit Acuan CPIC)
   - [x] **Tugas 1.3: Ekspor & Impor Database (JSON Backup)**
 - [x] **Fase 2: Peningkatan Engine Kanvas Struktur Kimia 2D Skeletal** *(Selesai)*
-  - [x] **Tugas 2.1: Implementasi Struktur 2D Olaparib**
-  - [x] **Tugas 2.2: Implementasi Struktur 2D Ivacaftor (Kalydeco)**
-  - [x] **Tugas 2.3: Implementasi Struktur 2D Simvastatin**
-  - [x] **Tugas 2.4: Implementasi Struktur 2D Abacavir**
+  - [x] **Tugas 2.1: Implementasi Struktur 2D Olaparib** (Phthalazinone + Piperazine + Cyclopropane)
+  - [x] **Tugas 2.2: Implementasi Struktur 2D Ivacaftor (Kalydeco)** (Quinolone + Di-tert-butylphenol)
+  - [x] **Tugas 2.3: Implementasi Struktur 2D Simvastatin** (Decalin + Ester Dimethylbutyrate + Lakton)
+  - [x] **Tugas 2.4: Implementasi Struktur 2D Abacavir** (Purine Diaminopurine + Cyclopentenyl)
 - [x] **Fase 3: Peningkatan UI/UX & Modal Input Kustom** *(Selesai)*
-  - [x] **Tugas 3.1: Template Input Cepat (*Preset Templates*) pada Modal**
-  - [x] **Tugas 3.2: Sistem Notifikasi Toast Interaktif**
-  - [x] **Tugas 3.3: Shortcut Keyboard & Indikator Pencarian Cerdas**
+  - [x] **Tugas 3.1: Template Input Cepat (*Preset Templates*) pada Modal** (SSRI, Allopurinol, Irinotecan)
+  - [x] **Tugas 3.2: Sistem Notifikasi Toast Interaktif** (Success, Error, Info)
+  - [x] **Tugas 3.3: Shortcut Keyboard & Indikator Pencarian Cerdas** (ESC, Debounce 120ms, Clear Button)
 - [x] **Fase 4: Penguatan Format Laporan (*Clinical Dossier Print Engine*)** *(Selesai)*
-  - [x] **Tugas 4.1: Styling Cetak `@media print` A4 Formal**
+  - [x] **Tugas 4.1: Styling Cetak `@media print` A4 Formal** (Kop resmi real-time, zero-clutter web navigation, tanda tangan & disclaimer etis)
+- [x] **Fase 5: Pengujian, Validasi Klinis, UI Modern & Custom Skill** *(Selesai)*
+  - [x] **Tugas 5.1: Audit Bebas Asteris Alel Klinis** (0 raw asterisks, format standar `Alel 1`, `Alel 2`, dll.)
+  - [x] **Tugas 5.2: Uji Responsivitas Multi-Perangkat** (Mobile <640px, Tablet, Desktop 12-kolom)
+  - [x] **Tugas 5.3: Validasi Sintaks JavaScript & Konsistensi State** (0 runtime console error)
+  - [x] **Tugas 5.4: Custom Skill Spesialis Farmakogenomik** (`.agent/skills/pharmacogenomics-specialist/SKILL.md`)
+  - [x] **Tugas 5.5: Perombakan UI Modern & Pengayaan Farmakologi Klinis** (MoA mendalam, matriks fenotipe, interaksi obat & pemantauan TDM)
 
 ---
 
@@ -33,31 +39,29 @@ Dokumen ini memuat peta jalan (*roadmap*) dan pembagian tugas bertahap (*step-by
 *Tujuan: Memastikan data penyakit kustom yang ditambahkan oleh pengguna tidak hilang saat halaman di-refresh, serta mendukung pencadangan data.*
 
 - [x] **Tugas 1.1: Sinkronisasi Otomatis `localStorage`** *(Selesai)*
-  - Buat konstanta key storage: `genepharm_master_db_v2`.
-  - Buat fungsi `loadDatabase()` yang mengecek `localStorage` terlebih dahulu; jika kosong, inisialisasi dengan `masterDiseases` bawaan.
-  - Buat fungsi `saveDatabase()` yang menyimpan array data ke `localStorage` setiap kali ada penambahan atau perubahan data.
+  - Konstanta key storage: `genepharm_master_db_v2`.
+  - Fungsi `initDatabase()` memuat data tersimpan atau menginisialisasi dengan `DEFAULT_CPIC_DISEASES`.
+  - Fungsi `saveDatabase()` otomatis menyimpan perubahan array saat penambahan penyakit baru.
 - [x] **Tugas 1.2: Tombol Reset ke Standar Klinis** *(Selesai)*
-  - Sediakan opsi tombol pada UI/header untuk mengembalikan database ke 7 penyakit standar acuan CPIC awal.
-  - Tambahkan dialog konfirmasi pengamanan sebelum reset dijalankan.
+  - Tombol "Reset Standar" pada header dengan dialog konfirmasi pengamanan sebelum reset dijalankan.
 - [x] **Tugas 1.3: Ekspor & Impor Database (JSON Backup)** *(Selesai)*
-  - Implementasikan tombol "Ekspor Database (JSON)" untuk mengunduh seluruh data dalam format `.json`.
-  - Implementasikan file picker "Impor Database (JSON)" dengan validasi skema data agar pengguna dapat memulihkan database dari file JSON.
+  - Tombol "Ekspor JSON" menghasilkan file `GenePharm_Database_YYYY-MM-DD.json`.
+  - File picker "Impor JSON" membaca dan memvalidasi skema data serta merender ulang katalog secara instan.
 
 ---
 
 ## 🧪 Fase 2: Peningkatan Engine Kanvas Struktur Kimia 2D Skeletal
-*Tujuan: Memberikan visualisasi rumus rangka 2D spesifik khas farmakope untuk seluruh 7 obat bawaan tanpa mengandalkan representasi generik.*
+*Tujuan: Memberikan visualisasi rumus rangka 2D spesifik khas farmakope untuk seluruh obat bawaan tanpa mengandalkan representasi generik.*
 
 - [x] **Tugas 2.1: Implementasi Struktur 2D Olaparib** *(Selesai)*
-  - Gambar cincin bisiklik *phthalazinone* dengan substituen fluorobenzyl dan piperazine-cyclopropanecarbonyl.
-  - Beri pewarnaan atom hetero: Nitrogen ($N$ cyan), Oksigen ($O$ merah), Fluorin ($F$ hijau).
+  - Kerangka bisiklik *phthalazinone* dengan substituen *fluorobenzyl* dan *piperazine-cyclopropanecarbonyl*.
+  - Pewarnaan atom hetero: Nitrogen ($N$ cyan), Oksigen ($O$ rose), Fluorin ($F$ mint/emerald).
 - [x] **Tugas 2.2: Implementasi Struktur 2D Ivacaftor (Kalydeco)** *(Selesai)*
-  - Gambar kerangka *quinoline-carboxamide* tersubstitusi *tert-butylphenol*.
-  - Tampilkan ikatan amida dan gugus hidroksil dengan posisi atom yang tepat.
+  - Kerangka *quinolone-carboxamide* tersubstitusi *di-tert-butylphenol*.
 - [x] **Tugas 2.3: Implementasi Struktur 2D Simvastatin** *(Selesai)*
-  - Gambar sistem cincin heksahidronaftalena (*decalin core*) dengan rantai samping ester *dimethylbutyrate* dan cincin lakton terhidrolisis.
+  - Sistem cincin heksahidronaftalena (*decalin core*) dengan rantai samping ester *dimethylbutyrate* dan cincin lakton terhidrolisis.
 - [x] **Tugas 2.4: Implementasi Struktur 2D Abacavir** *(Selesai)*
-  - Gambar cincin purina aminopurin dengan cincin siklopentenil dan substituen siklopropilamino.
+  - Cincin purina diaminopurin dengan substituen siklopropilamino dan cincin siklopentenil.
 
 ---
 
@@ -65,15 +69,12 @@ Dokumen ini memuat peta jalan (*roadmap*) dan pembagian tugas bertahap (*step-by
 *Tujuan: Mempermudah pengguna mengisi data klinis baru secara cepat dan akurat.*
 
 - [x] **Tugas 3.1: Template Input Cepat (*Preset Templates*) pada Modal** *(Selesai)*
-  - Sediakan 3 tombol template pada modal penambahan penyakit untuk memuat data otomatis:
-    - *Depresi Mayor / SSRI* (`CYP2D6` / `CYP2C19` - Escitalopram)
+  - 3 tombol template preset pada modal:
+    - *Depresi Mayor / SSRI* (`CYP2C19 / CYP2D6` - Escitalopram)
     - *Sindrom Stevens-Johnson* (`HLA-B 5801` - Allopurinol)
     - *Toksisitas Mielosupresi* (`UGT1A1` - Irinotecan)
 - [x] **Tugas 3.2: Sistem Notifikasi Toast Interaktif** *(Selesai)*
-  - Buat komponen visual *Toast notification* (sukses, peringatan, info) yang muncul saat:
-    - Penyakit baru berhasil disimpan.
-    - Database diimpor/diekspor.
-    - Database direset ke default.
+  - Toast notification visual (sukses, error, info) pada setiap operasi mutasi data.
 - [x] **Tugas 3.3: Shortcut Keyboard & Indikator Pencarian Cerdas** *(Selesai)*
   - Tombol `ESC` untuk mereset kata kunci pencarian.
   - Tombol silang (*clear button*) pada kolom pencarian saat input terisi.
@@ -85,21 +86,28 @@ Dokumen ini memuat peta jalan (*roadmap*) dan pembagian tugas bertahap (*step-by
 *Tujuan: Menjamin hasil cetak A4 memiliki standar rekam medis dan publikasi penelitian yang rapi.*
 
 - [x] **Tugas 4.1: Styling Cetak `@media print` A4 Formal** *(Selesai)*
-  - Sembunyikan seluruh tombol navigasi, search bar, dan modal saat mode print aktif.
-  - Pastikan grafik respons dosis Chart.js dan kanvas struktur kimia 2D tercetak tajam tanpa terpotong (*page-break-inside: avoid*).
-  - Tampilkan kop resmi dossier dengan tanggal real-time dan tanda tangan validasi penelitian.
+  - Sembunyikan seluruh tombol navigasi, search bar, dan modal saat mode print aktif (`.no-print`).
+  - Tampilkan kop resmi dossier dengan tanggal real-time, No. Dokumen, dan status verifikasi.
+  - Pastikan grafik respons dosis Chart.js dan kanvas kimia 2D tercetak tajam tanpa terpotong (*page-break-inside: avoid*).
+  - Sertakan kolom tanda tangan apoteker penanggung jawab, pengkaji klinis, dan disclaimer etis/medikolegal.
 
 ---
 
-## 🔍 Fase 5: Pengujian, Validasi Klinis & QA
-*Tujuan: Memastikan tidak ada error JavaScript dan visual tetap presisi di berbagai ukuran layar.*
+## 🔍 Fase 5: Pengujian, Validasi Klinis, UI Modern & Skill Spesialis
+*Tujuan: Memastikan integritas data farmakogenomik tingkat klinis, tampilan UI mutakhir, dan dokumentasi skill berbasis CPIC/PharmGKB.*
 
-- [ ] **Tugas 5.1: Uji Bebas Asteris Alel**
-  - Verifikasi seluruh teks alel (seperti `CYP2C19 Alel 2`, `CYP2C9 Alel 1/2`) tidak mengandung asteris mentah yang dapat merusak parsing formatting.
-- [ ] **Tugas 5.2: Uji Responsivitas Mobile, Tablet, dan Desktop**
+- [x] **Tugas 5.1: Uji Bebas Asteris Alel** *(Selesai)*
+  - Verifikasi seluruh teks alel (seperti `CYP2C19 Alel 2`, `CYP2C9 Alel 1/2`) tidak mengandung asteris mentah.
+  - Implementasi fungsi sanitasi `formatAlleleName()`.
+- [x] **Tugas 5.2: Uji Responsivitas Multi-Device** *(Selesai)*
   - Uji tata letak pada resolusi smartphone (< 640px), tablet (< 1024px), dan layar lebar desktop (> 1280px).
-- [ ] **Tugas 5.3: Validasi Sintaks JavaScript**
-  - Pastikan 0 error pada konsol browser (`SyntaxError`, `TypeError`, atau `ReferenceError`).
+- [x] **Tugas 5.3: Validasi Sintaks JavaScript** *(Selesai)*
+  - 0 error pada konsol browser (`SyntaxError`, `TypeError`, atau `ReferenceError`).
+- [x] **Tugas 5.4: Custom Skill `.agent/skills/pharmacogenomics-specialist/SKILL.md`** *(Selesai)*
+  - Berisi peran spesialis farmakogenomik klinis dan kimia medisinal berbasis CPIC dan PharmGKB.
+- [x] **Tugas 5.5: Perombakan UI & Pengayaan Farmakologi Klinis** *(Selesai)*
+  - Desain kartu elevated modern dengan rounded corners (`rounded-2xl`), soft shadows, dan aksen cyan/teal kontras tinggi.
+  - Pengayaan field MoA molekuler, fungsi fisiologis enzim, matriks klasifikasi fenotipe metabolisme lengkap, peringatan interaksi obat (DDI), dan parameter pemantauan laboratorium/gejala apoteker.
 
 ---
 
@@ -107,8 +115,9 @@ Dokumen ini memuat peta jalan (*roadmap*) dan pembagian tugas bertahap (*step-by
 
 ```mermaid
 flowchart TD
-    F1["Fase 1: State & localStorage"] --> F2["Fase 2: Kanvas 2D Kimia Presisi"]
+    F0["Fase 0: Setup & Git Push"] --> F1["Fase 1: State & localStorage"]
+    F1 --> F2["Fase 2: Kanvas 2D Kimia Presisi"]
     F2 --> F3["Fase 3: Modal Preset & Toast"]
     F3 --> F4["Fase 4: Clinical Dossier Print Engine"]
-    F4 --> F5["Fase 5: Validasi Akhir & QA"]
+    F4 --> F5["Fase 5: Validasi, UI Modern & Skill"]
 ```
