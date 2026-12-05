@@ -32,22 +32,22 @@ function mapSemanticCardTone(badgeStr = '', fallbackHint = '') {
   }
   if (hint.includes('emerald') || hint.includes('normal') || hint.includes('standar') || hint.includes('aman') || hint.includes('sensitif') || hint.includes('superior')) {
     return {
-      card: 'bg-[#F7FCFA] border-[#BFE3DA] border-l-4 border-l-[#168C75]',
-      pill: 'bg-[#E8F5F2] text-[#11705D] border-[#BFE3DA]',
-      label: 'text-[#11705D]'
+      card: 'bg-[#F4FBF9] border-[#B8E7E3] border-l-4 border-l-[#248F89]',
+      pill: 'bg-[#E6F6F4] text-[#155E5A] border-[#B8E7E3]',
+      label: 'text-[#155E5A]'
     };
   }
   if (hint.includes('cyan') || hint.includes('ultrarapid') || hint.includes('tripel') || hint.includes('meningkat')) {
     return {
-      card: 'bg-[#F7FAFC] border-[#C5D8E5] border-l-4 border-l-[#0F3B5C]',
-      pill: 'bg-[#EDF3F7] text-[#0F3B5C] border-[#C5D8E5]',
-      label: 'text-[#0F3B5C]'
+      card: 'bg-[#F4F9FD] border-[#CFE4F2] border-l-4 border-l-[#243447]',
+      pill: 'bg-[#EAF4FA] text-[#243447] border-[#CFE4F2]',
+      label: 'text-[#243447]'
     };
   }
   return {
-    card: 'bg-[#F9FBFC] border-[#D8E4EA] border-l-4 border-l-[#647C88]',
-    pill: 'bg-[#EDF3F7] text-[#4A6572] border-[#D8E4EA]',
-    label: 'text-[#4A6572]'
+    card: 'bg-[#F8FAFC] border-[#E2E8F0] border-l-4 border-l-[#64748B]',
+    pill: 'bg-[#EAF4FA] text-[#64748B] border-[#E2E8F0]',
+    label: 'text-[#64748B]'
   };
 }
 
@@ -248,7 +248,7 @@ function renderCategoryFilters() {
     const isActive = activeCategory === cat;
     return `
       <button type="button" onclick="setCategoryFilter('${escapeHtml(cat)}')" data-category="${escapeHtml(cat)}"
-        class="category-btn px-3 py-1.5 text-xs rounded-lg whitespace-nowrap ${isActive ? 'active' : 'font-medium'}">
+        class="category-btn px-3.5 py-1.5 text-xs whitespace-nowrap ${isActive ? 'active' : 'font-medium'}">
         ${escapeHtml(label)}
       </button>
     `;
@@ -264,14 +264,14 @@ function showToast(message, type = 'info') {
 
   const toast = document.createElement('div');
   const styles = {
-    success: 'bg-white text-[#0F3B5C] border-[#BFE3DA] border-l-4 border-l-[#168C75]',
+    success: 'bg-white text-[#243447] border-[#B8E7E3] border-l-4 border-l-[#248F89]',
     error: 'bg-white text-[#B4233C] border-[#F3C0CA] border-l-4 border-l-[#C83349]',
-    info: 'bg-white text-[#0F3B5C] border-[#D8E4EA] border-l-4 border-l-[#0F3B5C]'
+    info: 'bg-white text-[#243447] border-[#CFE4F2] border-l-4 border-l-[#243447]'
   };
   const dotStyles = {
-    success: 'bg-[#168C75]',
+    success: 'bg-[#248F89]',
     error: 'bg-[#C83349]',
-    info: 'bg-[#0F3B5C]'
+    info: 'bg-[#243447]'
   };
 
   toast.className = `px-4 py-2.5 rounded-lg border shadow-md text-xs font-medium flex items-center gap-2.5 transform transition-all duration-300 pointer-events-auto opacity-0 translate-y-2 ${styles[type] || styles.info}`;
@@ -358,11 +358,11 @@ function renderDiseaseList() {
 
   const catBadgeStyle = (cat) => {
     if (cat === 'Onkologi') return 'bg-[#FDF0F2] text-[#B4233C] border-[#F3C0CA]';
-    if (cat === 'Kardiologi') return 'bg-[#EDF3F7] text-[#0F3B5C] border-[#C5D8E5]';
+    if (cat === 'Kardiologi') return 'bg-[#EAF4FA] text-[#243447] border-[#CFE4F2]';
     if (cat === 'Metabolik & Imunologi' || cat === 'Metabolik') return 'bg-[#FEF7E6] text-[#9A5B06] border-[#F3D58D]';
     if (cat === 'Neurologi & Psikiatri') return 'bg-[#F3EFFA] text-[#5B3A99] border-[#D8CCF0]';
-    if (cat === 'Infeksi/Sistemik') return 'bg-[#E8F5F2] text-[#11705D] border-[#BFE3DA]';
-    return 'bg-[#EDF3F7] text-[#4A6572] border-[#D8E4EA]';
+    if (cat === 'Infeksi/Sistemik') return 'bg-[#E6F6F4] text-[#155E5A] border-[#B8E7E3]';
+    return 'bg-[#EAF4FA] text-[#64748B] border-[#E2E8F0]';
   };
 
   container.innerHTML = filtered.map(d => {
@@ -370,21 +370,21 @@ function renderDiseaseList() {
     const isUser = Boolean(d.isUserAdded);
     return `
       <button type="button" onclick="selectDisease('${escapeHtml(d.id)}')"
-        class="w-full text-left px-4 py-3 transition-colors relative flex flex-col gap-1.5 ${isActive ? 'bg-[#E8F5F2]/80' : 'bg-white hover:bg-[#F5F8FA]'}">
-        ${isActive ? '<span class="absolute left-0 top-0 bottom-0 w-[3px] bg-[#168C75]"></span>' : ''}
+        class="w-full text-left px-4 py-3.5 transition-colors relative flex flex-col gap-1.5 ${isActive ? 'bg-[#E6F6F4]/75' : 'bg-white hover:bg-[#F8FAFC]'}">
+        ${isActive ? '<span class="absolute left-0 top-0 bottom-0 w-[3.5px] bg-[#248F89]"></span>' : ''}
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[10px] font-medium px-2 py-0.5 rounded border ${catBadgeStyle(d.category)}">
+          <span class="text-[10px] font-medium px-2 py-0.5 rounded-full border ${catBadgeStyle(d.category)}">
             ${escapeHtml(d.category)}
           </span>
-          <span class="text-[10px] font-mono font-semibold ${isUser ? 'text-[#9A5B06]' : isActive ? 'text-[#168C75]' : 'text-[#647C88]'}">
+          <span class="text-[10px] font-mono font-semibold ${isUser ? 'text-[#9A5B06]' : isActive ? 'text-[#248F89]' : 'text-[#7C8FA3]'}">
             ${isUser ? 'User-Added' : escapeHtml(d.cpicLevel || 'Curated')}
           </span>
         </div>
-        <h3 class="font-heading text-[13px] font-bold leading-snug line-clamp-2 ${isActive ? 'text-[#0F3B5C]' : 'text-[#1D4059]'}">${escapeHtml(d.name)}</h3>
-        <div class="flex items-center gap-1.5 text-[11px]">
-          <span class="font-mono font-semibold px-1.5 py-0.5 rounded bg-[#EDF3F7] text-[#0F3B5C] border border-[#D8E4EA]">${escapeHtml(d.geneSymbol)}</span>
-          <span class="text-[#9BB4C2]">&middot;</span>
-          <span class="text-[#4A6572] truncate">${escapeHtml((d.drugName || '').split('(')[0].trim())}</span>
+        <h3 class="font-heading text-[13.5px] font-bold leading-snug line-clamp-2 ${isActive ? 'text-[#243447]' : 'text-[#33485E]'}">${escapeHtml(d.name)}</h3>
+        <div class="flex items-center gap-1.5 text-[11.5px]">
+          <span class="font-mono font-semibold px-2 py-0.5 rounded-md bg-[#EAF4FA] text-[#243447] border border-[#CFE4F2]">${escapeHtml(d.geneSymbol)}</span>
+          <span class="text-[#94A3B8]">&middot;</span>
+          <span class="text-[#64748B] truncate">${escapeHtml((d.drugName || '').split('(')[0].trim())}</span>
         </div>
       </button>
     `;
@@ -422,21 +422,21 @@ function selectDisease(id, shouldScrollOnMobile = true) {
   if (disease.isUserAdded) {
     if (provBadge) {
       provBadge.textContent = "User-Added • Not Yet Verified";
-      provBadge.className = "px-2.5 py-0.5 rounded text-[10.5px] font-mono text-[#9A5B06] bg-[#FEF7E6] border border-[#F3D58D] font-semibold";
+      provBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono text-[#9A5B06] bg-[#FEF7E6] border border-[#F3D58D] font-semibold";
     }
     if (guideBadge) {
       guideBadge.textContent = disease.cpicLevel || "Not Yet Verified";
-      guideBadge.className = "px-2.5 py-0.5 rounded text-[10.5px] font-mono text-[#9A5B06] bg-[#FEF7E6] border border-[#F3D58D] font-semibold";
+      guideBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono text-[#9A5B06] bg-[#FEF7E6] border border-[#F3D58D] font-semibold";
     }
     if (printStatus) printStatus.textContent = "USER-ADDED DATA (NOT YET VERIFIED)";
   } else {
     if (provBadge) {
       provBadge.textContent = disease.provenance || "Curated Data";
-      provBadge.className = "px-2.5 py-0.5 rounded text-[10.5px] font-mono text-[#0F3B5C] bg-[#EDF3F7] border border-[#C5D8E5] font-semibold";
+      provBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono text-[#243447] bg-[#EAF4FA] border border-[#CFE4F2] font-semibold";
     }
     if (guideBadge) {
       guideBadge.textContent = disease.cpicLevel || disease.guidelineAuthority || "Curated Guideline";
-      guideBadge.className = "px-2.5 py-0.5 rounded text-[10.5px] font-mono text-[#168C75] bg-[#E8F5F2] border border-[#BFE3DA] font-semibold";
+      guideBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono text-[#155E5A] bg-[#E6F6F4] border border-[#B8E7E3] font-semibold";
     }
     if (printStatus) printStatus.textContent = `KURASI LITERATUR (${disease.guidelineAuthority || 'CPIC'})`;
   }
@@ -446,7 +446,7 @@ function selectDisease(id, shouldScrollOnMobile = true) {
   if (rolesEl) {
     const roles = disease.geneRoles && disease.geneRoles.length ? disease.geneRoles : ['Data Not Available'];
     rolesEl.innerHTML = roles.map(r => `
-      <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-[#EDF3F7] text-[#0F3B5C] border border-[#D8E4EA] font-medium">${escapeHtml(r)}</span>
+      <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[#EAF4FA] text-[#243447] border border-[#CFE4F2] font-medium">${escapeHtml(r)}</span>
     `).join('');
   }
   const varNoteEl = document.getElementById('detail-variant-role-note');
@@ -462,8 +462,8 @@ function selectDisease(id, shouldScrollOnMobile = true) {
     ];
     pathoListEl.innerHTML = pts.map(p => `
       <li class="sci-bullet-item">
-        <span class="sci-bullet-dot bg-[#168C75]"></span>
-        <span><strong class="font-semibold text-[#0F3B5C]">${escapeHtml(p.label)}:</strong> ${escapeHtml(p.text)}</span>
+        <span class="sci-bullet-dot bg-[#248F89]"></span>
+        <span><strong class="font-semibold text-[#243447]">${escapeHtml(p.label)}:</strong> ${escapeHtml(p.text)}</span>
       </li>
     `).join('');
   }
@@ -492,16 +492,16 @@ function selectDisease(id, shouldScrollOnMobile = true) {
     phenoContainer.innerHTML = disease.phenotypes.map(p => {
       const tone = mapSemanticCardTone(p.badge, `${p.name} ${p.risk}`);
       return `
-        <div class="p-3.5 rounded-lg border flex flex-col justify-between gap-2 ${tone.card}">
+        <div class="p-4 rounded-xl border flex flex-col justify-between gap-2.5 ${tone.card}">
           <div>
-            <div class="flex items-center justify-between gap-1.5 mb-1.5">
-              <span class="px-1.5 py-0.5 rounded border text-[10px] font-mono font-bold uppercase ${tone.pill}">${escapeHtml(p.score)}</span>
-              <span class="text-[9.5px] font-mono text-[#647C88]">${escapeHtml(disease.guidelineAuthority || 'PGx')}</span>
+            <div class="flex items-center justify-between gap-1.5 mb-2">
+              <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold uppercase ${tone.pill}">${escapeHtml(p.score)}</span>
+              <span class="text-[10px] font-mono text-[#7C8FA3]">${escapeHtml(disease.guidelineAuthority || 'PGx')}</span>
             </div>
-            <h5 class="font-heading text-xs font-bold text-[#0F3B5C] mb-1 leading-snug">${escapeHtml(p.name)}</h5>
-            <p class="text-[11.5px] text-[#4A6572] leading-snug">${escapeHtml(p.impact)}</p>
+            <h5 class="font-heading text-[13.5px] font-bold text-[#243447] mb-1.5 leading-snug">${escapeHtml(p.name)}</h5>
+            <p class="text-[12.5px] text-[#475569] leading-relaxed">${escapeHtml(p.impact)}</p>
           </div>
-          <div class="text-[10.5px] font-mono font-semibold pt-2 border-t border-[#D8E4EA]/80 ${tone.label}">
+          <div class="text-[11px] font-mono font-semibold pt-2.5 border-t border-[#E2E8F0]/80 ${tone.label}">
             ${escapeHtml(p.risk)}
           </div>
         </div>
@@ -522,20 +522,20 @@ function selectDisease(id, shouldScrollOnMobile = true) {
       const rsidStr = v.rsid || 'Data Not Available';
       const isValidRs = /^rs\d+$/i.test(rsidStr.trim());
       const rsidCell = isValidRs
-        ? `<a href="https://www.ncbi.nlm.nih.gov/snp/${encodeURIComponent(rsidStr.trim())}" target="_blank" rel="noopener noreferrer" class="text-[#0F3B5C] hover:text-[#168C75] underline decoration-[#BFE3DA]">${escapeHtml(rsidStr)} &nearr;</a>`
-        : `<span class="text-[#647C88]">${escapeHtml(rsidStr)}</span>`;
+        ? `<a href="https://www.ncbi.nlm.nih.gov/snp/${encodeURIComponent(rsidStr.trim())}" target="_blank" rel="noopener noreferrer" class="text-[#243447] hover:text-[#248F89] underline decoration-[#B8E7E3]">${escapeHtml(rsidStr)} &nearr;</a>`
+        : `<span class="text-[#7C8FA3]">${escapeHtml(rsidStr)}</span>`;
       const riskText = v.risk || 'Data Not Available';
       const riskBadge = /tinggi|fatal|kontraindikasi|berat|defisiensi|high/i.test(riskText)
         ? 'bg-[#FDF0F2] text-[#B4233C] border-[#F3C0CA]'
-        : (/normal|aman/i.test(riskText) ? 'bg-[#E8F5F2] text-[#11705D] border-[#BFE3DA]' : 'bg-[#FEF7E6] text-[#9A5B06] border-[#F3D58D]');
+        : (/normal|aman/i.test(riskText) ? 'bg-[#E6F6F4] text-[#155E5A] border-[#B8E7E3]' : 'bg-[#FEF7E6] text-[#9A5B06] border-[#F3D58D]');
       return `
-        <tr class="hover:bg-[#F5F8FA] transition">
-          <td class="py-2.5 px-4 font-mono font-semibold whitespace-nowrap">${rsidCell}</td>
-          <td class="py-2.5 px-4 font-mono font-semibold text-[#168C75] whitespace-nowrap">${escapeHtml(v.allele || 'Data Not Available')}</td>
-          <td class="py-2.5 px-4 font-mono text-[#4A6572]">${escapeHtml(v.change || 'Data Not Available')}</td>
-          <td class="py-2.5 px-4 text-[#2B475C]">${escapeHtml(v.impact || 'Data Not Available')}</td>
-          <td class="py-2.5 px-4 whitespace-nowrap">
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${riskBadge}">${escapeHtml(riskText)}</span>
+        <tr class="hover:bg-[#F8FAFC] transition">
+          <td class="py-3 px-4 font-mono font-semibold whitespace-nowrap">${rsidCell}</td>
+          <td class="py-3 px-4 font-mono font-semibold text-[#248F89] whitespace-nowrap">${escapeHtml(v.allele || 'Data Not Available')}</td>
+          <td class="py-3 px-4 font-mono text-[#64748B]">${escapeHtml(v.change || 'Data Not Available')}</td>
+          <td class="py-3 px-4 text-[#33485E]">${escapeHtml(v.impact || 'Data Not Available')}</td>
+          <td class="py-3 px-4 whitespace-nowrap">
+            <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-semibold border ${riskBadge}">${escapeHtml(riskText)}</span>
           </td>
         </tr>
       `;
@@ -593,16 +593,16 @@ function selectDisease(id, shouldScrollOnMobile = true) {
 
   if (disease.cpicRecs && disease.cpicRecs.length > 0) {
     cpicGrid.className = disease.cpicRecs.length === 4 || disease.cpicRecs.length === 2
-      ? 'p-5 grid grid-cols-1 md:grid-cols-2 gap-3.5'
-      : 'p-5 grid grid-cols-1 md:grid-cols-3 gap-3.5';
+      ? 'p-6 grid grid-cols-1 md:grid-cols-2 gap-4'
+      : 'p-6 grid grid-cols-1 md:grid-cols-3 gap-4';
     cpicGrid.innerHTML = disease.cpicRecs.map(rec => {
       const tone = mapSemanticCardTone(rec.badgeColor, `${rec.action} ${rec.phenotype}`);
       return `
-        <div class="p-4 rounded-lg border flex flex-col justify-between gap-2 ${tone.card}">
+        <div class="p-4 sm:p-5 rounded-xl border flex flex-col justify-between gap-2 ${tone.card}">
           <div>
-            <span class="inline-block px-2 py-0.5 rounded border text-[10px] font-mono font-bold uppercase tracking-wide mb-2 ${tone.pill}">${escapeHtml(rec.action)}</span>
-            <h5 class="text-xs font-bold text-[#0F3B5C] mb-1.5 font-heading leading-snug">${escapeHtml(rec.phenotype)}</h5>
-            <p class="text-[12px] text-[#2B475C] leading-relaxed">${escapeHtml(rec.details)}</p>
+            <span class="inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold uppercase tracking-wide mb-2.5 ${tone.pill}">${escapeHtml(rec.action)}</span>
+            <h5 class="text-[13.5px] font-bold text-[#243447] mb-1.5 font-heading leading-snug">${escapeHtml(rec.phenotype)}</h5>
+            <p class="text-[13px] text-[#33485E] leading-[1.68]">${escapeHtml(rec.details)}</p>
           </div>
         </div>
       `;
@@ -664,20 +664,20 @@ function renderDiseaseReferences(disease) {
   }
 
   container.innerHTML = refs.map(r => `
-    <div class="p-3.5 rounded-lg bg-[#F5F8FA] border border-[#D8E4EA] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-      <div class="space-y-1">
+    <div class="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px]">
+      <div class="space-y-1.5">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#E8F5F2] text-[#168C75] border border-[#BFE3DA]">${escapeHtml(r.evidenceLevel || 'Reference')}</span>
-          <span class="text-[11px] font-mono text-[#4A6572]">${escapeHtml(r.organization || 'Scientific Source')} (${escapeHtml(r.year || 'N/A')})</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-[#E6F6F4] text-[#155E5A] border border-[#B8E7E3]">${escapeHtml(r.evidenceLevel || 'Reference')}</span>
+          <span class="text-[11.5px] font-mono text-[#64748B]">${escapeHtml(r.organization || 'Scientific Source')} (${escapeHtml(r.year || 'N/A')})</span>
         </div>
-        <a href="${sanitizeUrl(r.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0F3B5C] hover:text-[#168C75] transition block">
+        <a href="${sanitizeUrl(r.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#243447] hover:text-[#248F89] transition block leading-snug">
           ${escapeHtml(r.title)} &nearr;
         </a>
-        ${r.supports ? `<p class="text-[11px] text-[#4A6572]">Mendukung: ${escapeHtml(r.supports)}</p>` : ''}
+        ${r.supports ? `<p class="text-xs text-[#64748B] leading-relaxed">Mendukung: ${escapeHtml(r.supports)}</p>` : ''}
       </div>
-      <div class="shrink-0 text-[10.5px] font-mono text-[#4A6572] space-y-0.5 sm:text-right">
-        ${r.pmid && r.pmid !== 'Not Applicable' && r.pmid !== 'Data Not Available' ? `<div>PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(String(r.pmid).replace(/^PMID:\s*/i, ''))}/" target="_blank" rel="noopener noreferrer" class="text-[#168C75] font-semibold hover:underline">${escapeHtml(r.pmid)} &nearr;</a></div>` : ''}
-        ${r.doi && r.doi !== 'Not Applicable' && r.doi !== 'Not Available' ? `<div>DOI: <a href="https://doi.org/${encodeURIComponent(r.doi).replace(/%2F/g, '/')}" target="_blank" rel="noopener noreferrer" class="text-[#0F3B5C] hover:text-[#168C75] hover:underline">${escapeHtml(r.doi)} &nearr;</a></div>` : ''}
+      <div class="shrink-0 text-[11px] font-mono text-[#64748B] space-y-1 sm:text-right">
+        ${r.pmid && r.pmid !== 'Not Applicable' && r.pmid !== 'Data Not Available' ? `<div>PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(String(r.pmid).replace(/^PMID:\s*/i, ''))}/" target="_blank" rel="noopener noreferrer" class="text-[#248F89] font-semibold hover:underline">${escapeHtml(r.pmid)} &nearr;</a></div>` : ''}
+        ${r.doi && r.doi !== 'Not Applicable' && r.doi !== 'Not Available' ? `<div>DOI: <a href="https://doi.org/${encodeURIComponent(r.doi).replace(/%2F/g, '/')}" target="_blank" rel="noopener noreferrer" class="text-[#243447] hover:text-[#248F89] hover:underline">${escapeHtml(r.doi)} &nearr;</a></div>` : ''}
       </div>
     </div>
   `).join('');
@@ -737,10 +737,10 @@ function renderQualitativeChart(qualData) {
         {
           label: qualData.metric1Label,
           data: qualData.levels1,
-          backgroundColor: 'rgba(22, 140, 117, 0.85)',
-          borderColor: '#168C75',
+          backgroundColor: 'rgba(36, 143, 137, 0.88)',
+          borderColor: '#248F89',
           borderWidth: 1,
-          borderRadius: 4,
+          borderRadius: 6,
           barPercentage: 0.65
         },
         {
@@ -749,7 +749,7 @@ function renderQualitativeChart(qualData) {
           backgroundColor: 'rgba(200, 51, 73, 0.82)',
           borderColor: '#C83349',
           borderWidth: 1,
-          borderRadius: 4,
+          borderRadius: 6,
           barPercentage: 0.65
         }
       ]
@@ -762,10 +762,10 @@ function renderQualitativeChart(qualData) {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: '#0F3B5C',
-          titleColor: '#E8F5F2',
+          backgroundColor: '#243447',
+          titleColor: '#E6F6F4',
           bodyColor: '#FFFFFF',
-          borderColor: '#168C75',
+          borderColor: '#248F89',
           borderWidth: 1,
           padding: 10,
           callbacks: {
@@ -780,17 +780,17 @@ function renderQualitativeChart(qualData) {
       scales: {
         x: {
           grid: { display: false },
-          border: { color: '#D8E4EA' },
-          ticks: { color: '#4A6572', font: { family: '"JetBrains Mono", monospace', size: 9 }, maxRotation: 18 }
+          border: { color: '#E2E8F0' },
+          ticks: { color: '#64748B', font: { family: '"JetBrains Mono", monospace', size: 9.5 }, maxRotation: 18 }
         },
         y: {
           min: 0,
           max: 4,
           border: { display: false },
-          grid: { color: '#E8F0F4' },
+          grid: { color: '#EDF2F7' },
           ticks: {
             stepSize: 1,
-            color: '#4A6572',
+            color: '#64748B',
             font: { family: '"JetBrains Mono", monospace', size: 9.5 },
             callback: (val) => tierTicks[val] || ''
           }
@@ -891,13 +891,13 @@ function renderProvenanceTag(res) {
   const label = res.provenanceLabel || 'Data Not Available';
   const time = res.retrievedAt ? new Date(res.retrievedAt).toLocaleString('id-ID') : '';
   const cls = label.includes('Live')
-    ? 'bg-[#E8F5F2] text-[#11705D] border-[#BFE3DA]'
+    ? 'bg-[#E6F6F4] text-[#155E5A] border-[#B8E7E3]'
     : label.includes('Cached')
-      ? 'bg-[#EDF3F7] text-[#0F3B5C] border-[#C5D8E5]'
+      ? 'bg-[#EAF4FA] text-[#243447] border-[#CFE4F2]'
       : label === 'Not Applicable'
-        ? 'bg-[#F5F8FA] text-[#4A6572] border-[#D8E4EA]'
+        ? 'bg-[#F8FAFC] text-[#64748B] border-[#E2E8F0]'
         : 'bg-[#FEF7E6] text-[#9A5B06] border-[#F3D58D]';
-  return `<span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${cls}">${escapeHtml(label)}${time ? ` · ${escapeHtml(time)}` : ''}</span>`;
+  return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold border ${cls}">${escapeHtml(label)}${time ? ` · ${escapeHtml(time)}` : ''}</span>`;
 }
 
 function renderPubChemPanel(res) {
@@ -1184,17 +1184,17 @@ function renderConsolidatedSourcesView() {
   });
 
   refBody.innerHTML = rows.map(r => `
-    <tr class="hover:bg-[#F5F8FA] transition">
-      <td class="py-2.5 px-4 text-[#0F3B5C] font-medium">${escapeHtml(r.condition)}</td>
-      <td class="py-2.5 px-4 font-mono font-semibold text-[#168C75] whitespace-nowrap">${escapeHtml(r.gene)}</td>
-      <td class="py-2.5 px-4 text-[#2B475C]">${escapeHtml(r.drug)}</td>
-      <td class="py-2.5 px-4">
-        <a href="${sanitizeUrl(r.url)}" target="_blank" rel="noopener noreferrer" class="font-medium text-[#0F3B5C] hover:text-[#168C75] hover:underline">${escapeHtml(r.title)} &nearr;</a>
-        <div class="text-[10px] text-[#4A6572] font-mono mt-0.5">${escapeHtml(r.org)} (${escapeHtml(r.year)}) · ${escapeHtml(r.level || '')}</div>
+    <tr class="hover:bg-[#F8FAFC] transition">
+      <td class="py-3 px-4 text-[#243447] font-medium">${escapeHtml(r.condition)}</td>
+      <td class="py-3 px-4 font-mono font-semibold text-[#248F89] whitespace-nowrap">${escapeHtml(r.gene)}</td>
+      <td class="py-3 px-4 text-[#33485E]">${escapeHtml(r.drug)}</td>
+      <td class="py-3 px-4">
+        <a href="${sanitizeUrl(r.url)}" target="_blank" rel="noopener noreferrer" class="font-medium text-[#243447] hover:text-[#248F89] hover:underline">${escapeHtml(r.title)} &nearr;</a>
+        <div class="text-[10.5px] text-[#64748B] font-mono mt-0.5">${escapeHtml(r.org)} (${escapeHtml(r.year)}) · ${escapeHtml(r.level || '')}</div>
       </td>
-      <td class="py-2.5 px-4 font-mono text-[11px] text-[#4A6572] whitespace-nowrap space-y-0.5">
-        ${r.pmid && r.pmid !== 'Not Applicable' && r.pmid !== 'Data Not Available' ? `<div><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(String(r.pmid).replace(/^PMID:\s*/i, ''))}/" target="_blank" rel="noopener noreferrer" class="text-[#168C75] font-semibold hover:underline">PMID: ${escapeHtml(r.pmid)} &nearr;</a></div>` : '<div>N/A</div>'}
-        ${r.doi && r.doi !== 'Not Applicable' && r.doi !== 'Not Available' ? `<div class="text-[10px]"><a href="https://doi.org/${encodeURIComponent(r.doi).replace(/%2F/g, '/')}" target="_blank" rel="noopener noreferrer" class="text-[#0F3B5C] hover:text-[#168C75] hover:underline">DOI &nearr;</a></div>` : ''}
+      <td class="py-3 px-4 font-mono text-[11px] text-[#64748B] whitespace-nowrap space-y-0.5">
+        ${r.pmid && r.pmid !== 'Not Applicable' && r.pmid !== 'Data Not Available' ? `<div><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(String(r.pmid).replace(/^PMID:\s*/i, ''))}/" target="_blank" rel="noopener noreferrer" class="text-[#248F89] font-semibold hover:underline">PMID: ${escapeHtml(r.pmid)} &nearr;</a></div>` : '<div>N/A</div>'}
+        ${r.doi && r.doi !== 'Not Applicable' && r.doi !== 'Not Available' ? `<div class="text-[10px]"><a href="https://doi.org/${encodeURIComponent(r.doi).replace(/%2F/g, '/')}" target="_blank" rel="noopener noreferrer" class="text-[#243447] hover:text-[#248F89] hover:underline">DOI &nearr;</a></div>` : ''}
       </td>
     </tr>
   `).join('');
@@ -1212,14 +1212,14 @@ async function testAllApisConnectivity() {
   ]);
 
   const badge = (r) => r.status === 'ok'
-    ? `<span class="text-[#11705D] font-mono font-bold">OK (${escapeHtml(r.provenanceLabel)})</span>`
+    ? `<span class="text-[#155E5A] font-mono font-bold">OK (${escapeHtml(r.provenanceLabel)})</span>`
     : `<span class="text-[#B4233C] font-mono font-bold">GAGAL (${escapeHtml(r.message)})</span>`;
 
   statusEl.innerHTML = `
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mt-2">
-      <div class="p-3 rounded-lg bg-[#F5F8FA] border border-[#D8E4EA]"><div class="font-semibold text-[#0F3B5C] mb-0.5">PubChem PUG REST</div>${badge(pub)}</div>
-      <div class="p-3 rounded-lg bg-[#F5F8FA] border border-[#D8E4EA]"><div class="font-semibold text-[#0F3B5C] mb-0.5">Open Targets GraphQL</div>${badge(ot)}</div>
-      <div class="p-3 rounded-lg bg-[#F5F8FA] border border-[#D8E4EA]"><div class="font-semibold text-[#0F3B5C] mb-0.5">CPIC REST API</div>${badge(cpic)}</div>
+      <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><div class="font-semibold text-[#243447] mb-0.5">PubChem PUG REST</div>${badge(pub)}</div>
+      <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><div class="font-semibold text-[#243447] mb-0.5">Open Targets GraphQL</div>${badge(ot)}</div>
+      <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><div class="font-semibold text-[#243447] mb-0.5">CPIC REST API</div>${badge(cpic)}</div>
     </div>
   `;
 }
