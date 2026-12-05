@@ -41,6 +41,8 @@
         <a href="#metabolism" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F5F8FA] hover:bg-[#E8F5F2] text-[#0F3B5C] hover:text-[#168C75] border border-[#D8E4EA] transition">4. Drug Metabolism</a>
         <a href="#cpic" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F5F8FA] hover:bg-[#E8F5F2] text-[#0F3B5C] hover:text-[#168C75] border border-[#D8E4EA] transition">5. CPIC Evidence Levels</a>
         <a href="#clinical" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F5F8FA] hover:bg-[#E8F5F2] text-[#0F3B5C] hover:text-[#168C75] border border-[#D8E4EA] transition">6. Clinical Applications</a>
+        <a href="#interactive-learning" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#E8F5F2] hover:bg-[#D5EEE7] text-[#11705D] border border-[#BFE3DA] transition">7. Interactive Quiz (24 Soal)</a>
+        <a href="#clinical-cases" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EDF3F7] hover:bg-[#E8F5F2] text-[#0F3B5C] border border-[#C5D8E5] transition">8. Studi Kasus Klinis (10)</a>
       </div>
     </div>
   </section>
@@ -325,7 +327,7 @@
         <div class="p-4 rounded-lg bg-[#E8F5F2] border border-[#BFE3DA] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="font-heading text-sm font-bold text-[#0F3B5C]">Siap menelusuri monograf klinis lengkap?</div>
-            <p class="text-xs text-[#2B475C]">Buka Gene &amp; Drug Database untuk melihat tabel rsID, struktur kimia 2D, grafik respons, dan rekomendasi dosis CPIC.</p>
+            <p class="text-xs text-[#2B475C]">Buka Gene &amp; Drug Database untuk melihat tabel rsID, struktur kimia 2D, profil kualitatif, dan rekomendasi dosis CPIC.</p>
           </div>
           <a href="database.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#168C75] hover:bg-[#11705D] text-white text-xs font-semibold transition shrink-0">
             <span>Explore Database</span>
@@ -335,7 +337,50 @@
       </div>
     </section>
 
+    <!-- SECTION 7: INTERACTIVE CLINICAL PHARMACOGENOMICS QUIZ (24 QUESTIONS) -->
+    <section id="interactive-learning" class="sci-card overflow-hidden scroll-mt-20">
+      <div class="sci-section-header flex-wrap">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#E8F5F2] text-[#168C75] border border-[#BFE3DA]">07</span>
+          <div>
+            <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#0F3B5C]">Kuis Interaktif Farmakogenomik Klinis (24 Soal)</h2>
+            <p class="text-[11px] text-[#4A6572]">Pilih tingkat kesulitan, kirim jawaban untuk pembahasan berbasis bukti &amp; miskonsepsi kunci.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="setQuizDifficulty('ALL')" data-diff="ALL" class="quiz-diff-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#168C75] text-white border border-[#168C75] transition">Semua (24)</button>
+          <button type="button" onclick="setQuizDifficulty('Basic')" data-diff="Basic" class="quiz-diff-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-[#4A6572] border border-[#D8E4EA] hover:border-[#168C75] transition">Basic (8)</button>
+          <button type="button" onclick="setQuizDifficulty('Intermediate')" data-diff="Intermediate" class="quiz-diff-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-[#4A6572] border border-[#D8E4EA] hover:border-[#168C75] transition">Intermediate (8)</button>
+          <button type="button" onclick="setQuizDifficulty('Advanced')" data-diff="Advanced" class="quiz-diff-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-[#4A6572] border border-[#D8E4EA] hover:border-[#168C75] transition">Advanced (8)</button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div id="quiz-progress-summary" class="p-3.5 rounded-lg bg-[#F5F8FA] border border-[#D8E4EA] flex items-center justify-between text-xs"></div>
+        <div id="quiz-interactive-box"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: 10 FICTIONAL CLINICAL CASE STUDIES -->
+    <section id="clinical-cases" class="space-y-4 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-2 mb-1">
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#EDF3F7] text-[#0F3B5C] border border-[#D8E4EA]">08</span>
+            <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#168C75]">Case-Based Learning</span>
+          </div>
+          <h2 class="font-heading text-xl font-bold text-[#0F3B5C]">Studi Kasus Klinis Fiktif (10 Kasus Lintas Area Terapi)</h2>
+        </div>
+        <span class="text-xs font-mono text-[#4A6572]">Klik "Lihat Pembahasan" setelah menganalisis pertanyaan</span>
+      </div>
+
+      <div id="clinical-cases-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
   </main>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
   <!-- GLOBAL FOOTER -->
   <div id="site-footer"></div>
@@ -345,5 +390,10 @@
       initGlobalChrome('knowledge');
     });
   </script>
+  <script src="./js/database.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/simulator.js"></script>
+  <script src="./js/learning.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>

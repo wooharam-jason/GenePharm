@@ -60,16 +60,16 @@
             <!-- Concise Scientific Key Metrics Strip -->
             <div class="pt-6 mt-4 border-t border-[#E7EFF3] grid grid-cols-3 gap-4 max-w-lg">
               <div>
-                <div class="font-mono text-lg font-bold text-[#0F3B5C]">CPIC A</div>
-                <div class="text-[11px] text-[#4A6572]">Evidence Benchmarks</div>
+                <div class="font-mono text-lg font-bold text-[#0F3B5C]">20 Entries</div>
+                <div class="text-[11px] text-[#4A6572]">Curated CPIC / DPWG</div>
               </div>
               <div>
-                <div class="font-mono text-lg font-bold text-[#168C75]">HGVS / dbSNP</div>
-                <div class="text-[11px] text-[#4A6572]">Variant Nomenclature</div>
+                <div class="font-mono text-lg font-bold text-[#168C75]">Live APIs</div>
+                <div class="text-[11px] text-[#4A6572]">PubChem · Open Targets</div>
               </div>
               <div>
-                <div class="font-mono text-lg font-bold text-[#0F3B5C]">2D + Matrix</div>
-                <div class="text-[11px] text-[#4A6572]">Structure &amp; Dosing</div>
+                <div class="font-mono text-lg font-bold text-[#0F3B5C]">Sim &amp; Quiz</div>
+                <div class="text-[11px] text-[#4A6572]">Virtual Patient &amp; 24 Qs</div>
               </div>
             </div>
           </div>
@@ -234,7 +234,7 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <!-- Module 1: Gene & Drug Database -->
           <div class="sci-card sci-card-interactive p-6 flex flex-col justify-between gap-5">
             <div>
@@ -242,9 +242,9 @@
                 <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#E8F5F2] text-[#168C75] border border-[#BFE3DA]">01 · Database</span>
                 <svg class="w-5 h-5 text-[#168C75]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
               </div>
-              <h3 class="font-heading text-lg font-bold text-[#0F3B5C] mb-2">Gene &amp; Drug Database</h3>
-              <p class="text-[13px] text-[#4A6572] leading-relaxed">
-                Explore genetic variants, associated diseases, and related pharmaceutical treatments.
+              <h3 class="font-heading text-base font-bold text-[#0F3B5C] mb-2">Gene &amp; Drug Database</h3>
+              <p class="text-[12.5px] text-[#4A6572] leading-relaxed">
+                Explore 20 curated genetic variants, ADME profiles, 2D structures, and live PubChem/CPIC/Open Targets data.
               </p>
             </div>
             <div class="pt-3 border-t border-[#E7EFF3]">
@@ -255,16 +255,36 @@
             </div>
           </div>
 
-          <!-- Module 2: Pharmacogenomics Knowledge Center -->
+          <!-- Module 2: Virtual Patient Simulator -->
           <div class="sci-card sci-card-interactive p-6 flex flex-col justify-between gap-5">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#EDF3F7] text-[#0F3B5C] border border-[#D8E4EA]">02 · Education</span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#EDF3F7] text-[#0F3B5C] border border-[#D8E4EA]">02 · Simulator</span>
+                <svg class="w-5 h-5 text-[#0F3B5C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+              <h3 class="font-heading text-base font-bold text-[#0F3B5C] mb-2">Virtual Patient Simulator</h3>
+              <p class="text-[12.5px] text-[#4A6572] leading-relaxed">
+                Simulate genotype-to-phenotype pathways, visualize 2D biological flow, and compare two patient profiles side by side.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#E7EFF3]">
+              <a href="simulator.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3B5C] hover:text-[#168C75] transition">
+                <span>Launch Simulator</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Module 3: Pharmacogenomics Knowledge Center -->
+          <div class="sci-card sci-card-interactive p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#EDF3F7] text-[#0F3B5C] border border-[#D8E4EA]">03 · Education</span>
                 <svg class="w-5 h-5 text-[#0F3B5C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
               </div>
-              <h3 class="font-heading text-lg font-bold text-[#0F3B5C] mb-2">Pharmacogenomics Knowledge Center</h3>
-              <p class="text-[13px] text-[#4A6572] leading-relaxed">
-                Understand pharmacogenomic concepts, drug-gene interactions, and clinical guidelines.
+              <h3 class="font-heading text-base font-bold text-[#0F3B5C] mb-2">Knowledge Center &amp; Quiz</h3>
+              <p class="text-[12.5px] text-[#4A6572] leading-relaxed">
+                Understand pharmacogenomic concepts, test reasoning with 24 interactive quiz questions, and review 10 clinical cases.
               </p>
             </div>
             <div class="pt-3 border-t border-[#E7EFF3]">
@@ -275,16 +295,16 @@
             </div>
           </div>
 
-          <!-- Module 3: About GenePharm -->
+          <!-- Module 4: About GenePharm & Sources -->
           <div class="sci-card sci-card-interactive p-6 flex flex-col justify-between gap-5">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#EDF3F7] text-[#0F3B5C] border border-[#D8E4EA]">03 · Identity</span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#EDF3F7] text-[#0F3B5C] border border-[#D8E4EA]">04 · Sources</span>
                 <svg class="w-5 h-5 text-[#0F3B5C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               </div>
-              <h3 class="font-heading text-lg font-bold text-[#0F3B5C] mb-2">About GenePharm</h3>
-              <p class="text-[13px] text-[#4A6572] leading-relaxed">
-                Discover the platform's objectives, scope, and scientific foundation.
+              <h3 class="font-heading text-base font-bold text-[#0F3B5C] mb-2">About &amp; Scientific Sources</h3>
+              <p class="text-[12.5px] text-[#4A6572] leading-relaxed">
+                Discover the platform's objectives, hybrid 3-layer API architecture, connectivity check, and consolidated PMIDs.
               </p>
             </div>
             <div class="pt-3 border-t border-[#E7EFF3]">

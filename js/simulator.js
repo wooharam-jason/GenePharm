@@ -1673,11 +1673,12 @@ function initSimulatorSection() {
 }
 
 function openSimulatorForDisease(diseaseId) {
-  switchMainView('simulator');
   const diseaseSelect = document.getElementById('sim-disease-select');
-  if (diseaseSelect) {
-    diseaseSelect.value = diseaseId;
+  if (!diseaseSelect) {
+    window.location.href = `simulator.html?id=${encodeURIComponent(diseaseId)}`;
+    return;
   }
+  diseaseSelect.value = diseaseId;
   handleSimDiseaseChange(diseaseId);
 }
 
@@ -1784,23 +1785,30 @@ function renderSimulatorGenotypeCards(geneObj) {
   if (!container) return;
 
   const statusStyles = {
-    normal: "border-emerald-500/40 text-emerald-300",
-    caution: "border-amber-500/40 text-amber-300",
-    alert: "border-rose-500/40 text-rose-300",
-    enhanced: "border-cyan-500/40 text-cyan-300"
+    normal: "text-[#11705D]",
+    caution: "text-[#9A5B06]",
+    alert: "text-[#B4233C]",
+    enhanced: "text-[#0F3B5C]"
   };
 
   container.innerHTML = geneObj.genotypes.map(g => {
     const active = g.id === simState.genotypeId;
-    const baseStyle = statusStyles[g.statusLevel] || "border-slate-700 text-slate-300";
+    const baseStyle = statusStyles[g.statusLevel] || "text-[#4A6572]";
+    const dotClass = g.statusLevel === 'normal'
+      ? 'bg-[#168C75]'
+      : g.statusLevel === 'caution'
+        ? 'bg-[#D97706]'
+        : g.statusLevel === 'enhanced'
+          ? 'bg-[#0F3B5C]'
+          : 'bg-[#C83349]';
     return `
       <button type="button" onclick="selectSimGenotype('${escapeHtml(g.id)}')"
-        class="text-left p-3.5 rounded-xl border transition-all ${active ? 'bg-cyan-950/50 border-cyan-400 ring-2 ring-cyan-500/30' : 'bg-[#070b14]/80 border-slate-800 hover:border-slate-600'}">
+        class="text-left p-3.5 rounded-lg border transition-all ${active ? 'bg-[#E8F5F2] border-[#168C75] ring-2 ring-[#168C75]/20' : 'bg-[#F5F8FA] border-[#D8E4EA] hover:bg-white hover:border-[#168C75]/60'}">
         <div class="flex items-center justify-between gap-2 mb-1">
-          <span class="font-mono font-bold text-xs text-white">${escapeHtml(g.label)}</span>
-          <span class="w-2.5 h-2.5 rounded-full ${g.statusLevel === 'normal' ? 'bg-emerald-400' : g.statusLevel === 'caution' ? 'bg-amber-400' : g.statusLevel === 'enhanced' ? 'bg-cyan-400' : 'bg-rose-400'}"></span>
+          <span class="font-mono font-bold text-xs text-[#0F3B5C]">${escapeHtml(g.label)}</span>
+          <span class="w-2.5 h-2.5 rounded-full shrink-0 ${dotClass}"></span>
         </div>
-        <div class="text-[11px] font-medium ${baseStyle}">${escapeHtml(g.phenotype)}</div>
+        <div class="text-[11px] font-semibold ${baseStyle}">${escapeHtml(g.phenotype)}</div>
       </button>
     `;
   }).join('');
@@ -1817,36 +1825,36 @@ function renderSimulatorResults() {
   const flowEl = document.getElementById('sim-2d-flowchart');
   if (flowEl && geno.flowStates) {
     const badgeColor = {
-      normal: 'border-emerald-500/60 bg-emerald-950/35 text-emerald-300',
-      caution: 'border-amber-500/60 bg-amber-950/35 text-amber-300',
-      alert: 'border-rose-500/60 bg-rose-950/35 text-rose-300',
-      enhanced: 'border-cyan-500/60 bg-cyan-950/35 text-cyan-300'
+      normal: 'border-[#BFE3DA] bg-[#F7FCFA] text-[#11705D]',
+      caution: 'border-[#F3D58D] bg-[#FFFDF7] text-[#9A5B06]',
+      alert: 'border-[#F3C0CA] bg-[#FFF9FA] text-[#B4233C]',
+      enhanced: 'border-[#C5D8E5] bg-[#F7FAFC] text-[#0F3B5C]'
     };
     const dotColor = {
-      normal: 'bg-emerald-400',
-      caution: 'bg-amber-400',
-      alert: 'bg-rose-400',
-      enhanced: 'bg-cyan-400'
+      normal: 'bg-[#168C75]',
+      caution: 'bg-[#D97706]',
+      alert: 'bg-[#C83349]',
+      enhanced: 'bg-[#0F3B5C]'
     };
 
     flowEl.innerHTML = geno.flowStates.map((step, i) => {
       const stepLabel = geneObj.flowSteps[i] || `Tahap ${i + 1}`;
       const arrowHtml = i < geno.flowStates.length - 1
-        ? `<div class="hidden md:flex items-center justify-center text-cyan-400 px-1 shrink-0">
+        ? `<div class="hidden md:flex items-center justify-center text-[#168C75] px-1 shrink-0">
              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
            </div>
-           <div class="flex md:hidden items-center justify-center text-cyan-400 py-1">
+           <div class="flex md:hidden items-center justify-center text-[#168C75] py-1">
              <svg class="w-4 h-4 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
            </div>`
         : '';
       return `
-        <div class="flex-1 min-w-0 p-3.5 rounded-xl border ${badgeColor[step.status] || badgeColor.normal} transition-all">
+        <div class="flex-1 min-w-0 p-3.5 rounded-lg border ${badgeColor[step.status] || badgeColor.normal} transition-all">
           <div class="flex items-center justify-between gap-1.5 mb-1">
-            <span class="text-[10px] font-mono uppercase opacity-80">${escapeHtml(stepLabel)}</span>
-            <span class="w-2 h-2 rounded-full ${dotColor[step.status] || dotColor.normal}"></span>
+            <span class="text-[10px] font-mono uppercase font-semibold opacity-85">${escapeHtml(stepLabel)}</span>
+            <span class="w-2 h-2 rounded-full shrink-0 ${dotColor[step.status] || dotColor.normal}"></span>
           </div>
-          <div class="font-heading font-bold text-xs text-white mb-0.5">${escapeHtml(step.title)}</div>
-          <div class="text-[11px] opacity-90 leading-snug">${escapeHtml(step.detail)}</div>
+          <div class="font-heading font-bold text-xs text-[#0F3B5C] mb-0.5">${escapeHtml(step.title)}</div>
+          <div class="text-[11px] text-[#2B475C] leading-snug">${escapeHtml(step.detail)}</div>
         </div>
         ${arrowHtml}
       `;
@@ -1871,9 +1879,9 @@ function renderSimulatorResults() {
   if (refsEl) {
     const refs = disease.references || [];
     refsEl.innerHTML = refs.map(r => `
-      <a href="${sanitizeUrl(r.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-cyan-300 transition">
+      <a href="${sanitizeUrl(r.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5F8FA] border border-[#D8E4EA] hover:border-[#168C75] text-[11px] text-[#0F3B5C] hover:text-[#168C75] transition">
         <span>${escapeHtml(r.title)} (${escapeHtml(r.year)})</span>
-        ${r.pmid && r.pmid !== 'Not Applicable' ? `<span class="font-mono text-[10px] text-slate-400">PMID: ${escapeHtml(r.pmid)}</span>` : ''}
+        ${r.pmid && r.pmid !== 'Not Applicable' ? `<span class="font-mono text-[10px] text-[#4A6572]">PMID: ${escapeHtml(r.pmid)}</span>` : ''}
       </a>
     `).join('');
   }
@@ -1898,10 +1906,10 @@ function renderSimulatorComparison() {
   if (!pA || !pB) return;
 
   const badgeFor = (status) => {
-    if (status === 'normal') return 'text-emerald-300 bg-emerald-950/40 border-emerald-800/60';
-    if (status === 'caution') return 'text-amber-300 bg-amber-950/40 border-amber-800/60';
-    if (status === 'enhanced') return 'text-cyan-300 bg-cyan-950/40 border-cyan-800/60';
-    return 'text-rose-300 bg-rose-950/40 border-rose-800/60';
+    if (status === 'normal') return 'text-[#11705D] bg-[#E8F5F2] border-[#BFE3DA]';
+    if (status === 'caution') return 'text-[#9A5B06] bg-[#FEF7E6] border-[#F3D58D]';
+    if (status === 'enhanced') return 'text-[#0F3B5C] bg-[#EDF3F7] border-[#C5D8E5]';
+    return 'text-[#B4233C] bg-[#FDF0F2] border-[#F3C0CA]';
   };
 
   const rows = [
@@ -1916,12 +1924,12 @@ function renderSimulatorComparison() {
   ];
 
   tbody.innerHTML = rows.map(r => `
-    <tr class="hover:bg-slate-800/30 transition">
-      <td class="py-2.5 px-3 font-medium text-slate-300 w-1/4">${escapeHtml(r.label)}</td>
-      <td class="py-2.5 px-3 ${r.highlight ? 'font-mono font-bold text-white' : 'text-slate-200'} w-[37.5%]">
+    <tr class="hover:bg-[#F5F8FA] transition">
+      <td class="py-2.5 px-4 font-semibold text-[#0F3B5C] w-1/4 bg-[#FAFCFD]">${escapeHtml(r.label)}</td>
+      <td class="py-2.5 px-4 ${r.highlight ? 'font-mono font-bold text-[#0F3B5C]' : 'text-[#2B475C]'} w-[37.5%]">
         ${r.badge ? `<span class="inline-block px-2 py-0.5 rounded border text-[11px] font-semibold ${badgeFor(pA.statusLevel)}">${escapeHtml(r.a)}</span>` : escapeHtml(r.a)}
       </td>
-      <td class="py-2.5 px-3 ${r.highlight ? 'font-mono font-bold text-white' : 'text-slate-200'} w-[37.5%]">
+      <td class="py-2.5 px-4 ${r.highlight ? 'font-mono font-bold text-[#0F3B5C]' : 'text-[#2B475C]'} w-[37.5%]">
         ${r.badge ? `<span class="inline-block px-2 py-0.5 rounded border text-[11px] font-semibold ${badgeFor(pB.statusLevel)}">${escapeHtml(r.b)}</span>` : escapeHtml(r.b)}
       </td>
     </tr>

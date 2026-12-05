@@ -7,22 +7,30 @@
 function draw2DChemicalCanvas(moleculeType) {
   const canvas = document.getElementById('molecule-canvas');
   if (!canvas) return;
+
+  const container = canvas.parentElement;
+  const targetW = container && container.clientWidth > 0 ? container.clientWidth : 380;
+  const targetH = 220;
+  canvas.width = targetW;
+  canvas.height = targetH;
+
   const ctx = canvas.getContext('2d');
   const w = canvas.width;
   const h = canvas.height;
 
-  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#FAFCFD';
+  ctx.fillRect(0, 0, w, h);
 
-  // Background scientific grid
-  ctx.strokeStyle = '#0e1626';
+  // Clean Light-Mode Laboratory Graph Grid
+  ctx.strokeStyle = '#E8F0F4';
   ctx.lineWidth = 1;
-  for (let x = 0; x < w; x += 20) {
+  for (let x = 0; x < w; x += 22) {
     ctx.beginPath();
     ctx.moveTo(x, 0);
     ctx.lineTo(x, h);
     ctx.stroke();
   }
-  for (let y = 0; y < h; y += 20) {
+  for (let y = 0; y < h; y += 22) {
     ctx.beginPath();
     ctx.moveTo(0, y);
     ctx.lineTo(w, y);
@@ -33,20 +41,22 @@ function draw2DChemicalCanvas(moleculeType) {
   if (moleculeType === 'biologic-rasburicase') {
     ctx.save();
     ctx.translate(w / 2, h / 2);
-    ctx.strokeStyle = '#06b6d4';
-    ctx.lineWidth = 2;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(-148, -54, 296, 108);
+    ctx.strokeStyle = '#168C75';
+    ctx.lineWidth = 1.8;
     ctx.setLineDash([5, 4]);
-    ctx.strokeRect(-145, -52, 290, 104);
+    ctx.strokeRect(-148, -54, 296, 108);
     ctx.setLineDash([]);
-    ctx.fillStyle = '#06b6d4';
+    ctx.fillStyle = '#0F3B5C';
     ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('OBAT BIOLOGIS (ENZIM REKOMBINAN)', 0, -20);
-    ctx.fillStyle = '#cbd5e1';
+    ctx.fillStyle = '#2B475C';
     ctx.font = '11px "Inter", sans-serif';
     ctx.fillText('Tetramer Urat Oksidase (~34 kDa/subunit)', 0, 4);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '10px "Fira Code", monospace';
+    ctx.fillStyle = '#168C75';
+    ctx.font = '10px "JetBrains Mono", monospace';
     ctx.fillText('Struktur Rangka 2D Molekul Kecil: Not Applicable', 0, 28);
     ctx.restore();
     return;
@@ -54,6 +64,11 @@ function draw2DChemicalCanvas(moleculeType) {
 
   ctx.save();
   ctx.translate(w / 2, h / 2);
+
+  const scale = Math.min(1, (w - 24) / 340);
+  if (scale < 1) {
+    ctx.scale(scale, scale);
+  }
 
   ctx.lineWidth = 2.2;
   ctx.lineCap = 'round';
@@ -63,16 +78,16 @@ function draw2DChemicalCanvas(moleculeType) {
   ctx.textBaseline = 'middle';
 
   const colors = {
-    C: '#94a3b8',
-    N: '#06b6d4',
-    O: '#f43f5e',
-    S: '#f59e0b',
-    F: '#10b981',
-    Cl: '#10b981',
-    H: '#cbd5e1'
+    C: '#0F3B5C',
+    N: '#0284C7',
+    O: '#C81E3A',
+    S: '#B45309',
+    F: '#168C75',
+    Cl: '#168C75',
+    H: '#4A6572'
   };
 
-  function drawBond(x1, y1, x2, y2, isDouble = false, color = '#64748b') {
+  function drawBond(x1, y1, x2, y2, isDouble = false, color = '#1E3A52') {
     ctx.strokeStyle = color;
     if (!isDouble) {
       ctx.beginPath();
@@ -98,7 +113,7 @@ function draw2DChemicalCanvas(moleculeType) {
     }
   }
 
-  function drawTripleBond(x1, y1, x2, y2, color = '#64748b') {
+  function drawTripleBond(x1, y1, x2, y2, color = '#1E3A52') {
     const dx = x2 - x1;
     const dy = y2 - y1;
     const len = Math.hypot(dx, dy) || 1;
@@ -110,7 +125,7 @@ function draw2DChemicalCanvas(moleculeType) {
   }
 
   function drawAtom(text, x, y, color) {
-    ctx.fillStyle = '#050811';
+    ctx.fillStyle = '#FAFCFD';
     ctx.beginPath();
     ctx.arc(x, y, Math.max(9, text.length * 4.2), 0, Math.PI * 2);
     ctx.fill();

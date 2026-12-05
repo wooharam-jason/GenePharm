@@ -676,55 +676,55 @@ function renderClinicalCases() {
   if (!container) return;
 
   container.innerHTML = CLINICAL_CASES.map(c => `
-    <article class="glass-card rounded-2xl p-4 border border-slate-800 flex flex-col justify-between gap-3">
+    <article class="sci-card p-5 flex flex-col justify-between gap-3.5">
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-cyan-950/70 text-cyan-300 border border-cyan-800/50">
-            Kasus #${c.number} • ${escapeHtml(c.area)}
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#E8F5F2] text-[#168C75] border border-[#BFE3DA]">
+            Kasus #${c.number} · ${escapeHtml(c.area)}
           </span>
-          <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-900 text-amber-300 border border-slate-700">
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#FEF7E6] text-[#9A5B06] border border-[#F3D58D]">
             Kasus Edukasi Fiktif
           </span>
         </div>
-        <h4 class="font-heading font-bold text-sm text-white mb-1.5">${escapeHtml(c.title)}</h4>
-        <p class="text-xs text-slate-300 leading-relaxed mb-2"><strong class="text-slate-200">Profil Pasien:</strong> ${escapeHtml(c.patientProfile)}</p>
-        <div class="bg-[#070b14]/80 rounded-xl p-3 border border-slate-800/90 space-y-1.5 text-[11px]">
-          <div><span class="text-slate-400 font-mono">Kondisi:</span> <span class="text-slate-200">${escapeHtml(c.condition)}</span></div>
-          <div><span class="text-slate-400 font-mono">Terapi:</span> <span class="text-cyan-300">${escapeHtml(c.medication)}</span></div>
-          <div><span class="text-slate-400 font-mono">Hasil Genetik:</span> <span class="text-emerald-300 font-mono font-semibold">${escapeHtml(c.geneticResult)}</span></div>
-          <div><span class="text-slate-400 font-mono">Temuan Klinis:</span> <span class="text-slate-300">${escapeHtml(c.clinicalFindings)}</span></div>
+        <h4 class="font-heading font-bold text-sm text-[#0F3B5C] mb-1.5">${escapeHtml(c.title)}</h4>
+        <p class="text-xs text-[#2B475C] leading-relaxed mb-2.5"><strong class="text-[#0F3B5C]">Profil Pasien:</strong> ${escapeHtml(c.patientProfile)}</p>
+        <div class="bg-[#F5F8FA] rounded-lg p-3 border border-[#D8E4EA] space-y-1.5 text-[11.5px]">
+          <div><span class="text-[#4A6572] font-mono font-semibold">Kondisi:</span> <span class="text-[#0F3B5C]">${escapeHtml(c.condition)}</span></div>
+          <div><span class="text-[#4A6572] font-mono font-semibold">Terapi:</span> <span class="text-[#0F3B5C] font-medium">${escapeHtml(c.medication)}</span></div>
+          <div><span class="text-[#4A6572] font-mono font-semibold">Hasil Genetik:</span> <span class="text-[#168C75] font-mono font-semibold">${escapeHtml(c.geneticResult)}</span></div>
+          <div><span class="text-[#4A6572] font-mono font-semibold">Temuan Klinis:</span> <span class="text-[#2B475C]">${escapeHtml(c.clinicalFindings)}</span></div>
         </div>
-        <div class="mt-2.5 text-xs text-slate-300 leading-relaxed">
-          <strong class="text-amber-300">Masalah Farmakogenomik:</strong> ${escapeHtml(c.pgxProblem)}
+        <div class="mt-2.5 text-xs text-[#2B475C] leading-relaxed">
+          <strong class="text-[#9A5B06]">Masalah Farmakogenomik:</strong> ${escapeHtml(c.pgxProblem)}
         </div>
         <div class="mt-2.5">
-          <div class="text-[11px] font-semibold text-cyan-300 mb-1">Pertanyaan Penalaran Klinis:</div>
-          <ul class="list-disc list-inside text-[11px] text-slate-300 space-y-0.5">
+          <div class="text-[11px] font-semibold text-[#0F3B5C] mb-1">Pertanyaan Penalaran Klinis:</div>
+          <ul class="list-disc list-inside text-[11.5px] text-[#4A6572] space-y-0.5">
             ${c.reasoningQuestions.map(rq => `<li>${escapeHtml(rq)}</li>`).join('')}
           </ul>
         </div>
       </div>
 
-      <div class="pt-2 border-t border-slate-800 space-y-2">
-        <details class="group bg-[#070b14]/70 rounded-xl border border-slate-800 p-2.5">
-          <summary class="cursor-pointer text-xs font-semibold text-emerald-300 flex items-center justify-between select-none">
+      <div class="pt-3 border-t border-[#E7EFF3] space-y-2.5">
+        <details class="group bg-[#F5F8FA] rounded-lg border border-[#D8E4EA] p-3">
+          <summary class="cursor-pointer text-xs font-semibold text-[#168C75] flex items-center justify-between select-none">
             <span>Lihat Pembahasan Berbasis Bukti</span>
-            <span class="text-[10px] font-mono text-slate-400 group-open:hidden">Klik untuk buka</span>
-            <span class="text-[10px] font-mono text-slate-400 hidden group-open:inline">Tutup</span>
+            <span class="text-[10px] font-mono text-[#4A6572] group-open:hidden">Klik untuk buka</span>
+            <span class="text-[10px] font-mono text-[#4A6572] hidden group-open:inline">Tutup</span>
           </summary>
-          <p class="mt-2 text-xs text-slate-300 leading-relaxed">${escapeHtml(c.discussion)}</p>
+          <p class="mt-2 text-xs text-[#2B475C] leading-relaxed">${escapeHtml(c.discussion)}</p>
           <div class="mt-2">
-            <a href="${sanitizeUrl(c.reference.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-cyan-400 hover:underline">
-              Referensi: ${escapeHtml(c.reference.title)} (PMID: ${escapeHtml(c.reference.pmid)})
+            <a href="${sanitizeUrl(c.reference.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-[#0F3B5C] hover:text-[#168C75] hover:underline">
+              Referensi: ${escapeHtml(c.reference.title)} (PMID: ${escapeHtml(c.reference.pmid)}) &nearr;
             </a>
           </div>
         </details>
 
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="openDiseaseFromLearning('${escapeHtml(c.diseaseId)}')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-200 transition">
-            Buka Dossier Penyakit
+          <button type="button" onclick="openDiseaseFromLearning('${escapeHtml(c.diseaseId)}')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#F5F8FA] border border-[#D8E4EA] text-[11px] font-semibold text-[#0F3B5C] transition">
+            Buka Monograf di Database
           </button>
-          <button type="button" onclick="openSimulatorForDisease('${escapeHtml(c.diseaseId)}')" class="px-2.5 py-1 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/60 border border-cyan-800/60 text-[11px] text-cyan-300 transition">
+          <button type="button" onclick="openSimulatorForDisease('${escapeHtml(c.diseaseId)}')" class="px-3 py-1.5 rounded-lg bg-[#E8F5F2] hover:bg-[#D5EEE7] border border-[#BFE3DA] text-[11px] font-semibold text-[#11705D] transition">
             Simulasikan di Simulator
           </button>
         </div>
@@ -734,8 +734,7 @@ function renderClinicalCases() {
 }
 
 function openDiseaseFromLearning(diseaseId) {
-  switchMainView('explorer');
-  selectDisease(diseaseId);
+  window.location.href = `database.html?id=${encodeURIComponent(diseaseId)}`;
 }
 
 function renderQuizProgressBanner() {
@@ -743,20 +742,20 @@ function renderQuizProgressBanner() {
   if (!banner) return;
   const p = loadQuizProgress();
   if (p.latestScore === null) {
-    banner.innerHTML = `<span class="text-slate-400">Belum ada riwayat penyelesaian kuis tersimpan.</span>`;
+    banner.innerHTML = `<span class="text-[#4A6572]">Belum ada riwayat penyelesaian kuis tersimpan.</span>`;
     return;
   }
   const incCount = (p.lastIncorrectIds || []).length;
   banner.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2 w-full">
       <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
-        <span class="text-slate-300">Percobaan: <strong class="text-white">${p.attempts}</strong></span>
-        <span class="text-cyan-300">Skor Terakhir: <strong>${p.latestScore}/${p.latestTotal} (${p.latestPct}%)</strong></span>
-        <span class="text-emerald-300">Skor Terbaik: <strong>${p.bestPct}%</strong></span>
+        <span class="text-[#4A6572]">Percobaan: <strong class="text-[#0F3B5C]">${p.attempts}</strong></span>
+        <span class="text-[#0F3B5C]">Skor Terakhir: <strong>${p.latestScore}/${p.latestTotal} (${p.latestPct}%)</strong></span>
+        <span class="text-[#168C75]">Skor Terbaik: <strong>${p.bestPct}%</strong></span>
       </div>
       <div class="flex items-center gap-2">
-        ${incCount > 0 ? `<button type="button" onclick="startIncorrectReviewFromStorage()" class="px-2.5 py-1 rounded-lg bg-amber-950/70 hover:bg-amber-900/70 border border-amber-700/70 text-[11px] text-amber-300 font-medium transition">Ulas ${incCount} Soal Salah Terakhir</button>` : ''}
-        <button type="button" onclick="clearQuizProgress()" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-400 hover:text-white transition">Reset Riwayat</button>
+        ${incCount > 0 ? `<button type="button" onclick="startIncorrectReviewFromStorage()" class="px-2.5 py-1 rounded-lg bg-[#FEF7E6] hover:bg-[#FDECC4] border border-[#F3D58D] text-[11px] text-[#9A5B06] font-semibold transition">Ulas ${incCount} Soal Salah Terakhir</button>` : ''}
+        <button type="button" onclick="clearQuizProgress()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#F5F8FA] border border-[#D8E4EA] text-[11px] text-[#4A6572] hover:text-[#0F3B5C] transition">Reset Riwayat</button>
       </div>
     </div>
   `;
@@ -777,9 +776,9 @@ function setQuizDifficulty(diff) {
   document.querySelectorAll('.quiz-diff-btn').forEach(btn => {
     const val = btn.getAttribute('data-diff');
     if (val === diff) {
-      btn.className = 'quiz-diff-btn px-3 py-1 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 transition';
+      btn.className = 'quiz-diff-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#168C75] text-white border border-[#168C75] transition';
     } else {
-      btn.className = 'quiz-diff-btn px-3 py-1 rounded-xl text-xs font-medium bg-[#070b14] text-slate-300 border border-slate-800 hover:border-cyan-500/40 transition';
+      btn.className = 'quiz-diff-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-[#4A6572] border border-[#D8E4EA] hover:border-[#168C75] hover:text-[#0F3B5C] transition';
     }
   });
   renderQuizQuestion();
@@ -867,7 +866,7 @@ function renderQuizQuestion() {
 
   const total = quizState.questions.length;
   if (total === 0) {
-    container.innerHTML = `<p class="text-xs text-slate-400">Tidak ada soal pada filter ini.</p>`;
+    container.innerHTML = `<p class="text-xs text-[#4A6572]">Tidak ada soal pada filter ini.</p>`;
     return;
   }
 
@@ -878,18 +877,18 @@ function renderQuizQuestion() {
 
     container.innerHTML = `
       <div class="space-y-4">
-        <div class="p-5 rounded-2xl bg-[#070b14]/90 border border-cyan-500/40 text-center space-y-2">
-          <div class="text-xs font-mono uppercase text-cyan-400">Hasil Evaluasi Kuis Farmakogenomik</div>
-          <div class="text-3xl font-heading font-extrabold text-white">${score} / ${total} <span class="text-cyan-400">(${pct}%)</span></div>
-          <p class="text-xs text-slate-300">
+        <div class="p-6 rounded-xl bg-[#F5F8FA] border border-[#BFE3DA] text-center space-y-2">
+          <div class="text-xs font-mono font-semibold uppercase text-[#168C75]">Hasil Evaluasi Kuis Farmakogenomik</div>
+          <div class="text-3xl font-heading font-extrabold text-[#0F3B5C]">${score} / ${total} <span class="text-[#168C75]">(${pct}%)</span></div>
+          <p class="text-xs text-[#4A6572] max-w-xl mx-auto">
             ${pct >= 80 ? 'Pemahaman sangat baik terhadap konsep farmakogenomik, mekanisme obat, dan pedoman klinis.' : pct >= 60 ? 'Pemahaman cukup baik. Tinjau kembali soal yang masih keliru untuk memperkuat interpretasi klinis.' : 'Disarankan mengulas kembali kasus klinis dan mencoba kuis ulang.'}
           </p>
           <div class="flex flex-wrap justify-center gap-2.5 pt-2">
-            <button type="button" onclick="restartQuiz(false)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white text-xs font-semibold transition">
+            <button type="button" onclick="restartQuiz(false)" class="px-4 py-2 rounded-lg bg-[#168C75] hover:bg-[#11705D] text-white text-xs font-semibold transition">
               Mulai Ulang Kuis
             </button>
             ${incorrectList.length > 0 ? `
-              <button type="button" onclick="restartQuiz(true)" class="px-4 py-2 rounded-xl bg-amber-950/70 hover:bg-amber-900/70 border border-amber-700/70 text-amber-200 text-xs font-semibold transition">
+              <button type="button" onclick="restartQuiz(true)" class="px-4 py-2 rounded-lg bg-[#FEF7E6] hover:bg-[#FDECC4] border border-[#F3D58D] text-[#9A5B06] text-xs font-semibold transition">
                 Latih Ulang ${incorrectList.length} Soal Salah
               </button>` : ''}
           </div>
@@ -897,25 +896,25 @@ function renderQuizQuestion() {
 
         ${incorrectList.length > 0 ? `
           <div class="space-y-2.5">
-            <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-amber-300">Tinjauan Jawaban yang Masih Keliru (${incorrectList.length})</h4>
+            <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-[#9A5B06]">Tinjauan Jawaban yang Masih Keliru (${incorrectList.length})</h4>
             ${incorrectList.map(q => {
               const ans = quizState.answers[q.id];
               return `
-                <div class="p-3.5 rounded-xl bg-[#070b14]/80 border border-rose-800/50 space-y-1.5 text-xs">
-                  <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                    <span>${escapeHtml(q.difficulty)} • ${escapeHtml(q.topic)}</span>
+                <div class="p-4 rounded-lg bg-[#FFF9FA] border border-[#F3C0CA] space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#4A6572]">
+                    <span>${escapeHtml(q.difficulty)} · ${escapeHtml(q.topic)}</span>
                   </div>
-                  <p class="font-semibold text-white">${escapeHtml(q.question)}</p>
-                  <div class="text-rose-300">Jawaban Anda: ${escapeHtml(q.options[ans.selectedIndex])}</div>
-                  <div class="text-emerald-300 font-semibold">Jawaban Benar: ${escapeHtml(q.options[q.correctIndex])}</div>
-                  <p class="text-slate-300 leading-relaxed">${escapeHtml(q.explanation)}</p>
-                  <p class="text-amber-200/90 leading-relaxed"><strong>Miskonsepsi kunci:</strong> ${escapeHtml(q.misconception)}</p>
-                  <a href="${sanitizeUrl(q.ref.url)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-mono text-cyan-400 hover:underline">${escapeHtml(q.ref.title)}</a>
+                  <p class="font-semibold text-[#0F3B5C]">${escapeHtml(q.question)}</p>
+                  <div class="text-[#B4233C]">Jawaban Anda: ${escapeHtml(q.options[ans.selectedIndex])}</div>
+                  <div class="text-[#11705D] font-semibold">Jawaban Benar: ${escapeHtml(q.options[q.correctIndex])}</div>
+                  <p class="text-[#2B475C] leading-relaxed">${escapeHtml(q.explanation)}</p>
+                  <p class="text-[#9A5B06] leading-relaxed"><strong>Miskonsepsi kunci:</strong> ${escapeHtml(q.misconception)}</p>
+                  <a href="${sanitizeUrl(q.ref.url)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-mono text-[#0F3B5C] hover:text-[#168C75] hover:underline">${escapeHtml(q.ref.title)} &nearr;</a>
                 </div>
               `;
             }).join('')}
           </div>
-        ` : `<div class="p-4 rounded-xl bg-emerald-950/30 border border-emerald-800/50 text-xs text-emerald-300 text-center">Luar biasa! Seluruh soal pada sesi ini dijawab dengan benar.</div>`}
+        ` : `<div class="p-4 rounded-lg bg-[#E8F5F2] border border-[#BFE3DA] text-xs font-semibold text-[#11705D] text-center">Luar biasa! Seluruh soal pada sesi ini dijawab dengan benar.</div>`}
       </div>
     `;
     return;
@@ -924,96 +923,91 @@ function renderQuizQuestion() {
   const q = quizState.questions[quizState.currentIndex];
   const progressPct = Math.round(((quizState.currentIndex + (quizState.submitted ? 1 : 0)) / total) * 100);
   const diffColor = q.difficulty === 'Basic'
-    ? 'bg-emerald-950 text-emerald-300 border-emerald-800/60'
+    ? 'bg-[#E8F5F2] text-[#11705D] border-[#BFE3DA]'
     : q.difficulty === 'Intermediate'
-      ? 'bg-amber-950 text-amber-300 border-amber-800/60'
-      : 'bg-rose-950 text-rose-300 border-rose-800/60';
+      ? 'bg-[#FEF7E6] text-[#9A5B06] border-[#F3D58D]'
+      : 'bg-[#FDF0F2] text-[#B4233C] border-[#F3C0CA]';
   const letters = ['A', 'B', 'C', 'D'];
   const relatedCase = CLINICAL_CASES.find(c => c.id === q.caseId);
 
   container.innerHTML = `
     <div class="space-y-4">
-      <!-- Progress Bar & Metadata -->
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="font-mono font-bold text-cyan-300">Soal ${quizState.currentIndex + 1} dari ${total}</span>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-mono border ${diffColor}">${escapeHtml(q.difficulty)}</span>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-900 text-slate-300 border border-slate-700">${escapeHtml(q.topic)}</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono font-bold text-[#0F3B5C]">Soal ${quizState.currentIndex + 1} dari ${total}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${diffColor}">${escapeHtml(q.difficulty)}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-[#EDF3F7] text-[#4A6572] border border-[#D8E4EA]">${escapeHtml(q.topic)}</span>
           </div>
-          ${relatedCase ? `<span class="text-[11px] text-slate-400 font-mono">Terkait Kasus #${relatedCase.number}</span>` : ''}
+          ${relatedCase ? `<span class="text-[11px] text-[#4A6572] font-mono">Terkait Kasus #${relatedCase.number}</span>` : ''}
         </div>
-        <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-          <div class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300" style="width: ${progressPct}%"></div>
+        <div class="w-full h-2 bg-[#EDF3F7] rounded-full overflow-hidden border border-[#D8E4EA]">
+          <div class="h-full bg-[#168C75] transition-all duration-300" style="width: ${progressPct}%"></div>
         </div>
       </div>
 
-      <!-- Question Stem -->
-      <div class="p-4 rounded-xl bg-[#070b14]/80 border border-slate-800">
-        <h4 class="font-heading font-bold text-sm sm:text-base text-white leading-relaxed">${escapeHtml(q.question)}</h4>
+      <div class="p-4 rounded-lg bg-[#F5F8FA] border border-[#D8E4EA]">
+        <h4 class="font-heading font-bold text-sm sm:text-[15px] text-[#0F3B5C] leading-relaxed">${escapeHtml(q.question)}</h4>
       </div>
 
-      <!-- 4 Answer Options -->
-      <div class="space-y-2.5">
+      <div class="space-y-2">
         ${q.options.map((opt, idx) => {
           const isSelected = quizState.selectedOption === idx;
           const isCorrectOpt = idx === q.correctIndex;
-          let optClass = 'bg-[#070b14]/80 border-slate-800 hover:border-cyan-500/50 text-slate-200';
+          let optClass = 'bg-white border-[#D8E4EA] hover:border-[#168C75] hover:bg-[#F5F8FA] text-[#2B475C]';
           if (quizState.submitted) {
             if (isCorrectOpt) {
-              optClass = 'bg-emerald-950/50 border-emerald-500 text-emerald-200';
+              optClass = 'bg-[#E8F5F2] border-[#168C75] text-[#0F3B5C] font-semibold';
             } else if (isSelected && !isCorrectOpt) {
-              optClass = 'bg-rose-950/50 border-rose-500 text-rose-200';
+              optClass = 'bg-[#FDF0F2] border-[#C83349] text-[#B4233C]';
             } else {
-              optClass = 'bg-[#070b14]/50 border-slate-800/60 text-slate-400';
+              optClass = 'bg-[#FAFCFD] border-[#E7EFF3] text-[#647C88]';
             }
           } else if (isSelected) {
-            optClass = 'bg-cyan-950/50 border-cyan-400 text-white ring-2 ring-cyan-500/25';
+            optClass = 'bg-[#E8F5F2] border-[#168C75] text-[#0F3B5C] ring-2 ring-[#168C75]/20 font-medium';
           }
           return `
             <button type="button" onclick="selectQuizOption(${idx})" ${quizState.submitted ? 'disabled' : ''}
-              class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-3 ${optClass}">
-              <span class="shrink-0 w-6 h-6 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center font-mono font-bold text-xs">${letters[idx]}</span>
+              class="w-full text-left p-3.5 rounded-lg border text-xs sm:text-[13px] transition flex items-start gap-3 ${optClass}">
+              <span class="shrink-0 w-6 h-6 rounded bg-[#F5F8FA] border border-[#D8E4EA] text-[#0F3B5C] flex items-center justify-center font-mono font-bold text-xs">${letters[idx]}</span>
               <span class="leading-relaxed">${escapeHtml(opt)}</span>
             </button>
           `;
         }).join('')}
       </div>
 
-      <!-- Action Buttons -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div class="flex items-center gap-2">
           ${!quizState.submitted ? `
             <button type="button" onclick="submitQuizAnswer()" ${quizState.selectedOption === null ? 'disabled' : ''}
-              class="px-5 py-2 rounded-xl text-xs font-semibold transition ${quizState.selectedOption === null ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white shadow-lg shadow-cyan-900/30'}">
+              class="px-5 py-2 rounded-lg text-xs font-semibold transition ${quizState.selectedOption === null ? 'bg-[#EDF3F7] text-[#9BB4C2] border border-[#D8E4EA] cursor-not-allowed' : 'bg-[#168C75] hover:bg-[#11705D] text-white'}">
               Kirim Jawaban
             </button>
           ` : `
             <button type="button" onclick="nextQuizQuestion()"
-              class="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white text-xs font-semibold shadow-lg shadow-cyan-900/30 transition">
-              ${quizState.currentIndex + 1 < total ? 'Soal Berikutnya →' : 'Lihat Skor Akhir →'}
+              class="px-5 py-2 rounded-lg bg-[#168C75] hover:bg-[#11705D] text-white text-xs font-semibold transition">
+              ${quizState.currentIndex + 1 < total ? 'Soal Berikutnya &rarr;' : 'Lihat Skor Akhir &rarr;'}
             </button>
           `}
         </div>
-        <button type="button" onclick="restartQuiz(false)" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300 transition">
+        <button type="button" onclick="restartQuiz(false)" class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#F5F8FA] border border-[#D8E4EA] text-xs font-medium text-[#4A6572] hover:text-[#0F3B5C] transition">
           Ulangi Kuis
         </button>
       </div>
 
-      <!-- Immediate Post-Submission Feedback -->
       ${quizState.submitted ? (() => {
         const isCorrect = quizState.selectedOption === q.correctIndex;
         return `
-          <div class="p-4 rounded-xl border ${isCorrect ? 'bg-emerald-950/35 border-emerald-600/60' : 'bg-rose-950/35 border-rose-600/60'} space-y-2 text-xs">
-            <div class="flex items-center gap-2 font-heading font-bold text-sm ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+          <div class="p-4 rounded-lg border ${isCorrect ? 'bg-[#F7FCFA] border-[#BFE3DA] border-l-4 border-l-[#168C75]' : 'bg-[#FFF9FA] border-[#F3C0CA] border-l-4 border-l-[#C83349]'} space-y-2 text-xs">
+            <div class="flex items-center gap-2 font-heading font-bold text-sm ${isCorrect ? 'text-[#11705D]' : 'text-[#B4233C]'}">
               <span>${isCorrect ? 'Jawaban Benar' : 'Jawaban Belum Tepat'}</span>
               <span class="text-xs font-mono">(${letters[q.correctIndex]})</span>
             </div>
-            <p class="text-slate-200 leading-relaxed"><strong>Penjelasan:</strong> ${escapeHtml(q.explanation)}</p>
-            <p class="text-amber-200/90 leading-relaxed"><strong>Miskonsepsi & Mengapa Opsi Lain Salah:</strong> ${escapeHtml(q.misconception)}</p>
+            <p class="text-[#2B475C] leading-relaxed"><strong class="text-[#0F3B5C]">Penjelasan:</strong> ${escapeHtml(q.explanation)}</p>
+            <p class="text-[#9A5B06] leading-relaxed"><strong>Miskonsepsi &amp; Mengapa Opsi Lain Salah:</strong> ${escapeHtml(q.misconception)}</p>
             <div class="pt-1">
-              <a href="${sanitizeUrl(q.ref.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-300 hover:underline">
-                Referensi Ilmiah: ${escapeHtml(q.ref.title)} ↗
+              <a href="${sanitizeUrl(q.ref.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[11px] text-[#0F3B5C] hover:text-[#168C75] hover:underline">
+                Referensi Ilmiah: ${escapeHtml(q.ref.title)} &nearr;
               </a>
             </div>
           </div>

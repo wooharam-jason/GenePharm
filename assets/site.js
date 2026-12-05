@@ -77,6 +77,7 @@ function initGlobalChrome(activePage) {
   const navItems = [
     { id: 'home', label: 'Home', href: 'index.html' },
     { id: 'database', label: 'Explore Database', href: 'database.html' },
+    { id: 'simulator', label: 'Simulator', href: 'simulator.html' },
     { id: 'knowledge', label: 'Knowledge Center', href: 'knowledge.html' },
     { id: 'about', label: 'About', href: 'about.html' }
   ];
@@ -195,8 +196,9 @@ function initGlobalChrome(activePage) {
               <ul class="space-y-2 text-xs">
                 <li><a href="index.html" class="text-[#4A6572] hover:text-[#168C75] transition">Home</a></li>
                 <li><a href="database.html" class="text-[#4A6572] hover:text-[#168C75] transition">Explore Database</a></li>
-                <li><a href="knowledge.html" class="text-[#4A6572] hover:text-[#168C75] transition">Knowledge Center</a></li>
-                <li><a href="about.html" class="text-[#4A6572] hover:text-[#168C75] transition">About GenePharm</a></li>
+                <li><a href="simulator.html" class="text-[#4A6572] hover:text-[#168C75] transition">Virtual Patient Simulator</a></li>
+                <li><a href="knowledge.html" class="text-[#4A6572] hover:text-[#168C75] transition">Knowledge Center &amp; Quiz</a></li>
+                <li><a href="about.html" class="text-[#4A6572] hover:text-[#168C75] transition">About &amp; Scientific Sources</a></li>
               </ul>
             </div>
 
