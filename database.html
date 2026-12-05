@@ -154,8 +154,8 @@
 
       <!-- Prominent Search Bar & Category Filter Pills -->
       <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
-        <div class="relative w-full lg:w-[420px] shrink-0">
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5E7387]">
+        <div class="gp-search-wrap relative w-full lg:w-[420px] shrink-0">
+          <div class="gp-search-icon absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5E7387]">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </div>
           <input
@@ -197,6 +197,16 @@
           <h2 data-i18n="db.indexTitle" class="font-heading font-bold text-xs tracking-wider text-[#20364D] uppercase">Disease &amp; Gene Index</h2>
         </div>
         <span id="disease-badge-count" class="text-[11px] font-mono font-semibold text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">0</span>
+      </div>
+
+      <div class="px-4 py-2 bg-[#F8FAFC]/80 border-b border-[#EDF2F7] flex items-center justify-between gap-2 text-[11px]">
+        <label for="disease-sort-select" data-i18n="ux.sortLabel" class="font-mono font-semibold text-[#5E7387] shrink-0">Sort:</label>
+        <select id="disease-sort-select" onchange="setDiseaseSort(this.value)" class="flex-1 min-w-0 bg-white border border-[#E1ECEB] hover:border-[#B9E2DF] rounded-lg px-2 py-1 text-[11px] font-medium text-[#20364D] focus:outline-none focus:border-[#318F89] transition cursor-pointer">
+          <option value="default" data-i18n="ux.sortDefault">Curated Order</option>
+          <option value="az" data-i18n="ux.sortAZ">Condition (A–Z)</option>
+          <option value="gene" data-i18n="ux.sortGene">Gene (A–Z)</option>
+          <option value="category" data-i18n="ux.sortCategory">Category</option>
+        </select>
       </div>
 
       <div id="disease-list-container" class="divide-y divide-[#EDF2F7] max-h-72 sm:max-h-80 lg:max-h-[calc(100vh-160px)] overflow-y-auto custom-scroll"></div>
@@ -278,14 +288,14 @@
 
             <div class="lg:col-span-4 sci-surface-soft p-5 self-start space-y-2">
               <div data-i18n="detail.normalGeneFunc" class="text-[11px] font-mono uppercase font-bold tracking-wider text-[#318F89]">Normal Biological Gene Function</div>
-              <p id="detail-normal-gene-function" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
+              <p id="detail-normal-gene-function" data-readmore data-readmore-limit="260" data-readmore-height="112" data-readmore-bg="#EAF4FA" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
             </div>
           </div>
         </div>
       </article>
 
       <!-- 2. PHARMACOLOGY, MoA & PHARMACOKINETICS (ADME) -->
-      <article id="sec-pharmacology" class="sci-prose-section scroll-mt-24">
+      <article id="sec-pharmacology" data-accordion-section class="sci-prose-section scroll-mt-24">
         <div class="sci-section-header flex-wrap">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#20364D]"></span>
@@ -308,18 +318,18 @@
 
             <div class="sci-editorial-block space-y-1.5">
               <h4 data-i18n="detail.moa" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#20364D]">Mechanism of Action (MoA)</h4>
-              <p id="detail-moa" class="text-[14px] text-[#33485E] leading-[1.7]"></p>
+              <p id="detail-moa" data-readmore data-readmore-limit="280" data-readmore-height="108" class="text-[14px] text-[#33485E] leading-[1.7]"></p>
             </div>
 
             <div class="sci-editorial-block-teal space-y-1.5">
               <h4 data-i18n="detail.geneticInfluence" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#318F89]">Genetic Influence on Drug Response</h4>
-              <p id="detail-genetic-influence" class="text-[14px] text-[#33485E] leading-[1.7]"></p>
+              <p id="detail-genetic-influence" data-readmore data-readmore-limit="280" data-readmore-height="108" class="text-[14px] text-[#33485E] leading-[1.7]"></p>
             </div>
           </div>
 
           <div class="p-4 sm:p-5 rounded-xl bg-[#FFF8F9] border border-[#F3C0CA] border-l-4 border-l-[#C83349] space-y-1.5">
             <div data-i18n="detail.adr" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#B4233C]">Relevant Adverse Drug Reactions (ADR)</div>
-            <p id="detail-adr" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
+            <p id="detail-adr" data-readmore data-readmore-limit="300" data-readmore-height="104" data-readmore-bg="#FFF8F9" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
           </div>
 
           <div class="pt-5 border-t border-[#EDF2F7] space-y-3.5">
@@ -328,28 +338,28 @@
               <span data-i18n="detail.admeSub" class="font-mono text-[10.5px] text-[#5E7387]">Absorption → Distribution → Metabolism → Excretion</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              <div class="bg-[#F8FAFC] p-4 rounded-xl border border-[#E1ECEB] space-y-2">
+              <div class="gp-card-lift bg-[#F8FAFC] p-4 rounded-xl border border-[#E1ECEB] space-y-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-lg bg-[#EAF4FA] text-[#20364D] font-mono font-bold text-xs flex items-center justify-center">A</span>
                   <span data-i18n="detail.adme.a" class="font-mono font-bold uppercase text-[#20364D] text-[11px]">Absorption (A)</span>
                 </div>
                 <p id="detail-pk-absorption" class="text-[13px] text-[#475569] leading-[1.6]"></p>
               </div>
-              <div class="bg-[#F8FAFC] p-4 rounded-xl border border-[#E1ECEB] space-y-2">
+              <div class="gp-card-lift bg-[#F8FAFC] p-4 rounded-xl border border-[#E1ECEB] space-y-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-lg bg-[#EAF4FA] text-[#20364D] font-mono font-bold text-xs flex items-center justify-center">D</span>
                   <span data-i18n="detail.adme.d" class="font-mono font-bold uppercase text-[#20364D] text-[11px]">Distribution (D)</span>
                 </div>
                 <p id="detail-pk-distribution" class="text-[13px] text-[#475569] leading-[1.6]"></p>
               </div>
-              <div class="bg-[#E8F6F5]/45 p-4 rounded-xl border border-[#B9E2DF] space-y-2">
+              <div class="gp-card-lift bg-[#E8F6F5]/45 p-4 rounded-xl border border-[#B9E2DF] space-y-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-lg bg-[#318F89] text-white font-mono font-bold text-xs flex items-center justify-center">M</span>
                   <span data-i18n="detail.adme.m" class="font-mono font-bold uppercase text-[#1D5E5A] text-[11px]">Metabolism (M)</span>
                 </div>
                 <p id="detail-pk-metabolism" class="text-[13px] text-[#33485E] leading-[1.6]"></p>
               </div>
-              <div class="bg-[#F8FAFC] p-4 rounded-xl border border-[#E1ECEB] space-y-2">
+              <div class="gp-card-lift bg-[#F8FAFC] p-4 rounded-xl border border-[#E1ECEB] space-y-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-lg bg-[#EAF4FA] text-[#20364D] font-mono font-bold text-xs flex items-center justify-center">E</span>
                   <span data-i18n="detail.adme.e" class="font-mono font-bold uppercase text-[#20364D] text-[11px]">Excretion (E)</span>
@@ -362,7 +372,7 @@
       </article>
 
       <!-- 3. PHENOTYPE CLASSIFICATION MATRIX -->
-      <article id="sec-phenotype" class="sci-card overflow-hidden scroll-mt-24">
+      <article id="sec-phenotype" data-accordion-section class="sci-card overflow-hidden scroll-mt-24">
         <div class="sci-section-header">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#318F89]"></span>
@@ -374,7 +384,7 @@
       </article>
 
       <!-- 4. CLINICAL PHARMACY: INTERACTIONS & MONITORING -->
-      <article id="sec-clinical" class="sci-prose-section scroll-mt-24">
+      <article id="sec-clinical" data-accordion-section class="sci-prose-section scroll-mt-24">
         <div class="sci-section-header">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>
@@ -383,19 +393,19 @@
           <span data-i18n="detail.clinicalBadge" class="text-[10.5px] font-mono font-semibold text-[#9A5B06] bg-[#FEF7E6] px-2.5 py-0.5 rounded-full border border-[#F3D58D]">Monitoring &amp; Safety</span>
         </div>
         <div class="p-6 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6 bg-white">
-          <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] space-y-2">
+          <div class="gp-card-lift p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] space-y-2">
             <div data-i18n="detail.interactions" class="text-[#B4233C] font-bold text-[11px] font-mono uppercase tracking-wider">Drug Interactions &amp; Phenoconversion</div>
-            <p id="detail-interactions" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
+            <p id="detail-interactions" data-readmore data-readmore-limit="280" data-readmore-height="112" data-readmore-bg="#F8FAFC" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
           </div>
-          <div class="p-5 rounded-xl bg-[#EAF4FA]/50 border border-[#CFE4F2] space-y-2">
+          <div class="gp-card-lift p-5 rounded-xl bg-[#EAF4FA]/50 border border-[#CFE4F2] space-y-2">
             <div data-i18n="detail.monitoring" class="text-[#20364D] font-bold text-[11px] font-mono uppercase tracking-wider">Clinical &amp; Laboratory Monitoring Parameters</div>
-            <p id="detail-monitoring" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
+            <p id="detail-monitoring" data-readmore data-readmore-limit="280" data-readmore-height="112" data-readmore-bg="#F3F8FC" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
           </div>
         </div>
       </article>
 
       <!-- 5. VERIFIED RSID / VARIANT TABLE -->
-      <article id="sec-variants" class="sci-card overflow-hidden scroll-mt-24">
+      <article id="sec-variants" data-accordion-section class="sci-card overflow-hidden scroll-mt-24">
         <div class="sci-section-header">
           <div class="flex items-center gap-2.5">
             <svg class="w-4 h-4 text-[#318F89]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
@@ -455,7 +465,7 @@
                   <button id="mol3d-spin-btn" type="button" onclick="toggleMolecule3DSpin()" data-i18n="chem.btn.spinOn" class="px-2.5 py-1 rounded-full bg-[#E8F6F5] hover:bg-[#D5EFEA] text-[#1D5E5A] border border-[#B9E2DF] text-[10.5px] font-mono font-semibold transition">
                     Spin: On
                   </button>
-                  <button type="button" onclick="resetMolecule3DView()" class="px-3 py-1 rounded-full bg-[#318F89] hover:bg-[#267570] text-white text-[10.5px] font-mono font-semibold transition inline-flex items-center gap-1">
+                  <button type="button" onclick="resetMolecule3DView()" class="gp-icon-spin-hover px-3 py-1 rounded-full bg-[#318F89] hover:bg-[#267570] text-white text-[10.5px] font-mono font-semibold transition inline-flex items-center gap-1">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                     <span data-i18n="chem.btn.resetView">Reset View</span>
                   </button>
@@ -530,7 +540,13 @@
                 <div><span data-i18n="chem.formula" class="text-[#5E7387]">Formula:</span> <span id="param-formula" class="text-[#20364D] font-semibold">-</span></div>
                 <div><span data-i18n="chem.cid" class="text-[#5E7387]">PubChem CID:</span> <span id="param-cid-value" class="text-[#318F89] font-semibold">-</span></div>
               </div>
-              <div class="truncate" id="param-smiles-wrap"><span data-i18n="chem.smiles" class="text-[#5E7387]">SMILES:</span> <span id="param-smiles" class="text-[#33485E]">-</span></div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="truncate min-w-0" id="param-smiles-wrap"><span data-i18n="chem.smiles" class="text-[#5E7387]">SMILES:</span> <span id="param-smiles" class="text-[#33485E]">-</span></div>
+                <button id="copy-smiles-btn" type="button" onclick="copyActiveSmiles()" data-i18n-title="ux.copySmiles" class="no-print shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white hover:bg-[#E8F6F5] border border-[#E1ECEB] hover:border-[#B9E2DF] text-[10px] font-mono font-semibold text-[#5E7387] hover:text-[#1D5E5A] transition">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  <span data-i18n="ux.copySmiles">Copy SMILES</span>
+                </button>
+              </div>
             </div>
           </div>
         </article>
@@ -568,7 +584,7 @@
       </div>
 
       <!-- 7. GUIDELINE SUMMARY CARD -->
-      <article id="sec-guidelines" class="sci-card overflow-hidden scroll-mt-24">
+      <article id="sec-guidelines" data-accordion-section class="sci-card overflow-hidden scroll-mt-24">
         <div class="sci-section-header">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#318F89]"></span>
@@ -580,7 +596,7 @@
       </article>
 
       <!-- 8. HYBRID LIVE SCIENTIFIC API ENRICHMENT (LAYER 2) -->
-      <article id="live-api-card" class="no-print sci-card overflow-hidden scroll-mt-24">
+      <article id="live-api-card" data-accordion-section class="no-print sci-card overflow-hidden scroll-mt-24">
         <div id="sec-live-api" class="sci-section-header flex-wrap">
           <div>
             <h3 data-i18n="detail.liveApiHeader" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Live Scientific Database Integration (Layer 2 — On-Demand)</h3>
@@ -603,7 +619,7 @@
       </article>
 
       <!-- 9. SCIENTIFIC REFERENCES (LAYER 3) -->
-      <article id="sec-references" class="sci-prose-section scroll-mt-24">
+      <article id="sec-references" data-accordion-section class="sci-prose-section scroll-mt-24">
         <div class="sci-section-header">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#20364D]"></span>
@@ -635,8 +651,8 @@
   </main>
 
   <!-- CUSTOM DISEASE INPUT MODAL -->
-  <div id="custom-disease-modal" class="no-print fixed inset-0 z-50 bg-[#20364D]/45 backdrop-blur-[2px] hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-[#E1ECEB] w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scroll shadow-2xl">
+  <div id="custom-disease-modal" class="gp-modal-backdrop no-print fixed inset-0 z-50 bg-[#20364D]/45 backdrop-blur-[2px] hidden flex items-center justify-center p-4">
+    <div class="gp-modal-panel bg-white rounded-2xl border border-[#E1ECEB] w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scroll shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-[#E1ECEB] bg-[#F8FAFC]">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-[#E8F6F5] border border-[#B9E2DF] text-[#318F89] flex items-center justify-center font-bold font-mono text-base">+</div>

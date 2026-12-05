@@ -601,6 +601,24 @@ window.GENEPHARM_I18N_ID = {
   "toast.pubchemSearching": "Mencari \"{drug}\" di PubChem PUG REST API...",
   "toast.pubchemAutofillOk": "Berhasil diambil dari PubChem (CID {cid} — {title}). Silakan tinjau nilai sebelum menyimpan.",
   "toast.pubchemAutofillToast": "Data molekul {title} berhasil diambil dari PubChem.",
-  "toast.customSaved": "Data tambahan pengguna disimpan (berlabel Belum Diverifikasi)!"
+  "toast.customSaved": "Data tambahan pengguna disimpan (berlabel Belum Diverifikasi)!",
+
+  // UX Micro-Interactions & Progressive Disclosure
+  "ux.readMore": "Baca selengkapnya",
+  "ux.showLess": "Tampilkan lebih ringkas",
+  "ux.collapseSection": "Ciutkan bagian",
+  "ux.expandSection": "Bentangkan bagian",
+  "ux.backToTop": "Kembali ke atas",
+  "ux.copySmiles": "Salin SMILES",
+  "ux.copied": "Tersalin",
+  "ux.smilesCopied": "SMILES berhasil disalin ke clipboard.",
+  "ux.sortLabel": "Urutkan:",
+  "ux.sortDefault": "Urutan Kurasi",
+  "ux.sortAZ": "Kondisi (A–Z)",
+  "ux.sortGene": "Gen (A–Z)",
+  "ux.sortCategory": "Kategori",
+  "ux.showAllRefs": "Tampilkan seluruh {count} referensi",
+  "ux.showFewerRefs": "Tampilkan lebih sedikit referensi",
+  "ux.quizProgress": "Progres: {cur} / {total}"
 };
 

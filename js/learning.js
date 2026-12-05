@@ -678,8 +678,9 @@ function renderClinicalCases() {
 
   container.innerHTML = CLINICAL_CASES.map(rawCase => {
     const c = window.GenePharmI18n ? window.GenePharmI18n.localizeClinicalCase(rawCase) : rawCase;
+    const discId = `case-disc-${escapeHtml(c.id)}`;
     return `
-    <article class="sci-card p-5 flex flex-col justify-between gap-3.5">
+    <article class="sci-card gp-card-lift p-5 flex flex-col justify-between gap-3.5">
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-bold bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">
@@ -709,19 +710,25 @@ function renderClinicalCases() {
       </div>
 
       <div class="pt-3.5 border-t border-[#EDF2F7] space-y-3">
-        <details class="group bg-[#F8FAFC] rounded-xl border border-[#E1ECEB] p-3.5">
-          <summary class="cursor-pointer text-xs font-semibold text-[#318F89] flex items-center justify-between select-none">
+        <div class="bg-[#F8FAFC] rounded-xl border border-[#E1ECEB] p-3.5">
+          <button type="button" onclick="toggleCaseDiscussion('${discId}', this)" aria-expanded="false" aria-controls="${discId}" class="w-full cursor-pointer text-xs font-semibold text-[#318F89] flex items-center justify-between gap-2 select-none text-left">
             <span>${escapeHtml(tr('cases.viewDiscussion'))}</span>
-            <span class="text-[10.5px] font-mono text-[#5E7387] group-open:hidden">${escapeHtml(tr('cases.clickOpen'))}</span>
-            <span class="text-[10.5px] font-mono text-[#5E7387] hidden group-open:inline">${escapeHtml(tr('cases.close'))}</span>
-          </summary>
-          <p class="mt-2.5 text-[13px] text-[#33485E] leading-[1.68]">${escapeHtml(c.discussion)}</p>
-          <div class="mt-2.5">
-            <a href="${sanitizeUrl(c.reference.url)}" target="_blank" rel="noopener noreferrer" class="text-[11.5px] font-mono text-[#20364D] hover:text-[#318F89] hover:underline">
-              ${escapeHtml(tr('cases.ref'))} ${escapeHtml(c.reference.title)} (PMID: ${escapeHtml(c.reference.pmid)}) &nearr;
-            </a>
+            <span class="inline-flex items-center gap-1.5 text-[10.5px] font-mono text-[#5E7387] shrink-0">
+              <span data-case-toggle-label>${escapeHtml(tr('cases.clickOpen'))}</span>
+              <svg class="gp-chevron w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </button>
+          <div id="${discId}" class="gp-accordion-body is-collapsed">
+            <div class="gp-accordion-inner">
+              <p class="mt-2.5 text-[13px] text-[#33485E] leading-[1.68]">${escapeHtml(c.discussion)}</p>
+              <div class="mt-2.5">
+                <a href="${sanitizeUrl(c.reference.url)}" target="_blank" rel="noopener noreferrer" class="text-[11.5px] font-mono text-[#20364D] hover:text-[#318F89] hover:underline">
+                  ${escapeHtml(tr('cases.ref'))} ${escapeHtml(c.reference.title)} (PMID: ${escapeHtml(c.reference.pmid)}) &nearr;
+                </a>
+              </div>
+            </div>
           </div>
-        </details>
+        </div>
 
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="openDiseaseFromLearning('${escapeHtml(c.diseaseId)}')" class="px-3.5 py-2 rounded-full bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-semibold text-[#20364D] transition">
@@ -735,6 +742,21 @@ function renderClinicalCases() {
     </article>
   `;
   }).join('');
+}
+
+function toggleCaseDiscussion(panelId, btn) {
+  const panel = document.getElementById(panelId);
+  if (!panel || !btn) return;
+  const isNowCollapsed = panel.classList.toggle('is-collapsed');
+  const isOpen = !isNowCollapsed;
+  btn.setAttribute('aria-expanded', String(isOpen));
+  const chevron = btn.querySelector('.gp-chevron');
+  if (chevron) chevron.classList.toggle('is-rotated', isOpen);
+  const labelEl = btn.querySelector('[data-case-toggle-label]');
+  if (labelEl) {
+    const tr = (k) => (typeof t === 'function' ? t(k) : k);
+    labelEl.textContent = isOpen ? tr('cases.close') : tr('cases.clickOpen');
+  }
 }
 
 function openDiseaseFromLearning(diseaseId) {
@@ -787,6 +809,8 @@ function setQuizDifficulty(diff) {
     }
   });
   renderQuizQuestion();
+  const box = document.getElementById('quiz-interactive-box');
+  if (box && window.GenePharmUX) window.GenePharmUX.triggerSwapFade(box);
 }
 
 function startIncorrectReviewFromStorage() {
@@ -830,6 +854,8 @@ function nextQuizQuestion() {
     quizState.selectedOption = null;
     quizState.submitted = false;
     renderQuizQuestion();
+    const box = document.getElementById('quiz-interactive-box');
+    if (box && window.GenePharmUX) window.GenePharmUX.triggerSwapFade(box);
   } else {
     quizState.finished = true;
     const total = quizState.questions.length;
