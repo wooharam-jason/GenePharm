@@ -1,0 +1,232 @@
+/* ==========================================================
+   GenePharm Explorer — Clean Clinical & Scientific Light Mode
+   Shared Stylesheet across index.html, database.html,
+   knowledge.html, and about.html
+   ========================================================== */
+
+:root {
+  --bg-main: #F5F8FA;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #FAFCFD;
+  --border-main: #D8E4EA;
+  --border-subtle: #E7EFF3;
+  --primary-navy: #0F3B5C;
+  --primary-navy-soft: #EDF3F7;
+  --accent-teal: #168C75;
+  --accent-teal-hover: #11705D;
+  --tint-mint: #E8F5F2;
+  --tint-mint-border: #BFE3DA;
+  --text-body: #2B475C;
+  --text-secondary: #4A6572;
+  --text-muted: #647C88;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--primary-navy);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Clean Clinical Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: #EDF3F7;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #C3D4DE;
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9BB4C2;
+}
+
+/* Precision Scientific Card (flat, crisp 1px border, no heavy shadow) */
+.sci-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-main);
+  border-radius: 10px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.sci-card-interactive:hover {
+  border-color: var(--accent-teal);
+}
+
+.sci-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border-main);
+  background-color: var(--bg-subtle);
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+}
+
+/* Top Navigation Links */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary-navy);
+  background-color: var(--bg-main);
+}
+
+.nav-link.active {
+  color: var(--accent-teal);
+  background-color: var(--tint-mint);
+  font-weight: 600;
+}
+
+/* Scannable Scientific Bullet List */
+.sci-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sci-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.sci-bullet-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Database Category Filter Tabs */
+.category-btn {
+  background-color: #FFFFFF;
+  color: #4A6572;
+  border: 1px solid #D8E4EA;
+  transition: all 0.15s ease;
+}
+
+.category-btn:hover {
+  color: #0F3B5C;
+  border-color: #168C75;
+  background-color: #E8F5F2;
+}
+
+.category-btn.active {
+  background-color: #168C75;
+  color: #FFFFFF;
+  border-color: #168C75;
+  font-weight: 600;
+}
+
+.category-btn.active:hover {
+  background-color: #11705D;
+  border-color: #11705D;
+  color: #FFFFFF;
+}
+
+/* Formal A4 Print Engine (Clinical Dossier) */
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm 14mm 14mm;
+}
+
+@media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    color: #0F3B5C !important;
+    font-size: 9.5pt !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .no-print,
+  header,
+  footer,
+  #database-toolbar,
+  #left-panel,
+  #custom-disease-modal,
+  #toast-container {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+  #right-panel {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .sci-card {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 6px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 0.85rem !important;
+  }
+  .sci-section-header {
+    background: #F5F8FA !important;
+    border-bottom: 1px solid #CBD5E1 !important;
+    padding: 0.5rem 0.9rem !important;
+  }
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  th, td {
+    border: 1px solid #D8E4EA !important;
+    padding: 5px 7px !important;
+    font-size: 8.5pt !important;
+  }
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  canvas {
+    max-width: 100% !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .page-break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
