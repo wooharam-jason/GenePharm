@@ -12,6 +12,97 @@ let activeCategory = "ALL";
 let cpicChartInstance = null;
 let lastPubChemResult = null;
 let showPubChemImageMode = false;
+let molecule3DViewer = null;
+
+function getOrCreateMolecule3DViewer() {
+  if (molecule3DViewer) return molecule3DViewer;
+  if (typeof GenePharmMolecule3DViewer === 'undefined') return null;
+  const stage = document.getElementById('mol3d-stage');
+  const canvas = document.getElementById('molecule-3d-canvas');
+  if (!stage || !canvas) return null;
+
+  molecule3DViewer = new GenePharmMolecule3DViewer({
+    container: stage,
+    canvas: canvas,
+    loadingEl: 'mol3d-loading',
+    statusBadgeEl: 'mol3d-status-badge',
+    fallbackBoxEl: 'mol3d-fallback-box',
+    fallback2DCanvasId: 'molecule-canvas'
+  });
+  molecule3DViewer.onUiStateChange = syncMolecule3DControlButtons;
+  syncMolecule3DControlButtons({
+    autoRotate: molecule3DViewer.autoRotate,
+    interactionMode: molecule3DViewer.interactionMode,
+    showHydrogens: molecule3DViewer.showHydrogens
+  });
+  return molecule3DViewer;
+}
+
+function syncMolecule3DControlButtons(state) {
+  const spinBtn = document.getElementById('mol3d-spin-btn');
+  const modeBtn = document.getElementById('mol3d-mode-btn');
+  const hBtn = document.getElementById('mol3d-h-btn');
+
+  if (spinBtn) {
+    spinBtn.textContent = state.autoRotate ? 'Rotasi: On' : 'Rotasi: Off';
+    spinBtn.className = state.autoRotate
+      ? 'px-2.5 py-1 rounded-lg bg-[#E6F6F4] hover:bg-[#D5EFEA] text-[#155E5A] border border-[#B8E7E3] text-[10.5px] font-mono font-semibold transition'
+      : 'px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-[#EAF4FA] text-[#64748B] border border-[#E2E8F0] text-[10.5px] font-mono font-semibold transition';
+  }
+  if (modeBtn) {
+    const isPan = state.interactionMode === 'pan';
+    modeBtn.textContent = isPan ? 'Mode: Geser' : 'Mode: Putar';
+    modeBtn.className = isPan
+      ? 'px-2.5 py-1 rounded-lg bg-[#EAF4FA] hover:bg-[#DCEEF8] text-[#243447] border border-[#248F89] text-[10.5px] font-mono font-semibold transition'
+      : 'px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-[#EAF4FA] text-[#243447] border border-[#E2E8F0] text-[10.5px] font-mono font-semibold transition';
+  }
+  if (hBtn) {
+    hBtn.textContent = state.showHydrogens ? 'H: Tampil' : 'H: Sembunyi';
+    hBtn.className = state.showHydrogens
+      ? 'px-2.5 py-1 rounded-lg bg-[#E6F6F4] hover:bg-[#D5EFEA] text-[#155E5A] border border-[#B8E7E3] text-[10.5px] font-mono font-semibold transition'
+      : 'px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-[#EAF4FA] text-[#64748B] border border-[#E2E8F0] text-[10.5px] font-mono font-semibold transition';
+  }
+}
+
+function resetMolecule3DView() {
+  const viewer = getOrCreateMolecule3DViewer();
+  if (viewer) viewer.resetView(false);
+}
+
+function toggleMolecule3DSpin() {
+  const viewer = getOrCreateMolecule3DViewer();
+  if (viewer) viewer.toggleAutoRotate();
+}
+
+function toggleMolecule3DMode() {
+  const viewer = getOrCreateMolecule3DViewer();
+  if (viewer) viewer.toggleInteractionMode();
+}
+
+function toggleMolecule3DHydrogens() {
+  const viewer = getOrCreateMolecule3DViewer();
+  if (viewer) viewer.toggleHydrogens();
+}
+
+function renderMolecule3DForDisease(disease) {
+  const viewer = getOrCreateMolecule3DViewer();
+  const params = disease.params || {};
+  if (viewer) {
+    viewer.loadCompound({
+      id: disease.id,
+      drugName: disease.drugName,
+      genericDrugName: disease.genericDrugName,
+      moleculeType: disease.moleculeType || 'generic',
+      pubchemCid: params.pubchemCid || null,
+      smiles: params.smiles || '',
+      formula: params.formula || ''
+    });
+  } else if (typeof draw2DChemicalCanvas === 'function') {
+    const fallback2D = document.getElementById('molecule-canvas');
+    if (fallback2D) fallback2D.classList.remove('hidden');
+    draw2DChemicalCanvas(disease.moleculeType || 'generic');
+  }
+}
 
 // Helper: map dark-mode semantic badge classes from curated data to Clean Clinical Light Mode
 function mapSemanticCardTone(badgeStr = '', fallbackHint = '') {
@@ -549,11 +640,19 @@ function selectDisease(id, shouldScrollOnMobile = true) {
   document.getElementById('molecule-name-tag').textContent = (disease.drugName || '').split('(')[0].trim();
   document.getElementById('param-mw').textContent = params.mw || 'Data Not Available';
   document.getElementById('param-logp').textContent = params.xlogp !== undefined && params.xlogp !== null && params.xlogp !== '' ? params.xlogp : 'Data Not Available';
-  document.getElementById('param-logp-label').textContent = params.xlogpLabel || 'XLogP';
+  document.getElementById('param-logp-label').textContent = params.xlogpLabel || 'XLogP3';
   document.getElementById('param-hbd').textContent = params.hbd !== undefined && params.hbd !== null && params.hbd !== '' ? params.hbd : 'Data Not Available';
   document.getElementById('param-hba').textContent = params.hba !== undefined && params.hba !== null && params.hba !== '' ? params.hba : 'Data Not Available';
   document.getElementById('param-formula').textContent = params.formula || 'Data Not Available';
   document.getElementById('param-smiles').textContent = params.smiles || 'Data Not Available';
+
+  const smilesWrapEl = document.getElementById('param-smiles-wrap');
+  if (smilesWrapEl) smilesWrapEl.title = params.smiles || '';
+
+  const cidValueEl = document.getElementById('param-cid-value');
+  if (cidValueEl) {
+    cidValueEl.textContent = params.pubchemCid ? `CID ${params.pubchemCid}` : 'Not Applicable';
+  }
 
   const pubchemLinkEl = document.getElementById('param-pubchem-link');
   if (pubchemLinkEl) {
@@ -566,18 +665,19 @@ function selectDisease(id, shouldScrollOnMobile = true) {
     }
   }
 
-  const canvasEl = document.getElementById('molecule-canvas');
+  const canvas3DEl = document.getElementById('molecule-3d-canvas');
+  const canvas2DEl = document.getElementById('molecule-canvas');
   const imgEl = document.getElementById('pubchem-2d-img');
   const toggleImgBtn = document.getElementById('toggle-pubchem-2d-btn');
-  if (canvasEl && imgEl) {
-    canvasEl.classList.remove('hidden');
-    imgEl.classList.add('hidden');
+  if (imgEl) imgEl.classList.add('hidden');
+  if (canvas2DEl) canvas2DEl.classList.add('hidden');
+  if (canvas3DEl) canvas3DEl.classList.remove('hidden');
+  if (toggleImgBtn) {
+    toggleImgBtn.classList.add('hidden');
+    toggleImgBtn.textContent = 'Lihat 2D PubChem';
   }
-  if (toggleImgBtn) toggleImgBtn.classList.add('hidden');
 
-  if (typeof draw2DChemicalCanvas === 'function') {
-    draw2DChemicalCanvas(disease.moleculeType || 'generic');
-  }
+  renderMolecule3DForDisease(disease);
 
   // Qualitative Chart (NO fabricated percentages!)
   renderQualitativeChart(disease.qualitativeChart);
@@ -946,22 +1046,29 @@ function renderPubChemPanel(res) {
 }
 
 function togglePubChem2DImage() {
-  const canvasEl = document.getElementById('molecule-canvas');
+  const canvas3DEl = document.getElementById('molecule-3d-canvas');
+  const canvas2DEl = document.getElementById('molecule-canvas');
   const imgEl = document.getElementById('pubchem-2d-img');
   const btn = document.getElementById('toggle-pubchem-2d-btn');
-  if (!canvasEl || !imgEl || !lastPubChemResult) return;
+  if (!imgEl || !lastPubChemResult) return;
 
   showPubChemImageMode = !showPubChemImageMode;
   if (showPubChemImageMode) {
     imgEl.src = lastPubChemResult.image2dUrl;
     imgEl.alt = `Struktur 2D PubChem ${lastPubChemResult.title}`;
     imgEl.classList.remove('hidden');
-    canvasEl.classList.add('hidden');
-    if (btn) btn.textContent = 'Tampilkan Kanvas Rangka';
+    if (canvas3DEl) canvas3DEl.classList.add('hidden');
+    if (canvas2DEl) canvas2DEl.classList.add('hidden');
+    if (btn) btn.textContent = 'Kembali ke Model 3D';
   } else {
     imgEl.classList.add('hidden');
-    canvasEl.classList.remove('hidden');
-    if (btn) btn.textContent = 'Lihat Gambar 2D PubChem';
+    if (molecule3DViewer && molecule3DViewer.isWebGLReady && canvas3DEl) {
+      canvas3DEl.classList.remove('hidden');
+      molecule3DViewer.resize();
+    } else if (canvas2DEl) {
+      canvas2DEl.classList.remove('hidden');
+    }
+    if (btn) btn.textContent = 'Lihat 2D PubChem';
   }
 }
 
@@ -1553,11 +1660,22 @@ let resizeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
-    const current = masterDiseases.find(d => d.id === activeDiseaseId);
-    if (current && typeof draw2DChemicalCanvas === 'function') {
-      draw2DChemicalCanvas(current.moleculeType || 'generic');
+    if (molecule3DViewer && molecule3DViewer.isWebGLReady) {
+      molecule3DViewer.resize();
+    } else {
+      const current = masterDiseases.find(d => d.id === activeDiseaseId);
+      if (current && typeof draw2DChemicalCanvas === 'function') {
+        draw2DChemicalCanvas(current.moleculeType || 'generic');
+      }
     }
   }, 120);
+});
+
+window.addEventListener('beforeunload', () => {
+  if (molecule3DViewer) {
+    molecule3DViewer.dispose();
+    molecule3DViewer = null;
+  }
 });
 
 window.addEventListener('beforeprint', () => {
@@ -1567,9 +1685,13 @@ window.addEventListener('beforeprint', () => {
       day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
     });
   }
-  const current = masterDiseases.find(d => d.id === activeDiseaseId);
-  if (current && typeof draw2DChemicalCanvas === 'function') {
-    draw2DChemicalCanvas(current.moleculeType || 'generic');
+  if (molecule3DViewer && molecule3DViewer.isWebGLReady) {
+    molecule3DViewer.renderSnapshotNow();
+  } else {
+    const current = masterDiseases.find(d => d.id === activeDiseaseId);
+    if (current && typeof draw2DChemicalCanvas === 'function') {
+      draw2DChemicalCanvas(current.moleculeType || 'generic');
+    }
   }
   if (cpicChartInstance) cpicChartInstance.update('none');
 });
