@@ -47,13 +47,13 @@ const DEFAULT_CPIC_DISEASES = [
     variants: [
       { rsid: "rs4244285", allele: "CYP2C19*2", change: "c.681G>A (Defek splicing)", impact: "Tidak Berfungsi (No Function)", risk: "Hilangnya Fungsi (Alasan Kegagalan Prodrug)" },
       { rsid: "rs4986893", allele: "CYP2C19*3", change: "c.636G>A (p.Trp212Ter)", impact: "Tidak Berfungsi (No Function)", risk: "Hilangnya Fungsi (Stop Kodon Prematur)" },
-      { rsid: "rs12248560", allele: "CYP2C19*17", change: "c.-806C>T (Promoter)", impact: "Peningkatan Fungsi (Increased Function)", risk: "Metabolisme Cepat / Kewaspadaan Perdarahan" }
+      { rsid: "rs12248560", allele: "CYP2C19*17", change: "c.-806C>T (Promoter)", impact: "Peningkatan Fungsi (Increased Function)", risk: "Peningkatan Metabolit Aktif (Tidak Terbukti Naik Risiko Perdarahan)" }
     ],
     phenotypes: [
       { name: "Normal Metabolizer (*1/*1)", score: "Fungsi Normal", impact: "Bioaktivasi metabolit tiol aktif optimal", risk: "Respons Antiplatelet Standar", badge: "border-emerald-500/40 text-emerald-400 bg-emerald-950/30" },
       { name: "Intermediate Metabolizer (*1/*2, *1/*3)", score: "Fungsi Menurun", impact: "Pembentukan metabolit aktif menurun", risk: "Peningkatan Risiko Kejadian Iskemik (ACS/PCI)", badge: "border-amber-500/40 text-amber-400 bg-amber-950/30" },
       { name: "Poor Metabolizer (*2/*2, *2/*3, *3/*3)", score: "Tidak Berfungsi", impact: "Bioaktivasi sangat menurun atau hampir tidak ada", risk: "Risiko Tinggi Trombosis Stent & MACE", badge: "border-rose-500/40 text-rose-400 bg-rose-950/30" },
-      { name: "Rapid / Ultrarapid Metabolizer (*1/*17, *17/*17)", score: "Fungsi Meningkat", impact: "Bioaktivasi meningkat", risk: "Respons Baik / Waspada Risiko Perdarahan", badge: "border-cyan-500/40 text-cyan-400 bg-cyan-950/30" }
+      { name: "Rapid / Ultrarapid Metabolizer (*1/*17, *17/*17)", score: "Fungsi Meningkat", impact: "Pembentukan metabolit aktif meningkat & reaktivitas platelet lebih rendah", risk: "Respons Baik — CPIC 2022 Tidak Menetapkan Kenaikan Risiko Perdarahan", badge: "border-cyan-500/40 text-cyan-400 bg-cyan-950/30" }
     ],
     params: {
       pubchemCid: 60606,
@@ -68,19 +68,20 @@ const DEFAULT_CPIC_DISEASES = [
     moleculeType: "clopidogrel",
     qualitativeChart: {
       title: "Profil Kualitatif Aktivasi Obat vs Risiko Klinis (CPIC 2022)",
-      subtitle: "Skala kualitatif berbasis pedoman CPIC untuk indikasi ACS/PCI (bukan probabilitas numerik pasien).",
+      subtitle: "Skala kualitatif berbasis pedoman CPIC 2022 untuk indikasi ACS/PCI (bukan probabilitas numerik pasien).",
       metric1Label: "Pembentukan Metabolit Aktif",
-      metric2Label: "Kekhawatiran Klinis (Iskemik / Perdarahan)",
+      metric2Label: "Kekhawatiran Risiko Iskemik / Trombosis (ACS/PCI)",
       labels: ["*1/*1 (Normal)", "*1/*2 (Intermediate)", "*2/*2 (Poor)", "*17/*17 (Ultrarapid)"],
       levels1: [3, 2, 1, 4],
-      levels2: [1, 3, 4, 2],
+      levels2: [1, 3, 4, 1],
       text1: ["Aktivasi Normal", "Aktivasi Menurun", "Aktivasi Sangat Menurun", "Aktivasi Meningkat"],
-      text2: ["Risiko Dasar", "Risiko Iskemik Meningkat", "Risiko Tinggi Trombosis/MACE", "Kewaspadaan Perdarahan"],
-      referenceNote: "Lee CR et al., CPIC Guideline for CYP2C19 and Clopidogrel Therapy: 2022 Update (PMID: 35034351)."
+      text2: ["Risiko Dasar", "Risiko Iskemik Meningkat", "Risiko Tinggi Trombosis/MACE", "Risiko Serupa Normal (Tidak Terbukti Naik Risiko Perdarahan)"],
+      referenceNote: "Lee CR et al., CPIC Guideline for CYP2C19 and Clopidogrel Therapy: 2022 Update (PMID: 35034351; DOI: 10.1002/cpt.2526)."
     },
     cpicRecs: [
-      { phenotype: "Normal Metabolizer (*1/*1)", action: "Terapi Standar (CPIC Strong)", details: "Pedoman CPIC mencantumkan penggunaan clopidogrel sesuai dosis standar label tanpa modifikasi berbasis genotipe.", badgeColor: "border-emerald-500/40 text-emerald-400 bg-emerald-950/30" },
-      { phenotype: "Intermediate Metabolizer (*1/*2, *1/*3)", action: "Pertimbangkan Alternatif (ACS/PCI)", details: "Pada indikasi ACS/PCI, pedoman CPIC merekomendasikan alternatif antiplatelet non-CYP2C19 (prasugrel atau ticagrelor) bila tidak ada kontraindikasi.", badgeColor: "border-amber-500/40 text-amber-400 bg-amber-950/30" },
+      { phenotype: "Normal Metabolizer (*1/*1)", action: "Terapi Standar (CPIC Strong)", details: "Pedoman CPIC 2022 merekomendasikan penggunaan clopidogrel sesuai dosis standar label (75 mg/hari pada ACS/PCI) tanpa modifikasi genotipe.", badgeColor: "border-emerald-500/40 text-emerald-400 bg-emerald-950/30" },
+      { phenotype: "Rapid / Ultrarapid Metabolizer (*1/*17, *17/*17)", action: "Terapi Standar (CPIC Strong — ACS/PCI)", details: "Peningkatan metabolit aktif tidak membuktikan kenaikan risiko perdarahan klinis dibanding Normal Metabolizer; gunakan clopidogrel dosis standar (75 mg/hari) pada ACS/PCI.", badgeColor: "border-cyan-500/40 text-cyan-400 bg-cyan-950/30" },
+      { phenotype: "Intermediate Metabolizer (*1/*2, *1/*3)", action: "Pertimbangkan Alternatif (CPIC Strong — ACS/PCI)", details: "Pada indikasi ACS/PCI, pedoman CPIC merekomendasikan alternatif antiplatelet non-CYP2C19 (prasugrel atau ticagrelor) bila tidak ada kontraindikasi.", badgeColor: "border-amber-500/40 text-amber-400 bg-amber-950/30" },
       { phenotype: "Poor Metabolizer (*2/*2, *2/*3)", action: "Hindari Clopidogrel (CPIC Strong)", details: "Pedoman CPIC merekomendasikan penghindaran clopidogrel pada ACS/PCI maupun indikasi kardiovaskular lain dan beralih ke prasugrel atau ticagrelor.", badgeColor: "border-rose-500/40 text-rose-400 bg-rose-950/30" }
     ],
     references: [
@@ -1151,7 +1152,7 @@ const DEFAULT_CPIC_DISEASES = [
       { phenotype: "Poor Metabolizer (AS = 0)", action: "Mulai Dosis Rendah, Titrasi Setelah 4 Minggu", details: "Sesuai CPIC dan label FDA, mulai dengan dosis awal standar rendah dan tunda peningkatan ke dosis target hingga minimal 4 minggu bila diperlukan secara klinis.", badgeColor: "border-rose-500/40 text-rose-400 bg-rose-950/30" }
     ],
     references: [
-      { title: "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for CYP2D6 Genotype and Atomoxetine Therapy", organization: "CPIC / Clin Pharmacol Ther", year: "2019", pmid: "30801677", doi: "Not Available", evidenceLevel: "CPIC Level A", url: "https://pubmed.ncbi.nlm.nih.gov/30801677/", supports: "Peningkatan paparan atomoxetine pada CYP2D6 Poor Metabolizer dan strategi titrasi dosis." },
+      { title: "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for CYP2D6 Genotype and Atomoxetine Therapy", organization: "CPIC / Clin Pharmacol Ther", year: "2019", pmid: "30801677", doi: "10.1002/cpt.1409", evidenceLevel: "CPIC Level A", url: "https://pubmed.ncbi.nlm.nih.gov/30801677/", supports: "Peningkatan paparan atomoxetine pada CYP2D6 Poor Metabolizer dan strategi titrasi dosis." },
       { title: "PubChem Compound Summary for CID 54841 (Atomoxetine)", organization: "NCBI PubChem", year: "2026", pmid: "Not Applicable", doi: "Not Applicable", evidenceLevel: "Primary Chemical Database", url: "https://pubchem.ncbi.nlm.nih.gov/compound/54841", supports: "Parameter fisikokimia dan struktur 2D atomoxetine." }
     ],
     provenance: "Curated Data"
@@ -1235,7 +1236,8 @@ const DEFAULT_CPIC_DISEASES = [
       { phenotype: "TPMT Poor atau NUDT15 Poor", action: "Reduksi Dosis Drastis (~10% Dosis, 3x/Minggu)", details: "Pada indikasi keganasan (ALL), CPIC merekomendasikan pengurangan dosis harian drastis menjadi ~10% dosis normal diberikan 3 kali seminggu dengan pemantauan CBC sangat ketat.", badgeColor: "border-rose-500/40 text-rose-400 bg-rose-950/30" }
     ],
     references: [
-      { title: "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2018 Update", organization: "CPIC / Clin Pharmacol Ther", year: "2019", pmid: "30447069", doi: "Not Available", evidenceLevel: "CPIC Level A (Strong)", url: "https://pubmed.ncbi.nlm.nih.gov/30447069/", supports: "Peran berbeda TPMT dan NUDT15 serta strategi penurunan dosis 6-mercaptopurine pada ALL." },
+      { title: "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2025 Update", organization: "CPIC / Clin Pharmacol Ther", year: "2026", pmid: "41618934", doi: "10.1002/cpt.70209", evidenceLevel: "CPIC Level A (Latest Update)", url: "https://pubmed.ncbi.nlm.nih.gov/41618934/", supports: "Pembaruan penugasan fungsi alel TPMT/NUDT15 serta kerangka dosis kombinatorial tiopurin pada ALL." },
+      { title: "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2018 Update", organization: "CPIC / Clin Pharmacol Ther", year: "2019", pmid: "30447069", doi: "10.1002/cpt.1304", evidenceLevel: "CPIC Level A (Previous Update)", url: "https://pubmed.ncbi.nlm.nih.gov/30447069/", supports: "Peran berbeda TPMT dan NUDT15 serta strategi penurunan dosis 6-mercaptopurine pada ALL." },
       { title: "PubChem Compound Summary for CID 667490 (Mercaptopurine)", organization: "NCBI PubChem", year: "2026", pmid: "Not Applicable", doi: "Not Applicable", evidenceLevel: "Primary Chemical Database", url: "https://pubchem.ncbi.nlm.nih.gov/compound/667490", supports: "Parameter fisikokimia dan struktur 2D mercaptopurine." }
     ],
     provenance: "Curated Data"
@@ -1318,7 +1320,8 @@ const DEFAULT_CPIC_DISEASES = [
       { phenotype: "Poor Metabolizer (Kondisi Non-Malignan / IBD)", action: "Gunakan Agen Non-Tiopurin (CPIC Strong)", details: "Pada penyakit non-malignan seperti IBD, CPIC merekomendasikan penggunaan agen imunosupresan atau biologik alternatif non-tiopurin.", badgeColor: "border-rose-500/40 text-rose-400 bg-rose-950/30" }
     ],
     references: [
-      { title: "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2018 Update", organization: "CPIC / Clin Pharmacol Ther", year: "2019", pmid: "30447069", doi: "Not Available", evidenceLevel: "CPIC Level A (Strong)", url: "https://pubmed.ncbi.nlm.nih.gov/30447069/", supports: "Rekomendasi pemilihan terapi non-tiopurin pada kondisi non-malignan (IBD) dengan defisiensi TPMT/NUDT15 berat." },
+      { title: "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2025 Update", organization: "CPIC / Clin Pharmacol Ther", year: "2026", pmid: "41618934", doi: "10.1002/cpt.70209", evidenceLevel: "CPIC Level A (Latest Update)", url: "https://pubmed.ncbi.nlm.nih.gov/41618934/", supports: "Pembaruan dosis tiopurin kombinatorial TPMT/NUDT15 termasuk konteks indikasi non-malignan (IBD)." },
+      { title: "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2018 Update", organization: "CPIC / Clin Pharmacol Ther", year: "2019", pmid: "30447069", doi: "10.1002/cpt.1304", evidenceLevel: "CPIC Level A (Previous Update)", url: "https://pubmed.ncbi.nlm.nih.gov/30447069/", supports: "Rekomendasi pemilihan terapi non-tiopurin pada kondisi non-malignan (IBD) dengan defisiensi TPMT/NUDT15 berat." },
       { title: "PubChem Compound Summary for CID 2265 (Azathioprine)", organization: "NCBI PubChem", year: "2026", pmid: "Not Applicable", doi: "Not Applicable", evidenceLevel: "Primary Chemical Database", url: "https://pubchem.ncbi.nlm.nih.gov/compound/2265", supports: "Parameter fisikokimia dan struktur 2D azathioprine." }
     ],
     provenance: "Curated Data"
@@ -1482,7 +1485,7 @@ const DEFAULT_CPIC_DISEASES = [
       { phenotype: "Poor Metabolizer", action: "Pertimbangkan 400 mg atau 200 mg/hari / Alternatif", details: "Pertimbangkan dosis 400 mg atau 200 mg/hari dengan pemantauan efek SSP dan viral load, atau beralih ke regimen non-efavirenz (mis. integrase inhibitor).", badgeColor: "border-rose-500/40 text-rose-400 bg-rose-950/30" }
     ],
     references: [
-      { title: "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for CYP2B6 and Efavirenz-containing Antiretroviral Therapy", organization: "CPIC / Clin Pharmacol Ther", year: "2019", pmid: "31006110", doi: "Not Available", evidenceLevel: "CPIC Level A (Strong/Moderate)", url: "https://pubmed.ncbi.nlm.nih.gov/31006110/", supports: "Hubungan genotipe CYP2B6 (*6, *18) dengan kadar efavirenz dan penyesuaian dosis." },
+      { title: "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for CYP2B6 and Efavirenz-containing Antiretroviral Therapy", organization: "CPIC / Clin Pharmacol Ther", year: "2019", pmid: "31006110", doi: "10.1002/cpt.1477", evidenceLevel: "CPIC Level A (Strong/Moderate)", url: "https://pubmed.ncbi.nlm.nih.gov/31006110/", supports: "Hubungan genotipe CYP2B6 (*6, *18) dengan kadar efavirenz dan penyesuaian dosis." },
       { title: "PubChem Compound Summary for CID 64139 (Efavirenz)", organization: "NCBI PubChem", year: "2026", pmid: "Not Applicable", doi: "Not Applicable", evidenceLevel: "Primary Chemical Database", url: "https://pubchem.ncbi.nlm.nih.gov/compound/64139", supports: "Parameter fisikokimia dan struktur 2D efavirenz." }
     ],
     provenance: "Curated Data"

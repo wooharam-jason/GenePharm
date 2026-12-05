@@ -72,22 +72,41 @@ const SIMULATOR_MODELS = {
             ]
           },
           {
+            id: "cyp2c19_1_17",
+            label: "CYP2C19 *1/*17",
+            phenotype: "Rapid Metabolizer",
+            statusLevel: "enhanced",
+            proteinFunction: "Meningkat (1 Alel Peningkatan Fungsi *17)",
+            metabolismOrTransport: "Bioaktivasi Meningkat",
+            exposureOrActivation: "Pembentukan metabolit tiol aktif normal hingga meningkat; reaktivitas platelet lebih rendah saat terapi",
+            therapeuticResponse: "Normal hingga Efektif (Inhibisi platelet memadai dengan clopidogrel dosis standar 75 mg/hari)",
+            adrRisk: "Risiko Dasar (Pedoman CPIC 2022 mencatat tidak ada bukti peningkatan risiko perdarahan klinis bermakna dibanding Normal Metabolizer)",
+            monitoring: "Pemantauan perdarahan klinis standar antiplatelet; tidak perlu mengganti clopidogrel hanya karena alel *17.",
+            pharmacistInterpretation: "Kehadiran satu alel peningkatan fungsi *17 meningkatkan transkripsi CYP2C19 dan pembentukan metabolit aktif. Berdasarkan pedoman CPIC 2022 (DOI: 10.1002/cpt.2526), peningkatan metabolit aktif ini tidak terbukti meningkatkan risiko perdarahan klinis dibanding Normal Metabolizer, sehingga clopidogrel dosis standar tetap direkomendasikan (Strong) pada ACS/PCI.",
+            flowStates: [
+              { title: "CYP2C19 *1/*17", detail: "1 alel peningkatan fungsi", status: "enhanced" },
+              { title: "Ekspresi Enzim Naik", detail: "Transkripsi promoter meningkat", status: "enhanced" },
+              { title: "Aktivasi Optimal", detail: "Metabolit tiol adekuat/meningkat", status: "enhanced" },
+              { title: "Dosis Standar (Strong)", detail: "Risiko perdarahan serupa Normal", status: "normal" }
+            ]
+          },
+          {
             id: "cyp2c19_17_17",
             label: "CYP2C19 *17/*17",
             phenotype: "Ultrarapid Metabolizer",
             statusLevel: "enhanced",
-            proteinFunction: "Meningkat",
+            proteinFunction: "Meningkat (2 Alel Peningkatan Fungsi *17)",
             metabolismOrTransport: "Bioaktivasi Meningkat",
-            exposureOrActivation: "Pembentukan metabolit aktif meningkat",
-            therapeuticResponse: "Normal hingga Meningkat (Inhibisi platelet kuat)",
-            adrRisk: "Kewaspadaan Meningkat (Potensi risiko perdarahan)",
-            monitoring: "Pantau tanda perdarahan mukosa atau gastrointestinal secara berkala.",
-            pharmacistInterpretation: "Varian promoter *17 (rs12248560) meningkatkan transkripsi gen CYP2C19 sehingga konversi menjadi metabolit aktif meningkat. Clopidogrel tetap efektif dengan kewaspadaan terhadap gejala perdarahan.",
+            exposureOrActivation: "Pembentukan metabolit tiol aktif meningkat dengan reaktivitas platelet lebih rendah",
+            therapeuticResponse: "Normal hingga Efektif (Gunakan clopidogrel dosis standar 75 mg/hari pada ACS/PCI)",
+            adrRisk: "Risiko Dasar (Bukti klinis CPIC 2022 TIDAK menetapkan peningkatan risiko perdarahan dibanding Normal Metabolizer; tetap pantau perdarahan kelas obat standar)",
+            monitoring: "Pemantauan tanda perdarahan standar kelas antiplatelet; tidak ada rekomendasi pengurangan dosis atau penggantian agen hanya karena status Ultrarapid.",
+            pharmacistInterpretation: "Varian promoter *17/*17 (rs12248560) meningkatkan pembentukan metabolit tiol aktif clopidogrel. Berbeda dengan asumsi lama, pedoman CPIC 2022 (DOI: 10.1002/cpt.2526) menegaskan bahwa meningkatnya metabolit aktif tidak otomatis menetapkan peningkatan risiko perdarahan klinis dibanding Normal Metabolizer, sehingga clopidogrel dosis standar direkomendasikan (Strong) pada ACS/PCI.",
             flowStates: [
               { title: "CYP2C19 *17/*17", detail: "Dua alel peningkatan fungsi", status: "enhanced" },
               { title: "Ekspresi Enzim Naik", detail: "Transkripsi promoter meningkat", status: "enhanced" },
               { title: "Aktivasi Meningkat", detail: "Metabolit tiol lebih tinggi", status: "enhanced" },
-              { title: "Efikasi Kuat", detail: "Waspadai tanda perdarahan", status: "caution" }
+              { title: "Dosis Standar (CPIC Strong)", detail: "Tidak terbukti naik risiko perdarahan", status: "normal" }
             ]
           }
         ]
@@ -1175,6 +1194,451 @@ const SIMULATOR_MODELS = {
       }
     ],
     references: ["CPIC SSRI Antidepressants 2023 Update (PMID: 37032427)"]
+  },
+
+  "warfarin-sensitivity": {
+    mechanismCategory: "Sensitivitas Target Farmakodinamik (VKORC1) & Klirens Metabolik (CYP2C9)",
+    genes: [
+      {
+        geneSymbol: "VKORC1",
+        geneRoleNote: "Target farmakodinamik warfarin (menentukan sensitivitas/ekspresi enzim vitamin K epoksida reduktase — BUKAN enzim pemetabolisme warfarin)",
+        flowSteps: ["Genotipe VKORC1 (-1639G>A)", "Ekspresi Enzim Target VKORC1", "Sensitivitas Antikoagulasi Warfarin", "Pertimbangan Kebutuhan & Pemantauan INR"],
+        disclaimerNote: "Catatan ilmiah: VKORC1 mengatur sensitivitas target obat, sedangkan CYP2C9 mengatur metabolisme S-warfarin. Respons warfarin juga dipengaruhi faktor klinis (usia, berat badan/BSA, asupan vitamin K), interaksi obat (mis. amiodaron, flukonazol), varian gen lain (CYP4F2/rs12777823), dan pemantauan INR. Simulator ini TIDAK menghitung dosis individual.",
+        genotypes: [
+          {
+            id: "vkorc1_gg",
+            label: "VKORC1 -1639G/G (rs9923231 GG)",
+            phenotype: "Sensitivitas Normal terhadap Warfarin",
+            statusLevel: "normal",
+            proteinFunction: "Normal (Ekspresi enzim target VKORC1 standar)",
+            metabolismOrTransport: "Tidak Berlaku untuk VKORC1 (Metabolisme S-warfarin oleh CYP2C9)",
+            exposureOrActivation: "Diperlukan paparan warfarin standar untuk menghambat regenerasi vitamin K tereduksi",
+            therapeuticResponse: "Normal (Umumnya memerlukan kebutuhan pemeliharaan standar bila CYP2C9 normal)",
+            adrRisk: "Risiko Dasar Perdarahan (Tetap bergantung pada INR, CYP2C9, usia & interaksi obat)",
+            monitoring: "Pemantauan INR rutin (target umumnya 2,0–3,0 atau 2,5–3,5 sesuai indikasi), tanda perdarahan, dan konsistensi asupan vitamin K.",
+            pharmacistInterpretation: "Alel G pada promoter VKORC1 -1639 (rs9923231) berkaitan dengan ekspresi protein target VKORC1 yang lebih tinggi dibanding alel A. Genotipe GG menunjukkan sensitivitas target standar; kebutuhan klinis tetap harus dievaluasi bersama status CYP2C9, faktor klinis, interaksi obat, dan INR.",
+            flowStates: [
+              { title: "VKORC1 -1639G/G", detail: "Genotipe wild-type promoter", status: "normal" },
+              { title: "Ekspresi VKORC1 Normal", detail: "Jumlah target reduktase standar", status: "normal" },
+              { title: "Sensitivitas Target Standar", detail: "Regenerasi vitamin K normal", status: "normal" },
+              { title: "Pantau INR & Faktor Klinis", detail: "Sesuaikan secara kualitatif + CYP2C9", status: "normal" }
+            ]
+          },
+          {
+            id: "vkorc1_ga",
+            label: "VKORC1 -1639G/A (rs9923231 GA)",
+            phenotype: "Sensitivitas Menengah (Meningkat) terhadap Warfarin",
+            statusLevel: "caution",
+            proteinFunction: "Menurun (Ekspresi mRNA/protein VKORC1 lebih rendah ~50% dibanding GG)",
+            metabolismOrTransport: "Tidak Mengubah Klirens Metabolik (Mekanisme farmakodinamik target)",
+            exposureOrActivation: "Kadar S-warfarin yang lebih rendah sudah menghasilkan blokade VKORC1 yang bermakna",
+            therapeuticResponse: "Sensitivitas Meningkat (Cenderung membutuhkan kebutuhan dosis lebih rendah dibanding GG)",
+            adrRisk: "Risiko Meningkat (Potensi lonjakan INR supraterapeutik lebih cepat saat inisiasi)",
+            monitoring: "Pemantauan INR lebih ketat pada minggu-minggu awal inisiasi serta evaluasi interaksi obat dan faktor klinis pasien.",
+            pharmacistInterpretation: "Satu salinan varian promoter -1639A menurunkan transkripsi VKORC1 sehingga jumlah target enzim berkurang. Efek ini bersifat farmakodinamik (sensitivitas target), berbeda dengan efek CYP2C9 yang memperlambat klirens obat.",
+            flowStates: [
+              { title: "VKORC1 -1639G/A", detail: "Satu alel promoter -1639A", status: "caution" },
+              { title: "Ekspresi Target Menurun", detail: "Protein VKORC1 lebih sedikit", status: "caution" },
+              { title: "Sensitivitas Warfarin Naik", detail: "Hambatan faktor koagulasi lebih kuat", status: "caution" },
+              { title: "Kebutuhan Lebih Rendah", detail: "Pantau INR dini & ketat", status: "caution" }
+            ]
+          },
+          {
+            id: "vkorc1_aa",
+            label: "VKORC1 -1639A/A (rs9923231 AA)",
+            phenotype: "Sensitivitas Tinggi terhadap Warfarin",
+            statusLevel: "alert",
+            proteinFunction: "Sangat Menurun (Ekspresi protein target VKORC1 paling rendah)",
+            metabolismOrTransport: "Tidak Mengubah Klirens Metabolik (Efek murni sensitivitas farmakodinamik)",
+            exposureOrActivation: "Hambatan maksimal regenerasi vitamin K terjadi pada paparan warfarin yang lebih rendah",
+            therapeuticResponse: "Sensitivitas Tinggi (Kebutuhan pemeliharaan umumnya jauh lebih rendah, terlebih bila disertai varian CYP2C9)",
+            adrRisk: "Risiko Tinggi (Over-antikoagulasi / INR >4 dan perdarahan jika diberi regimen empiris tinggi)",
+            monitoring: "Pemantauan INR sangat ketat sejak awal terapi, evaluasi obat pendamping penginduksi/inhibitor CYP2C9, dan edukasi gejala perdarahan.",
+            pharmacistInterpretation: "Homozigot VKORC1 -1639A/A sering ditemukan pada populasi Asia Timur dan menurunkan ekspresi target reduktase secara bermakna. Menurut CPIC (PMID: 28198005), genotipe ini menunjukkan sensitivitas tinggi sehingga panduan algoritma farmakogenomik dan pemantauan INR intensif sangat penting tanpa menghitung dosis individual secara sepihak.",
+            flowStates: [
+              { title: "VKORC1 -1639A/A", detail: "Homozigot varian -1639A", status: "alert" },
+              { title: "Ekspresi VKORC1 Rendah", detail: "Target enzim sangat terbatas", status: "alert" },
+              { title: "Sensitivitas Tinggi", detail: "Respons antikoagulan meningkat tajam", status: "alert" },
+              { title: "Waspada Over-Antikoagulasi", detail: "Pantau INR ketat + faktor klinis", status: "alert" }
+            ]
+          }
+        ]
+      },
+      {
+        geneSymbol: "CYP2C9",
+        geneRoleNote: "Enzim metabolisme hepatik S-warfarin (mengatur klirens farmakokinetik — berbeda dari peran VKORC1 pada sensitivitas target)",
+        flowSteps: ["Genotipe CYP2C9", "Aktivitas Enzim CYP2C9", "Klirens S-Warfarin Aktif", "Paparan & Risiko Perdarahan"],
+        disclaimerNote: "Catatan ilmiah: Enantiomer S-warfarin memiliki potensi 3–5x lebih kuat daripada R-warfarin dan dibersihkan oleh CYP2C9. Penilaian terapi warfarin juga harus mempertimbangkan genotipe VKORC1/CYP4F2, faktor klinis pasien, obat yang berinteraksi, dan pemantauan INR.",
+        genotypes: [
+          {
+            id: "war_cyp2c9_1_1",
+            label: "CYP2C9 *1/*1",
+            phenotype: "Normal Metabolizer (CYP2C9)",
+            statusLevel: "normal",
+            proteinFunction: "Normal",
+            metabolismOrTransport: "Klirens S-Warfarin Normal",
+            exposureOrActivation: "Eliminasi S-warfarin berlangsung pada kecepatan standar (~waktu paruh ~30–40 jam)",
+            therapeuticResponse: "Normal (Bergantung juga pada status VKORC1 dan faktor klinis)",
+            adrRisk: "Risiko Dasar (Tetap memerlukan pemantauan INR berkala)",
+            monitoring: "Pantau INR rutin, interaksi obat baru (mis. antibiotik/antijamur), dan stabilitas vitamin K diet.",
+            pharmacistInterpretation: "Dua alel fungsi normal (*1/*1) menghasilkan metabolisme 7-hidroksilasi S-warfarin normal di hepatosit. Kebutuhan akhir tetap dipengaruhi oleh genotipe VKORC1 serta faktor klinis seperti usia dan fungsi organ.",
+            flowStates: [
+              { title: "CYP2C9 *1/*1", detail: "Dua alel normal", status: "normal" },
+              { title: "Aktivitas Enzim Normal", detail: "7-hidroksilasi S-warfarin utuh", status: "normal" },
+              { title: "Klirens S-Warfarin Normal", detail: "Akumulasi tidak memanjang", status: "normal" },
+              { title: "Profil Standar CYP2C9", detail: "Tetap padukan dengan VKORC1 & INR", status: "normal" }
+            ]
+          },
+          {
+            id: "war_cyp2c9_1_2",
+            label: "CYP2C9 *1/*2",
+            phenotype: "Intermediate Metabolizer (Activity Score 1,5)",
+            statusLevel: "caution",
+            proteinFunction: "Menurun Ringan–Moderat (Varian rs1799853)",
+            metabolismOrTransport: "Klirens S-Warfarin Menurun",
+            exposureOrActivation: "Waktu paruh dan paparan plasma S-warfarin meningkat moderat",
+            therapeuticResponse: "Kebutuhan Pemeliharaan Cenderung Lebih Rendah dibanding *1/*1",
+            adrRisk: "Risiko Meningkat Moderat (Pencapaian kondisi tunak INR lebih lambat & risiko over-antikoagulasi)",
+            monitoring: "Pantau INR lebih sering terutama pada 2–4 minggu awal karena waktu paruh S-warfarin memanjang.",
+            pharmacistInterpretation: "Satu alel CYP2C9*2 menurunkan kapasitas metabolik S-warfarin secara moderat sehingga S-warfarin bertahan lebih lama di sirkulasi. Efek klinisnya akan bertambah bila pasien juga membawa varian VKORC1 -1639A.",
+            flowStates: [
+              { title: "CYP2C9 *1/*2", detail: "1 alel penurunan fungsi", status: "caution" },
+              { title: "Aktivitas Menurun Moderat", detail: "Klirens hepatik melambat", status: "caution" },
+              { title: "Paparan S-Warfarin Naik", detail: "Waktu paruh eliminasi memanjang", status: "caution" },
+              { title: "Pantau INR Lebih Ketat", detail: "Waspada akumulasi lambat", status: "caution" }
+            ]
+          },
+          {
+            id: "war_cyp2c9_1_3",
+            label: "CYP2C9 *1/*3",
+            phenotype: "Intermediate Metabolizer (Activity Score 1,0)",
+            statusLevel: "caution",
+            proteinFunction: "Menurun Bermakna (Varian *3 rs1057910)",
+            metabolismOrTransport: "Klirens S-Warfarin Menurun Bermakna",
+            exposureOrActivation: "Akumulasi S-warfarin lebih nyata dengan waktu paruh eliminasi memanjang",
+            therapeuticResponse: "Kebutuhan Pemeliharaan Umumnya Lebih Rendah Bermakna",
+            adrRisk: "Risiko Meningkat (INR supraterapeutik & perdarahan lebih tinggi saat inisiasi standar)",
+            monitoring: "Pemantauan INR intensif, evaluasi algoritma farmakogenomik CPIC, dan hindari inhibitor CYP2C9 (flukonazol/amiodaron).",
+            pharmacistInterpretation: "Alel CYP2C9*3 menyebabkan penurunan aktivitas katalitik jauh lebih berat dibanding *2. Akibatnya klirens S-warfarin melambat dan waktu untuk mencapai kadar tunak memanjang, meningkatkan risiko lonjakan INR bila tidak dipantau cermat.",
+            flowStates: [
+              { title: "CYP2C9 *1/*3", detail: "1 alel penurunan fungsi berat (*3)", status: "caution" },
+              { title: "Klirens Turun Bermakna", detail: "Metabolisme S-warfarin melambat", status: "caution" },
+              { title: "Paparan S-Warfarin Tinggi", detail: "Waktu paruh jauh lebih panjang", status: "alert" },
+              { title: "Risiko Over-Antikoagulasi", detail: "Algoritma CPIC + pemantauan INR", status: "caution" }
+            ]
+          },
+          {
+            id: "war_cyp2c9_3_3",
+            label: "CYP2C9 *2/*3 atau *3/*3",
+            phenotype: "Poor Metabolizer (Activity Score 0–0,5)",
+            statusLevel: "alert",
+            proteinFunction: "Sangat Menurun / Hampir Tidak Berfungsi",
+            metabolismOrTransport: "Klirens S-Warfarin Sangat Lambat",
+            exposureOrActivation: "Akumulasi berat S-warfarin poten dan waktu paruh memanjang drastis",
+            therapeuticResponse: "Kebutuhan Sangat Rendah (atau pertimbangkan antikoagulan alternatif sesuai kondisi klinis)",
+            adrRisk: "Risiko Tinggi (Perdarahan mayor dan INR sangat tinggi pada pendekatan empiris standar)",
+            monitoring: "Pemantauan INR sangat ketat, skrining interaksi obat, serta pertimbangan alternatif DOAC bila tidak ada kontraindikasi seperti katup jantung mekanik.",
+            pharmacistInterpretation: "Pada Poor Metabolizer (*3/*3 atau *2/*3), jalur eliminasi utama S-warfarin hampir terhenti. Sesuai CPIC 2017 (PMID: 28198005), kelompok ini sangat rentan mengalami over-antikoagulasi dan perdarahan; pertimbangkan antikoagulan non-VKA apabila indikasi klinis memungkinkan.",
+            flowStates: [
+              { title: "CYP2C9 *3/*3 (*2/*3)", detail: "Dua alel penurunan fungsi berat", status: "alert" },
+              { title: "Klirens Sangat Rendah", detail: "Eliminasi S-warfarin terhambat", status: "alert" },
+              { title: "Akumulasi S-Warfarin", detail: "Paparan antikoagulan berlebih", status: "alert" },
+              { title: "Risiko Tinggi Perdarahan", detail: "Dosis sangat rendah / pertimbangkan DOAC", status: "alert" }
+            ]
+          }
+        ]
+      }
+    ],
+    references: ["CPIC Pharmacogenetics-Guided Warfarin Dosing 2017 Update (PMID: 28198005)"]
+  },
+
+  "gerd-omeprazole": {
+    mechanismCategory: "Klirens Metabolik Enzim Hepatik (Drug Metabolism — PPI)",
+    genes: [
+      {
+        geneSymbol: "CYP2C19",
+        geneRoleNote: "Enzim mikrosomal hepatik utama (~80%) yang menginaktivasi omeprazole menjadi hidroksiomeprazole",
+        flowSteps: ["Genotipe CYP2C19", "Laju Klirens Omeprazole", "Paparan Sistemik & Supresi Asam", "Respons Terapi & Pertimbangan CPIC"],
+        genotypes: [
+          {
+            id: "omp_nm",
+            label: "CYP2C19 *1/*1",
+            phenotype: "Normal Metabolizer",
+            statusLevel: "normal",
+            proteinFunction: "Normal (Kapasitas 5-hidroksilasi penuh)",
+            metabolismOrTransport: "Klirens Metabolik Normal",
+            exposureOrActivation: "Paparan sistemik omeprazole standar; tetap dapat mengalami kegagalan supresi asam pada kasus berat seperti eradikasi H. pylori",
+            therapeuticResponse: "Standar (Respon supresi asam memadai pada mayoritas GERD ringan–sedang)",
+            adrRisk: "Risiko Dasar PPI (Waspadai interaksi obat penghambatan CYP2C19 oleh omeprazole)",
+            monitoring: "Evaluasi perbaikan gejala refluks/ulkus dan hindari ko-administrasi bersama clopidogrel.",
+            pharmacistInterpretation: "Menurut CPIC 2020/2021 (PMID: 32770672), Normal Metabolizer memulai dosis standar label. Namun karena metabolisme CYP2C19 masih relatif cepat dibanding Poor Metabolizer, klinisi dapat mempertimbangkan peningkatan dosis pada indikasi tertentu seperti esofagitis erosif berat atau eradikasi H. pylori bila respons belum optimal.",
+            flowStates: [
+              { title: "CYP2C19 *1/*1", detail: "Dua alel fungsi normal", status: "normal" },
+              { title: "Klirens Omeprazole Standar", detail: "5-hidroksilasi hepatik normal", status: "normal" },
+              { title: "Supresi Asam Memadai", detail: "Inhibisi pompa proton sesuai standar", status: "normal" },
+              { title: "Dosis Awal Standar", detail: "Evaluasi respons klinis GERD", status: "normal" }
+            ]
+          },
+          {
+            id: "omp_rm",
+            label: "CYP2C19 *1/*17",
+            phenotype: "Rapid Metabolizer",
+            statusLevel: "caution",
+            proteinFunction: "Meningkat Ringan (1 Alel *17)",
+            metabolismOrTransport: "Klirens Metabolik Meningkat",
+            exposureOrActivation: "Paparan plasma omeprazole cenderung lebih rendah dari Normal Metabolizer",
+            therapeuticResponse: "Berpotensi Menurun pada Kasus Refluks Berat atau Eradikasi H. pylori",
+            adrRisk: "Risiko Kegagalan Terapi / Relaps Gejala Asam Lambung",
+            monitoring: "Evaluasi perbaikan gejala setelah 4–8 minggu; pertimbangkan eskalasi dosis atau PPI alternatif.",
+            pharmacistInterpretation: "Alel *17 mempercepat metabolisme hepatik omeprazole sehingga paparan sistemik menurun. Pada Rapid Metabolizer dengan respons tidak adekuat, CPIC menyarankan mempertimbangkan peningkatan dosis harian (mis. frekuensi 2x/hari) atau beralih ke PPI yang kurang bergantung pada CYP2C19 seperti rabeprazole.",
+            flowStates: [
+              { title: "CYP2C19 *1/*17", detail: "1 alel peningkatan fungsi", status: "enhanced" },
+              { title: "Klirens Dipercepat", detail: "Inaktivasi omeprazole lebih cepat", status: "caution" },
+              { title: "Paparan Sistemik Lebih Rendah", detail: "Elevasi pH lambung kurang bertahan", status: "caution" },
+              { title: "Pantau Kegagalan Terapi", detail: "Pertimbangkan naik dosis / alternatif", status: "caution" }
+            ]
+          },
+          {
+            id: "omp_um",
+            label: "CYP2C19 *17/*17",
+            phenotype: "Ultrarapid Metabolizer",
+            statusLevel: "alert",
+            proteinFunction: "Meningkat Tinggi (2 Alel *17)",
+            metabolismOrTransport: "Klirens Metabolik Sangat Cepat",
+            exposureOrActivation: "Paparan sistemik (AUC) omeprazole jauh lebih rendah",
+            therapeuticResponse: "Menurun (Risiko tertinggi kegagalan penyembuhan esofagitis atau eradikasi H. pylori)",
+            adrRisk: "Risiko Tinggi Kegagalan Supresi Asam Lambung",
+            monitoring: "Pertimbangkan peningkatan dosis awal 50–100% (dosis terbagi) sesuai CPIC atau pilih rabeprazole.",
+            pharmacistInterpretation: "Ultrarapid Metabolizer mengeliminasi omeprazole terlalu cepat sehingga jumlah prodrug yang mencapai sel parietal tidak cukup mempertahankan pH intragastrik di atas target. Pedoman CPIC merekomendasikan pertimbangan peningkatan dosis atau alternatif PPI dengan metabolisme non-CYP2C19 lebih besar.",
+            flowStates: [
+              { title: "CYP2C19 *17/*17", detail: "Dua alel peningkatan fungsi", status: "enhanced" },
+              { title: "Klirens Sangat Cepat", detail: "Eliminasi hepatik intensif", status: "alert" },
+              { title: "Paparan Subterapeutik", detail: "Supresi pompa H+/K+-ATPase lemah", status: "alert" },
+              { title: "Risiko Gagal Terapi", detail: "CPIC: Pertimbangkan ↑ dosis / ganti", status: "alert" }
+            ]
+          },
+          {
+            id: "omp_im",
+            label: "CYP2C19 *1/*2",
+            phenotype: "Intermediate Metabolizer",
+            statusLevel: "normal",
+            proteinFunction: "Menurun (~1 Alel Tidak Berfungsi)",
+            metabolismOrTransport: "Klirens Metabolik Menurun",
+            exposureOrActivation: "Paparan plasma omeprazole meningkat dan durasi supresi asam lebih kuat",
+            therapeuticResponse: "Efektif (Tingkat penyembuhan esofagitis & eradikasi tinggi pada dosis standar)",
+            adrRisk: "Risiko Paparan Jangka Panjang Meningkat Bila Pemeliharaan Kronis Dosis Penuh",
+            monitoring: "Setelah efikasi tercapai pada pemeliharaan kronis (>12 minggu), evaluasi penurunan dosis harian 50% sesuai CPIC.",
+            pharmacistInterpretation: "Berbeda dari clopidogrel, omeprazole adalah obat aktif yang diinaktivasi oleh CYP2C19. Penurunan fungsi CYP2C19 pada Intermediate Metabolizer justru mempertahankan kadar omeprazole lebih tinggi dan meningkatkan efektivitas supresi asam.",
+            flowStates: [
+              { title: "CYP2C19 *1/*2", detail: "1 alel tidak berfungsi", status: "caution" },
+              { title: "Klirens Menurun", detail: "Inaktivasi lebih lambat", status: "normal" },
+              { title: "Paparan PPI Meningkat", detail: "Penekanan asam sangat baik", status: "normal" },
+              { title: "Evaluasi Terapi Kronis", detail: "CPIC: pertimbangkan reduksi 50% kronis", status: "normal" }
+            ]
+          },
+          {
+            id: "omp_pm",
+            label: "CYP2C19 *2/*2",
+            phenotype: "Poor Metabolizer",
+            statusLevel: "enhanced",
+            proteinFunction: "Tidak Berfungsi (2 Alel Non-Fungsional)",
+            metabolismOrTransport: "Klirens Metabolik Sangat Menurun",
+            exposureOrActivation: "Paparan sistemik omeprazole sangat tinggi (~5–10x lipat dibanding *1/*1)",
+            therapeuticResponse: "Sangat Efektif pada Dosis Standar (Supresi asam kuat & berkepanjangan)",
+            adrRisk: "Risiko Paparan Kronis Berlebih (Hipomagnesemia, defisiensi B12, infeksi GI pada pemakaian jangka panjang)",
+            monitoring: "Untuk terapi kronis (>12 minggu) yang telah mencapai efikasi, pertimbangkan reduksi dosis pemeliharaan sebesar 50%.",
+            pharmacistInterpretation: "Pada Poor Metabolizer, klirens CYP2C19 lumpuh dan eliminasi hanya bertumpu pada CYP3A4 sehingga AUC omeprazole melonjak tinggi. Pedoman CPIC menganjurkan memulai dosis standar namun mempertimbangkan pengurangan dosis harian 50% pada terapi pemeliharaan jangka panjang untuk meminimalkan risiko efek samping kronis PPI.",
+            flowStates: [
+              { title: "CYP2C19 *2/*2", detail: "Dua alel non-fungsional", status: "caution" },
+              { title: "Klirens Sangat Lambat", detail: "Jalur CYP2C19 tidak aktif", status: "enhanced" },
+              { title: "Paparan PPI Tinggi", detail: "Supresi H+/K+-ATPase maksimal", status: "enhanced" },
+              { title: "Reduksi 50% Bila Kronis", detail: "Cegah paparan berlebih jangka panjang", status: "normal" }
+            ]
+          }
+        ]
+      }
+    ],
+    references: ["CPIC CYP2C19 & Proton Pump Inhibitors Guideline (PMID: 32770672)"]
+  },
+
+  "adhd-atomoxetine": {
+    mechanismCategory: "Klirens Metabolik Enzim Hepatik (Drug Metabolism — SNRI Non-Stimulan)",
+    genes: [
+      {
+        geneSymbol: "CYP2D6",
+        geneRoleNote: "Enzim utama 4-hidroksilasi aromatik atomoxetine di hepar (~klirens dominan)",
+        flowSteps: ["Genotipe CYP2D6", "Aktivitas Klirens CYP2D6", "Paparan Plasma Atomoxetine", "Respons Klinis & Tolerabilitas Efek Samping"],
+        genotypes: [
+          {
+            id: "atx_nm",
+            label: "CYP2D6 *1/*1",
+            phenotype: "Normal Metabolizer",
+            statusLevel: "normal",
+            proteinFunction: "Normal (4-hidroksilasi atomoxetine berjalan penuh)",
+            metabolismOrTransport: "Klirens Metabolik Normal",
+            exposureOrActivation: "Waktu paruh eliminasi ~5 jam dengan paparan sistemik standar",
+            therapeuticResponse: "Normal (Titrasi standar menuju dosis target sesuai respons gejala ADHD)",
+            adrRisk: "Risiko Dasar (Penurunan nafsu makan ringan, mulut kering, mual awal)",
+            monitoring: "Pantau denyut nadi, tekanan darah, berat badan, kualitas tidur, dan skor gejala ADHD.",
+            pharmacistInterpretation: "Normal Metabolizer membersihkan atomoxetine melalui CYP2D6 pada kecepatan standar. Sesuai pedoman CPIC 2019 (PMID: 30801677; DOI: 10.1002/cpt.1409), terapi dimulai sesuai dosis standar dan dititrasi berdasarkan respons klinis serta tolerabilitas.",
+            flowStates: [
+              { title: "CYP2D6 *1/*1", detail: "Aktivitas enzim normal", status: "normal" },
+              { title: "Klirens Normal", detail: "Waktu paruh ~5 jam", status: "normal" },
+              { title: "Paparan Terapeutik", detail: "Penghambatan NET seimbang", status: "normal" },
+              { title: "Inisiasi & Titrasi Standar", detail: "Pantau nadi, TD & pertumbuhan", status: "normal" }
+            ]
+          },
+          {
+            id: "atx_im",
+            label: "CYP2D6 *1/*10 atau *1/*4",
+            phenotype: "Intermediate Metabolizer",
+            statusLevel: "caution",
+            proteinFunction: "Menurun (Aktivitas enzim parsial, AS 0,25–1,0)",
+            metabolismOrTransport: "Klirens Metabolik Menurun",
+            exposureOrActivation: "Paparan plasma atomoxetine meningkat moderat dibanding Normal Metabolizer",
+            therapeuticResponse: "Memadai pada Dosis Standar; evaluasi titrasi perlahan bila respons belum optimal",
+            adrRisk: "Risiko Sedang Efek Samping (Insomnia, anoreksia, mulut kering, kenaikan ringan HR/TD)",
+            monitoring: "Evaluasi tolerabilitas dan respons setelah minimal 2 minggu sebelum mempertimbangkan penyesuaian titrasi.",
+            pharmacistInterpretation: "Intermediate Metabolizer (seperti pembawa alel *10 yang umum di Asia atau heterozigot *4) memiliki klirens sedikit lebih lambat. CPIC menyarankan memulai dosis standar sambil memantau efek samping lebih cermat saat eskalasi.",
+            flowStates: [
+              { title: "Intermediate Metabolizer", detail: "1 alel fungsi turun/hilang", status: "caution" },
+              { title: "Klirens Menurun Moderat", detail: "Eliminasi agak lebih lambat", status: "caution" },
+              { title: "Paparan Sedikit Naik", detail: "Waspada intolerabilitas saat titrasi", status: "caution" },
+              { title: "Mulai Standar + Pantau", detail: "Titrasi hati-hati sesuai gejala", status: "caution" }
+            ]
+          },
+          {
+            id: "atx_pm",
+            label: "CYP2D6 *4/*4",
+            phenotype: "Poor Metabolizer",
+            statusLevel: "alert",
+            proteinFunction: "Tidak Berfungsi (Activity Score = 0)",
+            metabolismOrTransport: "Klirens Metabolik Sangat Menurun",
+            exposureOrActivation: "AUC plasma meningkat drastis (~10 kali lipat) dan waktu paruh memanjang hingga ~21–24 jam",
+            therapeuticResponse: "Efektif pada Dosis Lebih Rendah (Risiko intoleransi tinggi bila dititrasi cepat)",
+            adrRisk: "Risiko Tinggi Efek Samping (Penurunan nafsu makan berat, insomnia, takikardia, kenaikan tekanan darah)",
+            monitoring: "Mulai dosis awal rendah dan tunda eskalasi hingga minimal 4 minggu bila diperlukan (sesuai CPIC & label FDA); pantau ketat TD, nadi, dan nafsu makan.",
+            pharmacistInterpretation: "Pada CYP2D6 Poor Metabolizer, jalur utama 4-hidroksilasi terhenti sehingga bioavailabilitas dan paparan sistemik atomoxetine melonjak ~10 kali lipat. Pedoman CPIC 2019 (DOI: 10.1002/cpt.1409) menekankan inisiasi dosis awal rendah dan penundaan peningkatan dosis setidaknya 4 minggu agar pasien tidak menghentikan terapi akibat efek samping.",
+            flowStates: [
+              { title: "CYP2D6 *4/*4", detail: "Dua alel non-fungsional", status: "alert" },
+              { title: "Klirens Sangat Lambat", detail: "Waktu paruh ~21–24 jam", status: "alert" },
+              { title: "Paparan Plasma ~10x", detail: "Akumulasi tinggi & blokade NET kuat", status: "alert" },
+              { title: "Titrasi Konservatif ≥4 Mgg", detail: "Cegah efek samping kardio/GI", status: "alert" }
+            ]
+          },
+          {
+            id: "atx_um",
+            label: "CYP2D6 *1/*1xN",
+            phenotype: "Ultrarapid Metabolizer",
+            statusLevel: "caution",
+            proteinFunction: "Meningkat (Duplikasi Gen Fungsional CYP2D6)",
+            metabolismOrTransport: "Klirens Metabolik Cepat",
+            exposureOrActivation: "Eliminasi lebih cepat sehingga kadar puncak dan AUC plasma lebih rendah",
+            therapeuticResponse: "Berpotensi Menurun (Kemungkinan respons ADHD suboptimal pada dosis awal standar)",
+            adrRisk: "Risiko Kegagalan Efikasi / Gejala ADHD Kurang Terkontrol",
+            monitoring: "Evaluasi respons gejala ADHD setelah 2–4 minggu; pertimbangkan titrasi sesuai toleransi atau terapi alternatif bila kadar tetap subterapeutik.",
+            pharmacistInterpretation: "Pada Ultrarapid Metabolizer, klirens atomoxetine cepat berisiko menghasilkan paparan subterapeutik. Menurut CPIC, jika respons klinis setelah fase inisiasi belum memadai dan obat ditoleransi dengan baik, pertimbangkan eskalasi terarah atau terapi ADHD alternatif.",
+            flowStates: [
+              { title: "CYP2D6 *1/*1xN", detail: "Multiplikasi salinan gen fungsional", status: "enhanced" },
+              { title: "Klirens Cepat", detail: "4-hidroksilasi dipercepat", status: "caution" },
+              { title: "Paparan Lebih Rendah", detail: "Risiko konsentrasi subterapeutik", status: "caution" },
+              { title: "Pantau Respons Klinis", detail: "Evaluasi kebutuhan alternatif ADHD", status: "caution" }
+            ]
+          }
+        ]
+      }
+    ],
+    references: ["CPIC CYP2D6 & Atomoxetine Guideline 2019 (PMID: 30801677)"]
+  },
+
+  "hiv-efavirenz": {
+    mechanismCategory: "Klirens Metabolik Enzim Hepatik & Neurotoksisitas SSP (CPIC 2019)",
+    genes: [
+      {
+        geneSymbol: "CYP2B6",
+        geneRoleNote: "Enzim utama 8-hidroksilasi efavirenz (menentukan kadar plasma sistemik dan paparan SSP)",
+        flowSteps: ["Genotipe CYP2B6", "Aktivitas Klirens CYP2B6", "Konsentrasi Plasma Efavirenz", "Risiko Neurotoksisitas SSP & Strategi CPIC"],
+        genotypes: [
+          {
+            id: "efv_nm",
+            label: "CYP2B6 *1/*1",
+            phenotype: "Normal Metabolizer",
+            statusLevel: "normal",
+            proteinFunction: "Normal (8-hidroksilasi hepatik berjalan penuh)",
+            metabolismOrTransport: "Klirens Metabolik Normal",
+            exposureOrActivation: "Konsentrasi plasma dan trough steady-state berada dalam rentang terapeutik standar",
+            therapeuticResponse: "Optimal (Supresi virologi HIV-1 efektif dengan dosis standar 600 mg/hari)",
+            adrRisk: "Risiko Dasar Efek Samping SSP (Mimpi hidup/pusing ringan sementara 1–2 minggu awal)",
+            monitoring: "Konseling konsumsi menjelang tidur saat perut kosong, pantau gejala SSP awal, transaminase hati, dan viral load HIV-1.",
+            pharmacistInterpretation: "Pasien Normal Metabolizer (*1/*1) mengeliminasi efavirenz melalui CYP2B6 secara normal. Sesuai pedoman CPIC 2019 (PMID: 31006110; DOI: 10.1002/cpt.1477), terapi dimulai pada dosis standar 600 mg/hari untuk dewasa/anak >40 kg (Strong recommendation).",
+            flowStates: [
+              { title: "CYP2B6 *1/*1", detail: "Dua alel fungsi normal", status: "normal" },
+              { title: "8-Hidroksilasi Normal", detail: "Klirens hepatik standar", status: "normal" },
+              { title: "Paparan Terapeutik", detail: "Kadar plasma dalam jendela aman", status: "normal" },
+              { title: "Dosis Standar 600 mg", detail: "Rekomendasi Kuat CPIC 2019", status: "normal" }
+            ]
+          },
+          {
+            id: "efv_um",
+            label: "CYP2B6 *1/*4 atau *4/*4",
+            phenotype: "Rapid / Ultrarapid Metabolizer",
+            statusLevel: "enhanced",
+            proteinFunction: "Meningkat (Alel peningkatan fungsi *4 rs2279343)",
+            metabolismOrTransport: "Klirens Metabolik Sedikit Meningkat",
+            exposureOrActivation: "Konsentrasi trough plasma sedikit lebih rendah dibanding Normal Metabolizer, namun masih dalam kisaran efektif",
+            therapeuticResponse: "Normal (Tetap gunakan dosis standar 600 mg/hari sesuai CPIC Strong)",
+            adrRisk: "Risiko Dasar SSP (Tidak direkomendasikan menaikkan dosis di atas 600 mg/hari)",
+            monitoring: "Pantau supresi viral load HIV-1 RNA dan kepatuhan pengobatan rutin.",
+            pharmacistInterpretation: "CPIC 2019 (DOI: 10.1002/cpt.1477) mencatat bahwa Rapid dan Ultrarapid Metabolizer hanya menunjukkan penurunan konsentrasi trough yang ringan dan tetap direkomendasikan memulai efavirenz pada dosis standar 600 mg/hari (Strong).",
+            flowStates: [
+              { title: "CYP2B6 *1/*4 (*4/*4)", detail: "Alel peningkatan fungsi", status: "enhanced" },
+              { title: "Klirens Sedikit Cepat", detail: "Trough agak lebih rendah", status: "enhanced" },
+              { title: "Paparan Masih Efektif", detail: "Supresi NNRTI tetap tercapai", status: "normal" },
+              { title: "Dosis Standar 600 mg", detail: "Rekomendasi Kuat CPIC 2019", status: "normal" }
+            ]
+          },
+          {
+            id: "efv_im",
+            label: "CYP2B6 *1/*6",
+            phenotype: "Intermediate Metabolizer",
+            statusLevel: "caution",
+            proteinFunction: "Menurun (1 Alel Penurunan Fungsi seperti *6 c.516G>T)",
+            metabolismOrTransport: "Klirens Metabolik Menurun",
+            exposureOrActivation: "Konsentrasi trough plasma efavirenz meningkat dibanding Normal Metabolizer",
+            therapeuticResponse: "Efektivitas Antiretroviral Terjaga (Dapat mempertimbangkan dosis 400 mg/hari)",
+            adrRisk: "Risiko Meningkat Efek Samping SSP (Pusing, insomnia, mimpi buruk, gangguan konsentrasi)",
+            monitoring: "Pantau keluhan neuropsikiatri pada 2–4 minggu pertama, pertimbangkan dosis awal 400 mg/hari sesuai CPIC (Moderate), dan pantau viral load.",
+            pharmacistInterpretation: "Kehadiran satu alel penurunan fungsi (mis. *6) memperlambat klirens efavirenz dan meningkatkan risiko toksisitas SSP. Pedoman CPIC 2019 (DOI: 10.1002/cpt.1477) menyarankan mempertimbangkan inisiasi dosis yang diturunkan menjadi 400 mg/hari (Moderate) untuk menekan efek samping SSP tanpa mengorbankan supresi virologi.",
+            flowStates: [
+              { title: "CYP2B6 *1/*6", detail: "1 alel penurunan fungsi (*6)", status: "caution" },
+              { title: "Klirens Menurun", detail: "8-hidroksilasi melambat", status: "caution" },
+              { title: "Paparan Plasma Naik", detail: "Penetrasi SSP meningkat", status: "caution" },
+              { title: "Pertimbangkan 400 mg/hari", detail: "Tekan risiko efek samping SSP", status: "caution" }
+            ]
+          },
+          {
+            id: "efv_pm",
+            label: "CYP2B6 *6/*6 atau *6/*18",
+            phenotype: "Poor Metabolizer",
+            statusLevel: "alert",
+            proteinFunction: "Sangat Menurun / Hilangnya Fungsi (2 Alel *6 / *18)",
+            metabolismOrTransport: "Klirens Metabolik Sangat Lambat",
+            exposureOrActivation: "Konsentrasi plasma dan paparan SSP meningkat jauh lebih tinggi pada dosis 600 mg/hari",
+            therapeuticResponse: "Supresi HIV Efektif pada Dosis Lebih Rendah atau Beralih ke Regimen Non-Efavirenz",
+            adrRisk: "Risiko Sangat Tinggi Neurotoksisitas SSP (Ataksia, depresi berat, mimpi buruk, putus obat dini)",
+            monitoring: "Pertimbangkan inisiasi 400 mg atau 200 mg/hari dengan TDM bila tersedia, atau pilih regimen alternatif (mis. integrase inhibitor); pantau ketat gejala SSP dan viral load.",
+            pharmacistInterpretation: "CYP2B6 Poor Metabolizer (seperti homozigot *6/*6 atau heterozigot majemuk *6/*18 yang penting pada populasi keturunan Afrika/Asia) mengalami akumulasi berat efavirenz dan angka penghentian terapi tinggi akibat neurotoksisitas SSP. Sesuai CPIC 2019 (DOI: 10.1002/cpt.1477), pertimbangkan penurunan dosis menjadi 400 mg atau 200 mg/hari (Moderate) atau beralih ke antiretroviral non-CYP2B6.",
+            flowStates: [
+              { title: "CYP2B6 *6/*6 (*6/*18)", detail: "Dua alel penurunan/hilang fungsi", status: "alert" },
+              { title: "Klirens Sangat Lambat", detail: "Eliminasi hepatik sangat terhambat", status: "alert" },
+              { title: "Akumulasi Tinggi SSP", detail: "Neurotoksisitas & risiko putus obat", status: "alert" },
+              { title: "400 / 200 mg atau Alternatif", detail: "CPIC 2019 (Moderate) + TDM", status: "alert" }
+            ]
+          }
+        ]
+      }
+    ],
+    references: ["CPIC CYP2B6 & Efavirenz Guideline 2019 (PMID: 31006110; DOI: 10.1002/cpt.1477)"]
   }
 };
 
