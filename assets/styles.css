@@ -1,35 +1,38 @@
 /* ==========================================================================
-   GenePharm — Modern Pharmaceutical Science & Pharmacogenomics Light Theme
-   Shared Stylesheet across index.html, database.html, simulator.html,
-   knowledge.html, and about.html
+   GenePharm — Premium Pharmaceutical Biotechnology Design System
+   Palette: Off-White (#F8FAFC), Muted Teal (#318F89), Soft Aqua (#B9E2DF),
+   Deep Navy (#20364D), Pale Blue (#E8F4FA), Soft Mint (#E5F5F0)
    ========================================================================== */
 
 :root {
   --bg-main: #F8FAFC;
+  --bg-ivory: #FAFDFD;
   --bg-card: #FFFFFF;
-  --bg-subtle: #F4F9FC;
-  --bg-secondary: #EAF4FA;
-  --bg-mint: #E6F6F4;
+  --bg-subtle: #F3F8F9;
+  --bg-aqua-soft: #E8F6F5;
+  --bg-mint-soft: #E5F5F0;
+  --bg-blue-soft: #EAF4FA;
 
-  --primary: #248F89;
-  --primary-hover: #1C7570;
-  --primary-deep: #155E5A;
-  --accent-mint: #4ECDC4;
-  --accent-soft: #B8E7E3;
+  --primary: #318F89;
+  --primary-hover: #267570;
+  --primary-deep: #1D5E5A;
+  --secondary-aqua: #B9E2DF;
+  --accent-navy: #20364D;
+  --accent-lavender: #9AA9E6;
 
-  --text-main: #243447;
-  --text-body: #33485E;
-  --text-secondary: #64748B;
-  --text-muted: #7C8FA3;
+  --text-main: #20364D;
+  --text-body: #334B61;
+  --text-secondary: #5E7387;
+  --text-muted: #7C90A3;
 
-  --border-main: #E2E8F0;
-  --border-subtle: #EDF2F7;
-  --border-secondary: #CFE4F2;
+  --border-main: #E1ECEB;
+  --border-subtle: #ECF3F4;
+  --border-aqua: #C7E6E3;
 
-  --shadow-xs: 0 1px 2px rgba(36, 52, 71, 0.04);
-  --shadow-sm: 0 2px 8px rgba(36, 52, 71, 0.05), 0 1px 2px rgba(36, 52, 71, 0.03);
-  --shadow-md: 0 8px 24px -4px rgba(36, 52, 71, 0.08), 0 2px 6px rgba(36, 52, 71, 0.04);
-  --shadow-teal: 0 8px 22px -6px rgba(36, 143, 137, 0.28);
+  --shadow-xs: 0 2px 6px rgba(32, 54, 77, 0.035);
+  --shadow-sm: 0 6px 20px -6px rgba(32, 54, 77, 0.065), 0 1px 3px rgba(32, 54, 77, 0.03);
+  --shadow-md: 0 16px 40px -12px rgba(32, 54, 77, 0.11), 0 3px 10px -2px rgba(32, 54, 77, 0.04);
+  --shadow-teal: 0 12px 28px -8px rgba(49, 143, 137, 0.36);
 }
 
 html {
@@ -43,6 +46,7 @@ body {
   color: var(--text-main);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: 1.65;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, .font-heading {
@@ -55,37 +59,53 @@ h1, h2, h3, h4, .font-heading {
   height: 6px;
 }
 .custom-scroll::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: #F1F6F7;
 }
 .custom-scroll::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #C5D8D8;
   border-radius: 9999px;
 }
 .custom-scroll::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #95B8B6;
 }
 
 /* ==========================================================================
-   Surfaces & Cards
+   Surfaces, Editorial Cards & Glassmorphism
    ========================================================================== */
 .sci-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-main);
-  border-radius: 14px;
-  box-shadow: var(--shadow-xs);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease, background-color 0.24s ease;
 }
 
 .sci-card-interactive:hover {
-  border-color: var(--accent-soft);
+  border-color: var(--secondary-aqua);
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+}
+
+.sci-glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 50px -18px rgba(32, 54, 77, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+}
+
+.sci-mint-panel {
+  background: linear-gradient(145deg, #E8F7F2 0%, #DFF3EE 52%, #D4EEE8 100%);
+  border: 1px solid #C2E5DD;
+  box-shadow: 0 16px 40px -16px rgba(49, 143, 137, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  border-radius: 26px;
 }
 
 .sci-surface-soft {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-secondary);
-  border-radius: 12px;
+  background-color: var(--bg-blue-soft);
+  border: 1px solid #D1E6F2;
+  border-radius: 14px;
 }
 
 .sci-section-header {
@@ -93,64 +113,104 @@ h1, h2, h3, h4, .font-heading {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.95rem 1.35rem;
+  padding: 1rem 1.4rem;
   border-bottom: 1px solid var(--border-subtle);
-  background: linear-gradient(180deg, #FFFFFF 0%, #F9FCFE 100%);
-  border-top-left-radius: 13px;
-  border-top-right-radius: 13px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9FCFC 100%);
+  border-top-left-radius: 17px;
+  border-top-right-radius: 17px;
 }
 
-/* Editorial Prose Block (used on Detail Page to avoid card-overload) */
+/* Editorial Prose Block (used on Detail Monograph) */
 .sci-prose-section {
   background-color: var(--bg-card);
   border: 1px solid var(--border-main);
-  border-radius: 14px;
-  box-shadow: var(--shadow-xs);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
 .sci-editorial-block {
-  padding-left: 1rem;
-  border-left: 2.5px solid var(--border-secondary);
+  padding-left: 1.05rem;
+  border-left: 2.5px solid #CFE3ED;
 }
 
 .sci-editorial-block-teal {
-  padding-left: 1rem;
+  padding-left: 1.05rem;
   border-left: 2.5px solid var(--primary);
 }
 
+/* Page Sub-Hero Ambient Gradient (Internal Pages) */
+.page-ambient-header {
+  background:
+    radial-gradient(circle at 86% 24%, rgba(185, 226, 223, 0.38) 0%, rgba(232, 244, 250, 0.25) 38%, transparent 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #F5FAFA 100%);
+}
+
 /* ==========================================================================
-   Navigation & Pills
+   Translucent Biotech Navbar & Thin Teal Active Underline
    ========================================================================== */
+.site-header-glass {
+  background: rgba(248, 250, 252, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(209, 229, 227, 0.65);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-header-glass.scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px -12px rgba(32, 54, 77, 0.1);
+}
+
 .nav-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.48rem 0.85rem;
-  font-size: 0.84rem;
+  padding: 0.55rem 0.25rem;
+  margin: 0 0.65rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-secondary);
-  border-radius: 9px;
-  transition: color 0.18s ease, background-color 0.18s ease;
+  transition: color 0.18s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
 }
 
 .nav-link:hover {
-  color: var(--text-main);
-  background-color: var(--bg-secondary);
+  color: var(--accent-navy);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(0.55);
 }
 
 .nav-link.active {
-  color: var(--primary);
-  background-color: var(--bg-mint);
+  color: var(--accent-navy);
   font-weight: 600;
 }
 
-/* Quick Jump Pill Bar on Detail & Knowledge Pages */
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Quick Jump Pill Bar */
 .jump-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.38rem 0.78rem;
+  padding: 0.4rem 0.85rem;
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 500;
@@ -162,30 +222,31 @@ h1, h2, h3, h4, .font-heading {
 }
 
 .jump-pill:hover {
-  color: var(--primary);
-  border-color: var(--accent-soft);
-  background-color: var(--bg-mint);
+  color: var(--primary-deep);
+  border-color: var(--secondary-aqua);
+  background-color: var(--bg-aqua-soft);
 }
 
 /* ==========================================================================
-   Buttons
+   Modern Rounded Pill Buttons
    ========================================================================== */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--primary);
+  background: linear-gradient(135deg, #318F89 0%, #277B76 100%);
   color: #FFFFFF;
   font-weight: 600;
-  border-radius: 10px;
-  transition: background-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease;
+  border-radius: 9999px;
+  box-shadow: 0 8px 20px -6px rgba(49, 143, 137, 0.35);
+  transition: all 0.22s ease;
 }
 
 .btn-primary:hover {
-  background-color: var(--primary-hover);
+  background: linear-gradient(135deg, #287D77 0%, #1F6863 100%);
   box-shadow: var(--shadow-teal);
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
 }
 
 .btn-secondary {
@@ -193,19 +254,83 @@ h1, h2, h3, h4, .font-heading {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #FFFFFF;
-  color: var(--text-main);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--accent-navy);
   font-weight: 600;
-  border: 1px solid var(--border-main);
-  border-radius: 10px;
-  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  border: 1.5px solid #C4DFDD;
+  border-radius: 9999px;
+  transition: all 0.22s ease;
 }
 
 .btn-secondary:hover {
   border-color: var(--primary);
-  color: var(--primary);
-  background-color: var(--bg-mint);
-  transform: translateY(-1px);
+  color: var(--primary-deep);
+  background-color: var(--bg-aqua-soft);
+  transform: translateY(-1.5px);
+}
+
+/* ==========================================================================
+   Full-Bleed 3D Biotech Hero Background
+   ========================================================================== */
+.hero-biotech-wrapper {
+  position: relative;
+  background:
+    radial-gradient(ellipse 68% 72% at 74% 42%, rgba(185, 226, 223, 0.42) 0%, rgba(232, 244, 250, 0.35) 45%, rgba(248, 250, 252, 0) 76%),
+    radial-gradient(ellipse 46% 54% at 15% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0) 70%),
+    linear-gradient(135deg, #F8FAFC 0%, #F1F9F8 52%, #EAF5F7 100%);
+}
+
+.hero-3d-fullbleed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Soft ivory readability veil on left side so hero typography stays crisp */
+.hero-readability-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(248, 250, 252, 0.92) 0%,
+    rgba(248, 250, 252, 0.74) 34%,
+    rgba(248, 250, 252, 0.18) 58%,
+    rgba(248, 250, 252, 0) 78%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-readability-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(248, 250, 252, 0.88) 0%,
+      rgba(248, 250, 252, 0.72) 55%,
+      rgba(248, 250, 252, 0.25) 100%
+    );
+  }
+}
+
+/* Interactive 3D Molecular Structure Stage (Database Detail) */
+.mol3d-stage {
+  background: radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #F6FBFA 62%, #EBF5F3 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 18px -8px rgba(32, 54, 77, 0.08);
+}
+
+.mol3d-stage canvas:active {
+  cursor: grabbing;
 }
 
 /* ==========================================================================
@@ -214,15 +339,15 @@ h1, h2, h3, h4, .font-heading {
 .sci-bullet-list {
   display: flex;
   flex-direction: column;
-  gap: 0.72rem;
+  gap: 0.75rem;
 }
 
 .sci-bullet-item {
   display: flex;
   align-items: flex-start;
   gap: 0.7rem;
-  font-size: 0.875rem;
-  line-height: 1.68;
+  font-size: 0.885rem;
+  line-height: 1.7;
   color: var(--text-body);
 }
 
@@ -247,8 +372,8 @@ h1, h2, h3, h4, .font-heading {
 
 .category-btn:hover {
   color: var(--primary-deep);
-  border-color: var(--accent-soft);
-  background-color: var(--bg-mint);
+  border-color: var(--secondary-aqua);
+  background-color: var(--bg-aqua-soft);
 }
 
 .category-btn.active {
@@ -256,7 +381,7 @@ h1, h2, h3, h4, .font-heading {
   color: #FFFFFF;
   border-color: var(--primary);
   font-weight: 600;
-  box-shadow: 0 3px 10px -2px rgba(36, 143, 137, 0.35);
+  box-shadow: 0 4px 12px -3px rgba(49, 143, 137, 0.36);
 }
 
 .category-btn.active:hover {
@@ -266,83 +391,21 @@ h1, h2, h3, h4, .font-heading {
 }
 
 /* ==========================================================================
-   Homepage 3D Hero Stage & Ambient Scientific Background
+   Subtle Ambient Motion & Transitions
    ========================================================================== */
-.hero-scientific-bg {
-  background:
-    radial-gradient(circle at 76% 36%, rgba(78, 205, 196, 0.14) 0%, rgba(234, 244, 250, 0.55) 36%, rgba(248, 250, 252, 0) 68%),
-    radial-gradient(circle at 18% 82%, rgba(234, 244, 250, 0.85) 0%, rgba(255, 255, 255, 0) 56%),
-    linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-}
-
-.hero-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(36, 143, 137, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(36, 143, 137, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 75% 75% at 70% 50%, #000 25%, transparent 90%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 70% 50%, #000 25%, transparent 90%);
-}
-
-.hero-3d-stage {
-  position: relative;
-  width: 100%;
-  height: 440px;
-  border-radius: 24px;
-  background: radial-gradient(ellipse at 52% 45%, #FFFFFF 0%, #EFF8FB 62%, #E5F3F7 100%);
-  border: 1px solid rgba(207, 228, 242, 0.9);
-  box-shadow: 0 22px 50px -18px rgba(36, 52, 71, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  overflow: hidden;
-  cursor: grab;
-}
-
-.hero-3d-stage:active {
-  cursor: grabbing;
-}
-
-@media (min-width: 640px) {
-  .hero-3d-stage {
-    height: 500px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-3d-stage {
-    height: 580px;
-  }
-}
-
-.hero-3d-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Interactive 3D Molecular Structure Stage (Sage / Off-White / Muted Teal) */
-.mol3d-stage {
-  background: radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #F7FBFA 64%, #ECF5F3 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px -6px rgba(36, 52, 71, 0.08);
-}
-
-.mol3d-stage canvas:active {
-  cursor: grabbing;
-}
-
-/* Smooth float animation for subtle scientific chips */
 @keyframes softFloat {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-6px); }
 }
 
 .animate-soft-float {
-  animation: softFloat 5.5s ease-in-out infinite;
+  animation: softFloat 5.6s ease-in-out infinite;
 }
 
 .animate-soft-float-delayed {
-  animation: softFloat 6.4s ease-in-out 1.4s infinite;
+  animation: softFloat 6.6s ease-in-out 1.4s infinite;
 }
 
-/* Smooth details/summary expansion */
 details > summary {
   list-style: none;
 }
@@ -353,29 +416,16 @@ details[open] > *:not(summary) {
   animation: fadeSlideDown 0.22s ease-out;
 }
 @keyframes fadeSlideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Subtle section reveal */
 .fade-in-up {
-  animation: fadeInUp 0.45s ease-out both;
+  animation: fadeInUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -384,9 +434,7 @@ details[open] > *:not(summary) {
   .fade-in-up {
     animation: none !important;
   }
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 }
 
 /* ==========================================================================
@@ -406,7 +454,7 @@ details[open] > *:not(summary) {
   }
   html, body {
     background: #FFFFFF !important;
-    color: #243447 !important;
+    color: #20364D !important;
     font-size: 9.5pt !important;
     width: 100% !important;
     margin: 0 !important;
@@ -423,9 +471,7 @@ details[open] > *:not(summary) {
   #toast-container {
     display: none !important;
   }
-  .print-only {
-    display: block !important;
-  }
+  .print-only { display: block !important; }
   main {
     padding: 0 !important;
     margin: 0 !important;
