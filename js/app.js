@@ -890,6 +890,14 @@ function selectDisease(id, shouldScrollOnMobile = true, isLangRefresh = false) {
     copySmilesBtn.classList.toggle('hidden', !hasSmiles);
   }
 
+  // Subtle Geno mascot reaction when user selects a different monograph
+  if (shouldScrollOnMobile && !isLangRefresh && window.GenePharmGeno && typeof window.GenePharmGeno.react === 'function') {
+    window.GenePharmGeno.react(_t('geno.react.diseaseSelected', {
+      gene: disease.geneSymbol,
+      drug: (disease.drugName || '').split('(')[0].trim()
+    }), 4600);
+  }
+
   if (shouldScrollOnMobile && !isLangRefresh && window.innerWidth < 1024) {
     document.getElementById('right-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
