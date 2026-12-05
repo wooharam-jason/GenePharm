@@ -1789,6 +1789,10 @@ function selectSimGenotype(genotypeId) {
   const geneObj = model?.genes[simState.geneIndex];
   if (geneObj) renderSimulatorGenotypeCards(geneObj);
   renderSimulatorResults();
+  const geno = geneObj?.genotypes.find(g => g.id === genotypeId);
+  if (geneObj && geno && window.GenePharmGeno && typeof window.GenePharmGeno.react === 'function' && typeof t === 'function') {
+    window.GenePharmGeno.react(t('geno.react.simChanged', { gene: geneObj.geneSymbol, geno: geno.label }), 4200);
+  }
 }
 
 function renderSimulatorGenotypeCards(geneObj) {
