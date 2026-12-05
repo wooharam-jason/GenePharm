@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Knowledge Center — GenePharm Explorer</title>
+  <title>Resources &amp; Knowledge Center — GenePharm</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter, Plus Jakarta Sans, JetBrains Mono -->
@@ -11,9 +11,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <!-- Centralized Bilingual i18n System -->
+  <script src="js/translations/en.js"></script>
+  <script src="js/translations/id.js"></script>
+  <script src="js/translations/database_en.js"></script>
+  <script src="js/translations/learning_en.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="assets/site.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
+<body data-i18n-page-title="page.title.knowledge" class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
 
   <!-- GLOBAL NAVIGATION BAR -->
   <div id="site-navbar"></div>
@@ -22,27 +28,27 @@
   <section class="page-ambient-header border-b border-[#E1ECEB]">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
       <div class="max-w-3xl space-y-2.5">
-        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#E8F6F5] border border-[#B9E2DF] text-[11px] font-mono font-semibold text-[#1D5E5A] uppercase">
+        <div data-i18n="know.badge" class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#E8F6F5] border border-[#B9E2DF] text-[11px] font-mono font-semibold text-[#1D5E5A] uppercase">
           Pharmacogenomics Knowledge Center
         </div>
-        <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#20364D] tracking-tight">
+        <h1 data-i18n="know.title" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#20364D] tracking-tight">
           Scientific Foundations of Pharmacogenomics
         </h1>
-        <p class="text-sm sm:text-[15px] text-[#5E7387] leading-relaxed">
-          Panduan editorial terstruktur untuk memahami dasar variasi genetik manusia, mekanisme interaksi gen-obat, metabolisme obat, serta standar bukti klinis internasional CPIC dan PharmGKB.
+        <p data-i18n="know.subtitle" class="text-sm sm:text-[15px] text-[#5E7387] leading-relaxed">
+          A structured editorial guide to human genetic variation, gene–drug interaction mechanisms, drug metabolism phenotypes, and international CPIC and PharmGKB clinical evidence standards.
         </p>
       </div>
 
       <!-- Quick Section Jump Links -->
       <div class="mt-6 pt-5 border-t border-[#EDF2F7] flex flex-wrap gap-2">
-        <a href="#intro" class="jump-pill">1. Introduction</a>
-        <a href="#variations" class="jump-pill">2. Genetic Variations</a>
-        <a href="#interactions" class="jump-pill">3. Gene-Drug Interactions</a>
-        <a href="#metabolism" class="jump-pill">4. Drug Metabolism</a>
-        <a href="#cpic" class="jump-pill">5. CPIC Evidence Levels</a>
-        <a href="#clinical" class="jump-pill">6. Clinical Applications</a>
-        <a href="#interactive-learning" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E8F6F5] hover:bg-[#D5EFEA] text-[#1D5E5A] border border-[#B9E2DF] transition">7. Interactive Quiz (24 Soal)</a>
-        <a href="#clinical-cases" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EAF4FA] hover:bg-[#DCEEF8] text-[#20364D] border border-[#CFE4F2] transition">8. Studi Kasus Klinis (10)</a>
+        <a href="#intro" data-i18n="know.jump1" class="jump-pill">1. Introduction</a>
+        <a href="#variations" data-i18n="know.jump2" class="jump-pill">2. Genetic Variations</a>
+        <a href="#interactions" data-i18n="know.jump3" class="jump-pill">3. Gene–Drug Interactions</a>
+        <a href="#metabolism" data-i18n="know.jump4" class="jump-pill">4. Drug Metabolism</a>
+        <a href="#cpic" data-i18n="know.jump5" class="jump-pill">5. CPIC Evidence Levels</a>
+        <a href="#clinical" data-i18n="know.jump6" class="jump-pill">6. Clinical Applications</a>
+        <a href="#interactive-learning" data-i18n="know.jump7" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E8F6F5] hover:bg-[#D5EFEA] text-[#1D5E5A] border border-[#B9E2DF] transition">7. Interactive Quiz (24 Qs)</a>
+        <a href="#clinical-cases" data-i18n="know.jump8" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EAF4FA] hover:bg-[#DCEEF8] text-[#20364D] border border-[#CFE4F2] transition">8. Clinical Case Studies (10)</a>
       </div>
     </div>
   </section>
@@ -55,35 +61,33 @@
       <div class="sci-section-header">
         <div class="flex items-center gap-2.5">
           <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">01</span>
-          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Introduction to Pharmacogenomics</h2>
+          <h2 data-i18n="know.s1.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Introduction to Pharmacogenomics</h2>
         </div>
-        <span class="font-mono text-[11px] text-[#5E7387]">Core Concept</span>
+        <span data-i18n="know.s1.tag" class="font-mono text-[11px] text-[#5E7387]">Core Concept</span>
       </div>
 
       <div class="p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center bg-white">
         <div class="lg:col-span-7 space-y-4">
-          <p class="text-[15px] text-[#33485E] leading-[1.75]">
-            <strong class="text-[#20364D]">Farmakogenomik</strong> mempelajari bagaimana seluruh profil genom seorang individu memengaruhi respons tubuh terhadap obat—baik dari segi efektivitas terapeutik maupun risiko reaksi obat yang tidak dikehendaki (ADR).
-          </p>
+          <p data-i18n-html="know.s1.lead" class="text-[15px] text-[#33485E] leading-[1.75]"></p>
           <ul class="sci-bullet-list">
             <li class="sci-bullet-item">
               <span class="sci-bullet-dot bg-[#318F89]"></span>
-              <span><strong class="text-[#20364D]">Dari "One-Size-Fits-All" ke Presisi:</strong> Menggantikan pendekatan dosis seragam dengan pemilihan obat dan dosis berbasis genotipe pasien.</span>
+              <span data-i18n-html="know.s1.b1"></span>
             </li>
             <li class="sci-bullet-item">
               <span class="sci-bullet-dot bg-[#20364D]"></span>
-              <span><strong class="text-[#20364D]">Farmakogenetika vs Farmakogenomik:</strong> Farmakogenetika fokus pada variasi gen tunggal (misal <span class="font-mono text-[#20364D]">CYP2C19</span>), sedangkan farmakogenomik mencakup interaksi multigen dan jalur genomik menyeluruh.</span>
+              <span data-i18n-html="know.s1.b2"></span>
             </li>
             <li class="sci-bullet-item">
               <span class="sci-bullet-dot bg-[#318F89]"></span>
-              <span><strong class="text-[#20364D]">Tujuan Utama:</strong> Memaksimalkan efikasi terapi, mencegah toksisitas berat, dan mengurangi kegagalan pengobatan.</span>
+              <span data-i18n-html="know.s1.b3"></span>
             </li>
           </ul>
         </div>
 
         <!-- Clean Conceptual Flow Diagram SVG -->
         <div class="lg:col-span-5 bg-[#F8FAFC] border border-[#E1ECEB] rounded-xl p-5">
-          <div class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#5E7387] mb-3">Translational Pathway</div>
+          <div data-i18n="know.s1.diagramLabel" class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#5E7387] mb-3">Translational Pathway</div>
           <svg class="w-full h-auto" viewBox="0 0 380 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Translational pathway from genotype to clinical decision">
             <rect x="6" y="42" width="76" height="62" rx="8" fill="#FFFFFF" stroke="#20364D" stroke-width="1.5"/>
             <text x="44" y="68" text-anchor="middle" fill="#20364D" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">GENOTYPE</text>
@@ -119,31 +123,25 @@
       <div class="sci-section-header">
         <div class="flex items-center gap-2.5">
           <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">02</span>
-          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Fundamentals of Genetic Variations</h2>
+          <h2 data-i18n="know.s2.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Fundamentals of Genetic Variations</h2>
         </div>
-        <span class="font-mono text-[11px] text-[#5E7387]">HGVS &amp; dbSNP Standards</span>
+        <span data-i18n="know.s2.tag" class="font-mono text-[11px] text-[#5E7387]">HGVS &amp; dbSNP Standards</span>
       </div>
 
       <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-4 bg-white">
         <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
-          <div class="font-mono text-xs font-bold text-[#20364D] mb-2">SNPs (Single Nucleotide Polymorphisms)</div>
-          <p class="text-[13px] text-[#5E7387] leading-relaxed">
-            Substitusi satu pasangan basa DNA (misal <span class="font-mono text-[#20364D]">c.681G&gt;A</span> pada <span class="font-mono text-[#318F89] font-semibold">rs4244285</span>) yang dapat mengubah splicing mRNA atau asam amino enzim.
-          </p>
+          <div data-i18n="know.s2.c1.title" class="font-mono text-xs font-bold text-[#20364D] mb-2">SNPs (Single Nucleotide Polymorphisms)</div>
+          <p data-i18n-html="know.s2.c1.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
         </div>
 
         <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
-          <div class="font-mono text-xs font-bold text-[#20364D] mb-2">Indels &amp; Structural Variants</div>
-          <p class="text-[13px] text-[#5E7387] leading-relaxed">
-            Insersi atau delesi nukleotida seperti <span class="font-mono text-[#20364D]">CFTR F508del</span> atau mutasi frameshift <span class="font-mono text-[#20364D]">BRCA1</span> yang menghilangkan fungsi protein target.
-          </p>
+          <div data-i18n="know.s2.c2.title" class="font-mono text-xs font-bold text-[#20364D] mb-2">Indels &amp; Structural Variants</div>
+          <p data-i18n-html="know.s2.c2.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
         </div>
 
         <div class="p-5 rounded-xl bg-[#E8F6F5]/55 border border-[#B9E2DF]">
-          <div class="font-mono text-xs font-bold text-[#1D5E5A] mb-2">Clean Allele Nomenclature</div>
-          <p class="text-[13px] text-[#33485E] leading-relaxed">
-            Kombinasi varian diidentifikasi menggunakan nomenklatur alel bersih seperti <span class="font-mono font-semibold text-[#20364D]">CYP2C19 Alel 2</span> dan <span class="font-mono font-semibold text-[#20364D]">CYP2C9 Alel 3</span> untuk kejelasan tampilan klinis.
-          </p>
+          <div data-i18n="know.s2.c3.title" class="font-mono text-xs font-bold text-[#1D5E5A] mb-2">Standardized Allele Nomenclature</div>
+          <p data-i18n-html="know.s2.c3.body" class="text-[13px] text-[#33485E] leading-relaxed"></p>
         </div>
       </div>
     </section>
@@ -153,37 +151,31 @@
       <div class="sci-section-header">
         <div class="flex items-center gap-2.5">
           <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">03</span>
-          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Gene-Drug Interactions</h2>
+          <h2 data-i18n="know.s3.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Gene–Drug Interactions</h2>
         </div>
-        <span class="font-mono text-[11px] text-[#5E7387]">PK · PD · Immunogenetics</span>
+        <span data-i18n="know.s3.tag" class="font-mono text-[11px] text-[#5E7387]">PK · PD · Immunogenetics</span>
       </div>
 
       <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-5 bg-white">
         <div class="p-5 rounded-xl bg-white border border-[#E1ECEB] border-t-4 border-t-[#20364D]">
-          <div class="font-mono text-[10.5px] font-bold uppercase text-[#20364D] mb-1">Pharmacokinetic (PK)</div>
-          <h3 class="font-heading text-[15px] font-bold text-[#20364D] mb-2">Metabolisme &amp; Transpor Obat</h3>
-          <p class="text-[13px] text-[#5E7387] leading-relaxed mb-3.5">
-            Memengaruhi absorpsi, distribusi, bioaktivasi, atau klirens obat melalui enzim pemetabolisme dan transporter membran.
-          </p>
+          <div data-i18n="know.s3.c1.eyebrow" class="font-mono text-[10.5px] font-bold uppercase text-[#20364D] mb-1">Pharmacokinetic (PK)</div>
+          <h3 data-i18n="know.s3.c1.title" class="font-heading text-[15px] font-bold text-[#20364D] mb-2">Drug Metabolism &amp; Transport</h3>
+          <p data-i18n="know.s3.c1.body" class="text-[13px] text-[#5E7387] leading-relaxed mb-3.5"></p>
           <div class="font-mono text-[11px] text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-1 rounded-lg inline-block">CYP2C19 · CYP2C9 · DPYD · SLCO1B1</div>
         </div>
 
         <div class="p-5 rounded-xl bg-white border border-[#E1ECEB] border-t-4 border-t-[#318F89]">
-          <div class="font-mono text-[10.5px] font-bold uppercase text-[#318F89] mb-1">Pharmacodynamic (PD)</div>
-          <h3 class="font-heading text-[15px] font-bold text-[#20364D] mb-2">Target Reseptor &amp; Jalur Aksi</h3>
-          <p class="text-[13px] text-[#5E7387] leading-relaxed mb-3.5">
-            Memodifikasi sensitivitas reseptor, kanal ion, atau enzim target molekuler tempat obat bekerja secara langsung.
-          </p>
+          <div data-i18n="know.s3.c2.eyebrow" class="font-mono text-[10.5px] font-bold uppercase text-[#318F89] mb-1">Pharmacodynamic (PD)</div>
+          <h3 data-i18n="know.s3.c2.title" class="font-heading text-[15px] font-bold text-[#20364D] mb-2">Receptor Targets &amp; Pathways</h3>
+          <p data-i18n="know.s3.c2.body" class="text-[13px] text-[#5E7387] leading-relaxed mb-3.5"></p>
           <div class="font-mono text-[11px] text-[#20364D] bg-[#EAF4FA] px-2.5 py-1 rounded-lg inline-block">VKORC1 · CFTR · BRCA1 / BRCA2</div>
         </div>
 
         <div class="p-5 rounded-xl bg-white border border-[#E1ECEB] border-t-4 border-t-[#C83349]">
-          <div class="font-mono text-[10.5px] font-bold uppercase text-[#B4233C] mb-1">Immune-Mediated (HLA)</div>
-          <h3 class="font-heading text-[15px] font-bold text-[#20364D] mb-2">Hipersensitivitas Imunologis</h3>
-          <p class="text-[13px] text-[#5E7387] leading-relaxed mb-3.5">
-            Ikatan obat pada molekul MHC Kelas I memicu aktivasi sel T sitotoksik dan reaksi hipersensitivitas berat.
-          </p>
-          <div class="font-mono text-[11px] text-[#B4233C] bg-[#FDF0F2] px-2.5 py-1 rounded-lg inline-block">HLA-B Alel 5701 · HLA-B Alel 5801</div>
+          <div data-i18n="know.s3.c3.eyebrow" class="font-mono text-[10.5px] font-bold uppercase text-[#B4233C] mb-1">Immune-Mediated (HLA)</div>
+          <h3 data-i18n="know.s3.c3.title" class="font-heading text-[15px] font-bold text-[#20364D] mb-2">Immunologic Hypersensitivity</h3>
+          <p data-i18n="know.s3.c3.body" class="text-[13px] text-[#5E7387] leading-relaxed mb-3.5"></p>
+          <div class="font-mono text-[11px] text-[#B4233C] bg-[#FDF0F2] px-2.5 py-1 rounded-lg inline-block">HLA-B*57:01 · HLA-B*58:01</div>
         </div>
       </div>
     </section>
@@ -193,62 +185,60 @@
       <div class="sci-section-header">
         <div class="flex items-center gap-2.5">
           <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">04</span>
-          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Drug Metabolism &amp; Genetic Polymorphisms</h2>
+          <h2 data-i18n="know.s4.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Drug Metabolism &amp; Genetic Polymorphisms</h2>
         </div>
-        <span class="font-mono text-[11px] text-[#5E7387]">5 Metabolizer Phenotypes</span>
+        <span data-i18n="know.s4.tag" class="font-mono text-[11px] text-[#5E7387]">5 Metabolizer Phenotypes</span>
       </div>
 
       <div class="p-6 space-y-4 bg-white">
-        <p class="text-[13.5px] text-[#5E7387] leading-relaxed max-w-4xl">
-          Polimorfisme pada enzim metabolisme Fase I (seperti superfamili <span class="font-mono text-[#20364D]">CYP450</span>) dan Fase II (seperti <span class="font-mono text-[#20364D]">UGT1A1</span>, <span class="font-mono text-[#20364D]">DPYD</span>) mengelompokkan pasien ke dalam lima fenotipe metabolizer standar CPIC:
-        </p>
+        <p data-i18n-html="know.s4.lead" class="text-[13.5px] text-[#5E7387] leading-relaxed max-w-4xl"></p>
 
         <div class="overflow-x-auto custom-scroll border border-[#E1ECEB] rounded-xl">
           <table class="w-full text-left text-[13px] border-collapse">
             <thead class="bg-[#F8FAFC] text-[#5E7387] font-mono uppercase text-[10.5px] tracking-wider border-b border-[#E1ECEB]">
               <tr>
-                <th class="py-3 px-4 font-semibold">Fenotipe</th>
-                <th class="py-3 px-4 font-semibold">Kode</th>
-                <th class="py-3 px-4 font-semibold">Aktivitas Enzim</th>
-                <th class="py-3 px-4 font-semibold">Dampak Obat Aktif</th>
-                <th class="py-3 px-4 font-semibold">Dampak Prodrug</th>
+                <th data-i18n="know.s4.th1" class="py-3 px-4 font-semibold">Phenotype</th>
+                <th data-i18n="know.s4.th2" class="py-3 px-4 font-semibold">Code</th>
+                <th data-i18n="know.s4.th3" class="py-3 px-4 font-semibold">Enzyme Activity</th>
+                <th data-i18n="know.s4.th4" class="py-3 px-4 font-semibold">Active Drug Impact</th>
+                <th data-i18n="know.s4.th5" class="py-3 px-4 font-semibold">Prodrug Impact</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#EDF2F7] bg-white">
               <tr>
                 <td class="py-3 px-4 font-semibold text-[#20364D]">Ultrarapid Metabolizer</td>
                 <td class="py-3 px-4 font-mono text-[#20364D]">UM</td>
-                <td class="py-3 px-4 text-[#5E7387]">Sangat Tinggi (Duplikasi / Promoter)</td>
-                <td class="py-3 px-4 text-[#33485E]">Klirens terlalu cepat; risiko gagal terapi</td>
-                <td class="py-3 px-4 text-[#B4233C]">Bioaktivasi berlebih; risiko toksisitas</td>
+                <td data-i18n="know.s4.r1.act" class="py-3 px-4 text-[#5E7387]"></td>
+                <td data-i18n="know.s4.r1.active" class="py-3 px-4 text-[#33485E]"></td>
+                <td data-i18n="know.s4.r1.pro" class="py-3 px-4 text-[#B4233C]"></td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-[#20364D]">Rapid Metabolizer</td>
                 <td class="py-3 px-4 font-mono text-[#20364D]">RM</td>
-                <td class="py-3 px-4 text-[#5E7387]">Di atas normal</td>
-                <td class="py-3 px-4 text-[#33485E]">Paparan obat sedikit menurun</td>
-                <td class="py-3 px-4 text-[#33485E]">Pembentukan metabolit aktif meningkat</td>
+                <td data-i18n="know.s4.r2.act" class="py-3 px-4 text-[#5E7387]"></td>
+                <td data-i18n="know.s4.r2.active" class="py-3 px-4 text-[#33485E]"></td>
+                <td data-i18n="know.s4.r2.pro" class="py-3 px-4 text-[#33485E]"></td>
               </tr>
               <tr class="bg-[#F4FBF9]">
                 <td class="py-3 px-4 font-semibold text-[#1D5E5A]">Normal Metabolizer</td>
                 <td class="py-3 px-4 font-mono font-semibold text-[#318F89]">NM</td>
-                <td class="py-3 px-4 text-[#5E7387]">Fungsional Penuh (Wild-type)</td>
-                <td class="py-3 px-4 text-[#1D5E5A]">Dosis standar sesuai pedoman</td>
-                <td class="py-3 px-4 text-[#1D5E5A]">Bioaktivasi optimal pada dosis standar</td>
+                <td data-i18n="know.s4.r3.act" class="py-3 px-4 text-[#5E7387]"></td>
+                <td data-i18n="know.s4.r3.active" class="py-3 px-4 text-[#1D5E5A]"></td>
+                <td data-i18n="know.s4.r3.pro" class="py-3 px-4 text-[#1D5E5A]"></td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-[#9A5B06]">Intermediate Metabolizer</td>
                 <td class="py-3 px-4 font-mono text-[#9A5B06]">IM</td>
-                <td class="py-3 px-4 text-[#5E7387]">Menurun Parsial (Heterozigot)</td>
-                <td class="py-3 px-4 text-[#33485E]">Pertimbangkan reduksi dosis 25–50%</td>
-                <td class="py-3 px-4 text-[#33485E]">Efikasi berkurang; pertimbangkan alternatif</td>
+                <td data-i18n="know.s4.r4.act" class="py-3 px-4 text-[#5E7387]"></td>
+                <td data-i18n="know.s4.r4.active" class="py-3 px-4 text-[#33485E]"></td>
+                <td data-i18n="know.s4.r4.pro" class="py-3 px-4 text-[#33485E]"></td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-[#B4233C]">Poor Metabolizer</td>
                 <td class="py-3 px-4 font-mono font-semibold text-[#B4233C]">PM</td>
-                <td class="py-3 px-4 text-[#5E7387]">Non-Fungsional / Defisit Berat</td>
-                <td class="py-3 px-4 text-[#B4233C]">Akumulasi toksik; hindari atau ganti obat</td>
-                <td class="py-3 px-4 text-[#B4233C]">Kegagalan terapi berat; wajib alternatif</td>
+                <td data-i18n="know.s4.r5.act" class="py-3 px-4 text-[#5E7387]"></td>
+                <td data-i18n="know.s4.r5.active" class="py-3 px-4 text-[#B4233C]"></td>
+                <td data-i18n="know.s4.r5.pro" class="py-3 px-4 text-[#B4233C]"></td>
               </tr>
             </tbody>
           </table>
@@ -261,31 +251,31 @@
       <div class="sci-section-header">
         <div class="flex items-center gap-2.5">
           <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">05</span>
-          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">CPIC Guidelines &amp; Evidence Levels</h2>
+          <h2 data-i18n="know.s5.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">CPIC Guidelines &amp; Evidence Levels</h2>
         </div>
-        <span class="font-mono text-[11px] text-[#5E7387]">Clinical Implementation Standard</span>
+        <span data-i18n="know.s5.tag" class="font-mono text-[11px] text-[#5E7387]">Clinical Implementation Standard</span>
       </div>
 
       <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-white">
         <div class="p-4 rounded-xl bg-[#F4FBF9] border border-[#B9E2DF]">
           <span class="font-mono text-xs font-bold text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">CPIC Level A</span>
-          <h3 class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Prescribing Action Recommended</h3>
-          <p class="text-xs text-[#5E7387] leading-relaxed">Bukti klinis sangat kuat; informasi genetik seharusnya digunakan untuk mengubah peresepan obat.</p>
+          <h3 data-i18n="know.s5.a.title" class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Prescribing Action Recommended</h3>
+          <p data-i18n="know.s5.a.body" class="text-xs text-[#5E7387] leading-relaxed"></p>
         </div>
         <div class="p-4 rounded-xl bg-[#F4F9FD] border border-[#CFE4F2]">
           <span class="font-mono text-xs font-bold text-[#20364D] bg-[#EAF4FA] px-2.5 py-0.5 rounded-full border border-[#CFE4F2]">CPIC Level B</span>
-          <h3 class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Action Considered</h3>
-          <p class="text-xs text-[#5E7387] leading-relaxed">Bukti moderat hingga kuat; alternatif terapi atau penyesuaian dosis sangat layak dipertimbangkan.</p>
+          <h3 data-i18n="know.s5.b.title" class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Action Considered</h3>
+          <p data-i18n="know.s5.b.body" class="text-xs text-[#5E7387] leading-relaxed"></p>
         </div>
         <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
           <span class="font-mono text-xs font-bold text-[#5E7387] bg-[#EAF4FA] px-2.5 py-0.5 rounded-full border border-[#E1ECEB]">CPIC Level C</span>
-          <h3 class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Emerging Evidence</h3>
-          <p class="text-xs text-[#5E7387] leading-relaxed">Terdapat publikasi awal atau anotasi biomarker, namun belum tersedia rekomendasi perubahan dosis baku.</p>
+          <h3 data-i18n="know.s5.c.title" class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Emerging Evidence</h3>
+          <p data-i18n="know.s5.c.body" class="text-xs text-[#5E7387] leading-relaxed"></p>
         </div>
         <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
-          <span class="font-mono text-xs font-bold text-[#7C8FA3] bg-white px-2.5 py-0.5 rounded-full border border-[#E1ECEB]">CPIC Level D</span>
-          <h3 class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Limited / Exploratory</h3>
-          <p class="text-xs text-[#5E7387] leading-relaxed">Bukti masih terbatas atau belum konsisten; belum direkomendasikan untuk keputusan preskripsi rutin.</p>
+          <span class="font-mono text-xs font-bold text-[#7C90A3] bg-white px-2.5 py-0.5 rounded-full border border-[#E1ECEB]">CPIC Level D</span>
+          <h3 data-i18n="know.s5.d.title" class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Limited / Exploratory</h3>
+          <p data-i18n="know.s5.d.body" class="text-xs text-[#5E7387] leading-relaxed"></p>
         </div>
       </div>
     </section>
@@ -295,42 +285,42 @@
       <div class="sci-section-header">
         <div class="flex items-center gap-2.5">
           <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">06</span>
-          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Clinical Applications of Pharmacogenomics</h2>
+          <h2 data-i18n="know.s6.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Clinical Applications of Pharmacogenomics</h2>
         </div>
-        <span class="font-mono text-[11px] text-[#5E7387]">Real-World Domains</span>
+        <span data-i18n="know.s6.tag" class="font-mono text-[11px] text-[#5E7387]">Real-World Domains</span>
       </div>
 
       <div class="p-6 space-y-5 bg-white">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
-            <div class="font-mono text-[10.5px] font-bold uppercase text-[#318F89] mb-1">Cardiology</div>
-            <h3 class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Antiplatelet &amp; Antikoagulan</h3>
-            <p class="text-[13px] text-[#5E7387] leading-relaxed">Optimasi Clopidogrel (<span class="font-mono text-[#20364D]">CYP2C19</span>) dan Warfarin (<span class="font-mono text-[#20364D]">VKORC1 / CYP2C9</span>) untuk mencegah trombosis &amp; perdarahan.</p>
+            <div data-i18n="cat.Kardiologi" class="font-mono text-[10.5px] font-bold uppercase text-[#318F89] mb-1">Cardiology</div>
+            <h3 data-i18n="know.s6.c1.title" class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Antiplatelets &amp; Anticoagulants</h3>
+            <p data-i18n-html="know.s6.c1.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
           </div>
           <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
-            <div class="font-mono text-[10.5px] font-bold uppercase text-[#B4233C] mb-1">Oncology</div>
-            <h3 class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Terapi Target &amp; Sitotoksik</h3>
-            <p class="text-[13px] text-[#5E7387] leading-relaxed">Seleksi Olaparib (<span class="font-mono text-[#20364D]">BRCA1/2</span>) serta skrining toksisitas letal 5-FU (<span class="font-mono text-[#20364D]">DPYD</span>).</p>
+            <div data-i18n="cat.Onkologi" class="font-mono text-[10.5px] font-bold uppercase text-[#B4233C] mb-1">Oncology</div>
+            <h3 data-i18n="know.s6.c2.title" class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Targeted &amp; Cytotoxic Therapy</h3>
+            <p data-i18n-html="know.s6.c2.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
           </div>
           <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
-            <div class="font-mono text-[10.5px] font-bold uppercase text-[#20364D] mb-1">Infectious Disease</div>
-            <h3 class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Pencegahan Reaksi Imun</h3>
-            <p class="text-[13px] text-[#5E7387] leading-relaxed">Skrining wajib <span class="font-mono text-[#20364D]">HLA-B Alel 5701</span> sebelum terapi antiretroviral Abacavir.</p>
+            <div data-i18n="cat.Infeksi/Sistemik" class="font-mono text-[10.5px] font-bold uppercase text-[#20364D] mb-1">Infectious &amp; Systemic</div>
+            <h3 data-i18n="know.s6.c3.title" class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Immune Reaction Prevention</h3>
+            <p data-i18n-html="know.s6.c3.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
           </div>
           <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
-            <div class="font-mono text-[10.5px] font-bold uppercase text-[#9A5B06] mb-1">Metabolic &amp; Rare</div>
-            <h3 class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Statin &amp; Modulator Kanal</h3>
-            <p class="text-[13px] text-[#5E7387] leading-relaxed">Pencegahan miopati Simvastatin (<span class="font-mono text-[#20364D]">SLCO1B1</span>) dan modulator <span class="font-mono text-[#20364D]">CFTR</span> pada Sistik Fibrosis.</p>
+            <div data-i18n="cat.Metabolik & Imunologi" class="font-mono text-[10.5px] font-bold uppercase text-[#9A5B06] mb-1">Metabolic &amp; Immunology</div>
+            <h3 data-i18n="know.s6.c4.title" class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Statins &amp; Channel Modulators</h3>
+            <p data-i18n-html="know.s6.c4.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
           </div>
         </div>
 
-        <div class="p-5 rounded-xl bg-[#E8F6F5] border border-[#B9E2DF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="p-5 rounded-2xl bg-[#E8F6F5] border border-[#B9E2DF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-0.5">
-            <div class="font-heading text-[15px] font-bold text-[#20364D]">Siap menelusuri monograf klinis lengkap?</div>
-            <p class="text-[13px] text-[#33485E]">Buka Gene &amp; Drug Database untuk melihat tabel rsID, model struktur molekul 3D interaktif, profil kualitatif, dan rekomendasi dosis CPIC.</p>
+            <div data-i18n="know.s6.ctaTitle" class="font-heading text-[15px] font-bold text-[#20364D]">Ready to explore full clinical monographs?</div>
+            <p data-i18n="know.s6.ctaDesc" class="text-[13px] text-[#33485E]"></p>
           </div>
           <a href="database.html" class="btn-primary px-5 py-2.5 text-xs shrink-0">
-            <span>Explore Database</span>
+            <span data-i18n="know.s6.ctaBtn">Explore Database</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </a>
         </div>
@@ -343,15 +333,15 @@
         <div class="flex items-center gap-2.5">
           <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">07</span>
           <div>
-            <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Kuis Interaktif Farmakogenomik Klinis (24 Soal)</h2>
-            <p class="text-xs text-[#5E7387]">Pilih tingkat kesulitan, kirim jawaban untuk pembahasan berbasis bukti &amp; miskonsepsi kunci.</p>
+            <h2 data-i18n="quiz.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Interactive Clinical Pharmacogenomics Quiz (24 Questions)</h2>
+            <p data-i18n="quiz.sub" class="text-xs text-[#5E7387]">Select a difficulty level and submit answers for evidence-based explanations &amp; key misconceptions.</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="setQuizDifficulty('ALL')" data-diff="ALL" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#318F89] text-white border border-[#318F89] transition">Semua (24)</button>
-          <button type="button" onclick="setQuizDifficulty('Basic')" data-diff="Basic" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E7387] border border-[#E1ECEB] hover:border-[#318F89] transition">Basic (8)</button>
-          <button type="button" onclick="setQuizDifficulty('Intermediate')" data-diff="Intermediate" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E7387] border border-[#E1ECEB] hover:border-[#318F89] transition">Intermediate (8)</button>
-          <button type="button" onclick="setQuizDifficulty('Advanced')" data-diff="Advanced" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E7387] border border-[#E1ECEB] hover:border-[#318F89] transition">Advanced (8)</button>
+          <button type="button" onclick="setQuizDifficulty('ALL')" data-diff="ALL" data-i18n="quiz.all" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#318F89] text-white border border-[#318F89] transition">All (24)</button>
+          <button type="button" onclick="setQuizDifficulty('Basic')" data-diff="Basic" data-i18n="quiz.basic" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E7387] border border-[#E1ECEB] hover:border-[#318F89] transition">Basic (8)</button>
+          <button type="button" onclick="setQuizDifficulty('Intermediate')" data-diff="Intermediate" data-i18n="quiz.intermediate" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E7387] border border-[#E1ECEB] hover:border-[#318F89] transition">Intermediate (8)</button>
+          <button type="button" onclick="setQuizDifficulty('Advanced')" data-diff="Advanced" data-i18n="quiz.advanced" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E7387] border border-[#E1ECEB] hover:border-[#318F89] transition">Advanced (8)</button>
         </div>
       </div>
 
@@ -367,11 +357,11 @@
         <div>
           <div class="inline-flex items-center gap-2 mb-1.5">
             <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EAF4FA] text-[#20364D] border border-[#CFE4F2]">08</span>
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#318F89]">Case-Based Learning</span>
+            <span data-i18n="cases.eyebrow" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#318F89]">Case-Based Learning</span>
           </div>
-          <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-[#20364D]">Studi Kasus Klinis Fiktif (10 Kasus Lintas Area Terapi)</h2>
+          <h2 data-i18n="cases.title" class="font-heading text-xl sm:text-2xl font-extrabold text-[#20364D]">Fictional Clinical Case Studies (10 Cross-Specialty Cases)</h2>
         </div>
-        <span class="text-xs font-mono text-[#5E7387]">Klik "Lihat Pembahasan" setelah menganalisis pertanyaan</span>
+        <span data-i18n="cases.hint" class="text-xs font-mono text-[#5E7387]">Click "View Discussion" after analyzing the clinical reasoning questions</span>
       </div>
 
       <div id="clinical-cases-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>

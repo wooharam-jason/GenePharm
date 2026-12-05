@@ -1659,9 +1659,11 @@ function initSimulatorSection() {
   if (!diseaseSelect) return;
 
   // Populate from masterDiseases so all 20 curated + user entries appear, clearly indicating supported vs unavailable
-  diseaseSelect.innerHTML = masterDiseases.map(d => {
+  diseaseSelect.innerHTML = masterDiseases.map(raw => {
+    const d = window.GenePharmI18n ? window.GenePharmI18n.localizeDisease(raw) : raw;
     const supported = Boolean(SIMULATOR_MODELS[d.id]);
-    const tag = supported ? '' : ' [Simulasi Belum Tersedia]';
+    const isEn = typeof getGenePharmLang === 'function' && getGenePharmLang() === 'en';
+    const tag = supported ? '' : (isEn ? ' [Simulation Not Available]' : ' [Simulasi Belum Tersedia]');
     return `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)} — ${escapeHtml(d.geneSymbol)}${tag}</option>`;
   }).join('');
 
@@ -1682,12 +1684,19 @@ function openSimulatorForDisease(diseaseId) {
   handleSimDiseaseChange(diseaseId);
 }
 
+function getLocalizedSimModel(diseaseId) {
+  const raw = SIMULATOR_MODELS[diseaseId];
+  if (!raw) return null;
+  return window.GenePharmI18n ? window.GenePharmI18n.localizeSimulatorModel(diseaseId, raw) : raw;
+}
+
 function handleSimDiseaseChange(diseaseId) {
   simState.diseaseId = diseaseId;
   simState.geneIndex = 0;
 
-  const disease = masterDiseases.find(d => d.id === diseaseId);
-  const model = SIMULATOR_MODELS[diseaseId];
+  const rawDisease = masterDiseases.find(d => d.id === diseaseId);
+  const disease = rawDisease && window.GenePharmI18n ? window.GenePharmI18n.localizeDisease(rawDisease) : rawDisease;
+  const model = getLocalizedSimModel(diseaseId);
 
   const medInput = document.getElementById('sim-drug-display');
   const mechBadge = document.getElementById('sim-mechanism-badge');
@@ -1701,13 +1710,15 @@ function handleSimDiseaseChange(diseaseId) {
   }
 
   if (!model) {
-    if (mechBadge) mechBadge.textContent = "Data Simulasi Tidak Tersedia";
+    if (mechBadge) mechBadge.textContent = typeof t === 'function' ? t('sim.unsupportedTitle') : 'Simulation Data Not Available';
     if (geneSelectWrap) geneSelectWrap.classList.add('hidden');
     if (unsupportedBox) {
       unsupportedBox.classList.remove('hidden');
       const pairLabel = disease ? `${disease.name} (${disease.geneSymbol} — ${disease.drugName})` : diseaseId;
-      document.getElementById('sim-unsupported-text').textContent =
-        `Data simulasi genotipe-ke-fenotipe yang terverifikasi untuk pasangan "${pairLabel}" belum tersedia pada modul simulator saat ini. Untuk menjaga akurasi ilmiah, sistem tidak membuat simulasi atau angka prediksi secara otomatis. Anda tetap dapat meninjau rincian kurasi pada tab Eksplorasi Penyakit.`;
+      const isEn = typeof getGenePharmLang === 'function' && getGenePharmLang() === 'en';
+      document.getElementById('sim-unsupported-text').textContent = isEn
+        ? `Validated genotype-to-phenotype simulation data for "${pairLabel}" is not yet available in the simulator module. To preserve scientific accuracy, the system does not fabricate automated predictions. You can still review curated details in the Database.`
+        : `Data simulasi genotipe-ke-fenotipe yang terverifikasi untuk pasangan "${pairLabel}" belum tersedia pada modul simulator saat ini. Untuk menjaga akurasi ilmiah, sistem tidak membuat simulasi atau angka prediksi secara otomatis. Anda tetap dapat meninjau rincian kurasi pada Basis Data.`;
     }
     if (activeResultsWrap) activeResultsWrap.classList.add('hidden');
     return;
@@ -1730,7 +1741,7 @@ function handleSimDiseaseChange(diseaseId) {
 
 function handleSimGeneChange(geneIndex) {
   simState.geneIndex = parseInt(geneIndex, 10) || 0;
-  const model = SIMULATOR_MODELS[simState.diseaseId];
+  const model = getLocalizedSimModel(simState.diseaseId);
   if (!model) return;
   const geneObj = model.genes[simState.geneIndex] || model.genes[0];
   if (!geneObj) return;
@@ -1774,7 +1785,7 @@ function handleSimGeneChange(geneIndex) {
 
 function selectSimGenotype(genotypeId) {
   simState.genotypeId = genotypeId;
-  const model = SIMULATOR_MODELS[simState.diseaseId];
+  const model = getLocalizedSimModel(simState.diseaseId);
   const geneObj = model?.genes[simState.geneIndex];
   if (geneObj) renderSimulatorGenotypeCards(geneObj);
   renderSimulatorResults();
@@ -1815,8 +1826,9 @@ function renderSimulatorGenotypeCards(geneObj) {
 }
 
 function renderSimulatorResults() {
-  const disease = masterDiseases.find(d => d.id === simState.diseaseId);
-  const model = SIMULATOR_MODELS[simState.diseaseId];
+  const rawDisease = masterDiseases.find(d => d.id === simState.diseaseId);
+  const disease = rawDisease && window.GenePharmI18n ? window.GenePharmI18n.localizeDisease(rawDisease) : rawDisease;
+  const model = getLocalizedSimModel(simState.diseaseId);
   const geneObj = model?.genes[simState.geneIndex];
   const geno = geneObj?.genotypes.find(g => g.id === simState.genotypeId) || geneObj?.genotypes[0];
   if (!disease || !model || !geneObj || !geno) return;
@@ -1896,7 +1908,7 @@ function handleSimCompareChange() {
 }
 
 function renderSimulatorComparison() {
-  const model = SIMULATOR_MODELS[simState.diseaseId];
+  const model = getLocalizedSimModel(simState.diseaseId);
   const geneObj = model?.genes[simState.geneIndex];
   const tbody = document.getElementById('sim-comparison-tbody');
   if (!geneObj || !tbody) return;
@@ -1912,15 +1924,16 @@ function renderSimulatorComparison() {
     return 'text-[#B4233C] bg-[#FDF0F2] border-[#F3C0CA]';
   };
 
+  const tr = (k, fb) => (typeof t === 'function' ? t(k) : fb);
   const rows = [
-    { label: "Genotipe / Varian", a: pA.label, b: pB.label, highlight: true },
-    { label: "Fenotipe / Status Biomarker", a: pA.phenotype, b: pB.phenotype, badge: true },
-    { label: "Fungsi Enzim atau Protein", a: pA.proteinFunction, b: pB.proteinFunction },
-    { label: "Metabolisme / Transpor / Imun", a: pA.metabolismOrTransport, b: pB.metabolismOrTransport },
-    { label: "Paparan / Aktivasi Obat", a: pA.exposureOrActivation, b: pB.exposureOrActivation },
-    { label: "Respons Terapeutik Diharapkan", a: pA.therapeuticResponse, b: pB.therapeuticResponse },
-    { label: "Potensi Risiko Toksisitas / ADR", a: pA.adrRisk, b: pB.adrRisk },
-    { label: "Pertimbangan Klinis & Pemantauan", a: pA.monitoring, b: pB.monitoring }
+    { label: tr('sim.row.genotype', 'Genotype / Variant'), a: pA.label, b: pB.label, highlight: true },
+    { label: tr('sim.row.phenotype', 'Phenotype / Biomarker Status'), a: pA.phenotype, b: pB.phenotype, badge: true },
+    { label: tr('sim.row.protein', 'Enzyme or Protein Function'), a: pA.proteinFunction, b: pB.proteinFunction },
+    { label: tr('sim.row.metabolism', 'Metabolism / Transport / Immune'), a: pA.metabolismOrTransport, b: pB.metabolismOrTransport },
+    { label: tr('sim.row.exposure', 'Drug Exposure / Activation'), a: pA.exposureOrActivation, b: pB.exposureOrActivation },
+    { label: tr('sim.row.response', 'Expected Therapeutic Response'), a: pA.therapeuticResponse, b: pB.therapeuticResponse },
+    { label: tr('sim.row.adr', 'Potential Toxicity / ADR Risk'), a: pA.adrRisk, b: pB.adrRisk },
+    { label: tr('sim.row.monitoring', 'Clinical & Monitoring Considerations'), a: pA.monitoring, b: pB.monitoring }
   ];
 
   tbody.innerHTML = rows.map(r => `
@@ -1934,4 +1947,54 @@ function renderSimulatorComparison() {
       </td>
     </tr>
   `).join('');
+}
+
+function refreshSimulatorLanguage() {
+  const diseaseSelect = document.getElementById('sim-disease-select');
+  if (!diseaseSelect) return;
+
+  const savedDiseaseId = simState.diseaseId;
+  const savedGeneIndex = simState.geneIndex;
+  const savedGenoId = simState.genotypeId;
+  const savedCompareA = simState.compareAId;
+  const savedCompareB = simState.compareBId;
+
+  diseaseSelect.innerHTML = masterDiseases.map(raw => {
+    const d = window.GenePharmI18n ? window.GenePharmI18n.localizeDisease(raw) : raw;
+    const supported = Boolean(SIMULATOR_MODELS[d.id]);
+    const isEn = typeof getGenePharmLang === 'function' && getGenePharmLang() === 'en';
+    const tag = supported ? '' : (isEn ? ' [Simulation Not Available]' : ' [Simulasi Belum Tersedia]');
+    return `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)} — ${escapeHtml(d.geneSymbol)}${tag}</option>`;
+  }).join('');
+
+  diseaseSelect.value = savedDiseaseId;
+  handleSimDiseaseChange(savedDiseaseId);
+
+  const model = getLocalizedSimModel(savedDiseaseId);
+  if (!model) return;
+
+  const geneSelect = document.getElementById('sim-gene-select');
+  const clampedGeneIdx = Math.min(savedGeneIndex || 0, model.genes.length - 1);
+  if (geneSelect) geneSelect.value = String(clampedGeneIdx);
+  handleSimGeneChange(clampedGeneIdx);
+
+  const geneObj = model.genes[clampedGeneIdx];
+  if (geneObj) {
+    if (savedGenoId && geneObj.genotypes.some(g => g.id === savedGenoId)) {
+      simState.genotypeId = savedGenoId;
+    }
+    if (savedCompareA && geneObj.genotypes.some(g => g.id === savedCompareA)) {
+      simState.compareAId = savedCompareA;
+      const aEl = document.getElementById('sim-compare-a');
+      if (aEl) aEl.value = savedCompareA;
+    }
+    if (savedCompareB && geneObj.genotypes.some(g => g.id === savedCompareB)) {
+      simState.compareBId = savedCompareB;
+      const bEl = document.getElementById('sim-compare-b');
+      if (bEl) bEl.value = savedCompareB;
+    }
+    renderSimulatorGenotypeCards(geneObj);
+    renderSimulatorResults();
+    renderSimulatorComparison();
+  }
 }

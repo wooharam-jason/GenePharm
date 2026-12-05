@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explore Database — GenePharm Explorer</title>
+  <title>Database — GenePharm</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
@@ -15,9 +15,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <!-- Centralized Bilingual i18n System -->
+  <script src="js/translations/en.js"></script>
+  <script src="js/translations/id.js"></script>
+  <script src="js/translations/database_en.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="assets/site.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
+<body data-i18n-page-title="page.title.database" class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
 
   <!-- PRINT DOSSIER FORMAL HEADER (Visible ONLY on window.print) -->
   <div class="print-only hidden pb-4 mb-5 border-b-2 border-[#20364D] bg-white text-[#20364D]">
@@ -54,19 +59,19 @@
         </svg>
         <div>
           <div class="flex items-center gap-2 mb-0.5">
-            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-[#20364D] text-white uppercase">Edukasi Farmakogenomik</span>
-            <span class="text-[11px] font-mono text-[#5E7387]">Ringkasan Dossier Akademik GenePharm Explorer</span>
+            <span data-i18n="print.badge" class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-[#20364D] text-white uppercase">Pharmacogenomics Education</span>
+            <span data-i18n="print.academicSummary" class="text-[11px] font-mono text-[#5E7387]">GenePharm Explorer Academic Dossier Summary</span>
           </div>
           <h1 class="text-xl font-heading font-extrabold tracking-tight text-[#20364D]">
             Gene<span class="text-[#318F89]">Pharm</span> — CLINICAL DOSSIER
           </h1>
-          <p class="text-[11px] text-[#5E7387]">Dokumentasi Farmakologi, Farmakokinetik (ADME), Kimia Medisinal &amp; Farmakogenomik</p>
+          <p data-i18n="print.subtitle" class="text-[11px] text-[#5E7387]">Pharmacology, Pharmacokinetics (ADME), Medicinal Chemistry &amp; Pharmacogenomics Documentation</p>
         </div>
       </div>
       <div class="text-right text-[11px] text-[#5E7387] font-mono space-y-0.5 shrink-0">
-        <div>Waktu Cetak: <span id="print-date" class="font-semibold text-[#20364D]"></span></div>
-        <div>Sumber Data: <span id="print-provenance-status" class="font-semibold text-[#20364D]">KURASI LITERATUR</span></div>
-        <div>Tujuan: <span class="text-[#318F89] font-bold">PEMBELAJARAN AKADEMIK</span></div>
+        <div><span data-i18n="print.printedAt">Printed:</span> <span id="print-date" class="font-semibold text-[#20364D]"></span></div>
+        <div><span data-i18n="print.dataSource">Data Source:</span> <span id="print-provenance-status" class="font-semibold text-[#20364D]">CURATED LITERATURE</span></div>
+        <div><span data-i18n="print.purpose">Purpose:</span> <span data-i18n="print.purposeValue" class="text-[#318F89] font-bold">ACADEMIC LEARNING</span></div>
       </div>
     </div>
   </div>
@@ -82,67 +87,67 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2.5">
-            <h1 class="font-heading text-xl sm:text-2xl font-extrabold text-[#20364D] tracking-tight">Gene &amp; Drug Database</h1>
-            <span class="font-mono text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">Hybrid PGx · 3-Layer API</span>
+            <h1 data-i18n="db.title" class="font-heading text-xl sm:text-2xl font-extrabold text-[#20364D] tracking-tight">Gene &amp; Drug Database</h1>
+            <span data-i18n="db.badge" class="font-mono text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">Hybrid PGx · 3-Layer API</span>
           </div>
-          <p class="text-[13px] text-[#5E7387] max-w-3xl leading-relaxed">
-            Eksplorasi 20 monograf gen-obat terkurasi, ADME, varian rsID terverifikasi, struktur molekul 3D interaktif, dan sinkronisasi API PubChem / Open Targets / CPIC.
+          <p data-i18n="db.subtitle" class="text-[13px] text-[#5E7387] max-w-3xl leading-relaxed">
+            Explore 20 curated gene-drug monographs, ADME profiles, verified rsID variants, interactive 3D molecular structures, and live PubChem / Open Targets / CPIC API synchronization.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="resetToCPICDefaults()" title="Kembalikan database ke entri kurasi ilmiah bawaan" class="px-3 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] text-[#5E7387] hover:text-[#20364D] border border-[#E1ECEB] text-xs font-medium transition inline-flex items-center gap-1.5">
+          <button type="button" onclick="resetToCPICDefaults()" data-i18n-title="db.btn.resetTitle" class="px-3 py-2 rounded-full bg-white hover:bg-[#F8FAFC] text-[#5E7387] hover:text-[#20364D] border border-[#E1ECEB] text-xs font-medium transition inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 text-[#9A5B06]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            <span>Reset Standar</span>
+            <span data-i18n="db.btn.reset">Reset Defaults</span>
           </button>
 
-          <button type="button" onclick="exportDatabaseJSON()" title="Ekspor seluruh database ke file .json" class="px-3 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] text-[#5E7387] hover:text-[#20364D] border border-[#E1ECEB] text-xs font-medium transition inline-flex items-center gap-1.5">
+          <button type="button" onclick="exportDatabaseJSON()" data-i18n-title="db.btn.exportTitle" class="px-3 py-2 rounded-full bg-white hover:bg-[#F8FAFC] text-[#5E7387] hover:text-[#20364D] border border-[#E1ECEB] text-xs font-medium transition inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 text-[#20364D]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span>Ekspor JSON</span>
+            <span data-i18n="db.btn.export">Export JSON</span>
           </button>
 
-          <label title="Impor database dari file .json" class="px-3 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] text-[#5E7387] hover:text-[#20364D] border border-[#E1ECEB] text-xs font-medium transition inline-flex items-center gap-1.5 cursor-pointer">
+          <label data-i18n-title="db.btn.importTitle" class="px-3 py-2 rounded-full bg-white hover:bg-[#F8FAFC] text-[#5E7387] hover:text-[#20364D] border border-[#E1ECEB] text-xs font-medium transition inline-flex items-center gap-1.5 cursor-pointer">
             <svg class="w-3.5 h-3.5 text-[#318F89]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-            <span>Impor JSON</span>
+            <span data-i18n="db.btn.import">Import JSON</span>
             <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="handleImportDatabaseJSON(event)">
           </label>
 
-          <button type="button" onclick="openCustomDiseaseModal()" class="px-3.5 py-2 rounded-[10px] bg-[#318F89] hover:bg-[#267570] text-white font-semibold text-xs shadow-xs transition inline-flex items-center gap-1.5">
+          <button type="button" onclick="openCustomDiseaseModal()" class="px-3.5 py-2 rounded-full bg-[#318F89] hover:bg-[#267570] text-white font-semibold text-xs shadow-xs transition inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
-            <span>Tambah Data</span>
+            <span data-i18n="db.btn.add">Add Entry</span>
           </button>
 
-          <button type="button" onclick="window.print()" title="Cetak Dossier Klinis A4 Formal" class="px-3.5 py-2 rounded-[10px] bg-[#20364D] hover:bg-[#1A2838] text-white text-xs font-medium transition inline-flex items-center gap-1.5">
+          <button type="button" onclick="window.print()" data-i18n-title="db.btn.printTitle" class="px-3.5 py-2 rounded-full bg-[#20364D] hover:bg-[#1A2838] text-white text-xs font-medium transition inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-            <span>Cetak Dossier</span>
+            <span data-i18n="db.btn.print">Print Dossier</span>
           </button>
         </div>
       </div>
 
-      <!-- Subtle Inline Summary Strip (Clean, Non-Cluttered) -->
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-2.5 px-4 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] text-xs">
+      <!-- Subtle Inline Summary Strip -->
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-2.5 px-4 rounded-xl bg-white/85 border border-[#E1ECEB] text-xs">
         <div class="flex items-center gap-2">
-          <span class="text-[#5E7387]">Entri Klinis</span>
+          <span data-i18n="db.stat.entries" class="text-[#5E7387]">Clinical Entries</span>
           <span id="stat-total-entries" class="font-mono font-bold text-[#20364D]">0</span>
         </div>
         <span class="hidden sm:inline text-[#CBD5E1]">|</span>
         <div class="flex items-center gap-2">
-          <span class="text-[#5E7387]">Kategori Terapeutik</span>
+          <span data-i18n="db.stat.categories" class="text-[#5E7387]">Therapeutic Areas</span>
           <span id="stat-total-categories" class="font-mono font-bold text-[#318F89]">0</span>
         </div>
         <span class="hidden sm:inline text-[#CBD5E1]">|</span>
         <div class="flex items-center gap-2">
-          <span class="text-[#5E7387]">Gen Unik</span>
+          <span data-i18n="db.stat.genes" class="text-[#5E7387]">Unique Genes</span>
           <span id="stat-unique-genes" class="font-mono font-bold text-[#20364D]">0</span>
         </div>
         <span class="hidden sm:inline text-[#CBD5E1]">|</span>
         <a href="simulator.html" class="flex items-center gap-2 hover:text-[#318F89] transition">
-          <span class="text-[#5E7387]">Kasus Simulasi</span>
+          <span data-i18n="db.stat.simCases" class="text-[#5E7387]">Simulation Cases</span>
           <span id="stat-sim-cases" class="font-mono font-bold text-[#318F89]">0</span>
         </a>
         <span class="hidden sm:inline text-[#CBD5E1]">|</span>
         <a href="knowledge.html#interactive-learning" class="flex items-center gap-2 hover:text-[#318F89] transition">
-          <span class="text-[#5E7387]">Soal Kuis</span>
+          <span data-i18n="db.stat.quizQs" class="text-[#5E7387]">Quiz Questions</span>
           <span id="stat-quiz-questions" class="font-mono font-bold text-[#9A5B06]">0</span>
         </a>
       </div>
@@ -156,27 +161,26 @@
           <input
             type="text"
             id="disease-search-input"
-            placeholder="Cari kondisi klinis, simbol gen, rsID, atau obat..."
+            data-i18n-placeholder="db.searchPlaceholder"
+            placeholder="Search clinical condition, gene symbol, rsID, or drug..."
             oninput="handleSearchInputDebounced(event)"
-            class="w-full pl-10 pr-16 py-2.5 bg-[#F8FAFC] border border-[#E1ECEB] rounded-xl text-[13px] text-[#20364D] placeholder-[#7C8FA3] focus:outline-none focus:bg-white focus:border-[#318F89] focus:ring-2 focus:ring-[#318F89]/15 transition"
+            class="w-full pl-10 pr-16 py-2.5 bg-white border border-[#D4E6E4] rounded-full text-[13px] text-[#20364D] placeholder-[#7C90A3] focus:outline-none focus:border-[#318F89] focus:ring-2 focus:ring-[#318F89]/15 transition"
           >
           <button
             id="clear-search-btn"
             type="button"
             onclick="clearSearchInput()"
-            title="Hapus pencarian (ESC)"
+            data-i18n-title="db.clearSearchTitle"
             class="hidden absolute inset-y-0 right-10 px-1.5 flex items-center text-[#5E7387] hover:text-[#20364D]"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
           <span class="absolute inset-y-0 right-2.5 flex items-center pointer-events-none">
-            <kbd class="px-1.5 py-0.5 text-[10px] font-mono text-[#5E7387] bg-white border border-[#E1ECEB] rounded">ESC</kbd>
+            <kbd class="px-1.5 py-0.5 text-[10px] font-mono text-[#5E7387] bg-[#F8FAFC] border border-[#E1ECEB] rounded">ESC</kbd>
           </span>
         </div>
 
-        <div id="category-filter-container" class="flex items-center gap-2 overflow-x-auto w-full pb-1 lg:pb-0 custom-scroll">
-          <!-- Rendered dynamically from actual records -->
-        </div>
+        <div id="category-filter-container" class="flex items-center gap-2 overflow-x-auto w-full pb-1 lg:pb-0 custom-scroll"></div>
       </div>
 
     </div>
@@ -186,81 +190,79 @@
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
     <!-- LEFT PANEL: CLEAN DISEASE & GENE INDEX -->
-    <aside id="left-panel" class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-[84px] sci-card overflow-hidden">
+    <aside id="left-panel" class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-[88px] sci-card overflow-hidden">
       <div class="sci-section-header">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-[#318F89]"></span>
-          <h2 class="font-heading font-bold text-xs tracking-wider text-[#20364D] uppercase">Disease &amp; Gene Index</h2>
+          <h2 data-i18n="db.indexTitle" class="font-heading font-bold text-xs tracking-wider text-[#20364D] uppercase">Disease &amp; Gene Index</h2>
         </div>
-        <span id="disease-badge-count" class="text-[11px] font-mono font-semibold text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">0 Entri</span>
+        <span id="disease-badge-count" class="text-[11px] font-mono font-semibold text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">0</span>
       </div>
 
-      <div id="disease-list-container" class="divide-y divide-[#EDF2F7] max-h-72 sm:max-h-80 lg:max-h-[calc(100vh-156px)] overflow-y-auto custom-scroll"></div>
+      <div id="disease-list-container" class="divide-y divide-[#EDF2F7] max-h-72 sm:max-h-80 lg:max-h-[calc(100vh-160px)] overflow-y-auto custom-scroll"></div>
     </aside>
 
     <!-- RIGHT PANEL: STRUCTURED GENE-DRUG MONOGRAPH -->
     <section id="right-panel" class="lg:col-span-8 xl:col-span-9 flex flex-col gap-6">
 
-      <!-- Quick Section Orientation Bar (Non-intrusive, scannable hierarchy) -->
+      <!-- Quick Section Orientation Bar -->
       <nav id="monograph-quick-nav" aria-label="Monograph sections" class="no-print flex items-center gap-2 overflow-x-auto pb-1 custom-scroll">
-        <a href="#sec-overview" class="jump-pill">1. Overview &amp; Gen</a>
-        <a href="#sec-pharmacology" class="jump-pill">2. Farmakologi &amp; ADME</a>
-        <a href="#sec-phenotype" class="jump-pill">3. Fenotipe</a>
-        <a href="#sec-clinical" class="jump-pill">4. Pemantauan Klinis</a>
-        <a href="#sec-variants" class="jump-pill">5. Varian rsID</a>
-        <a href="#sec-chemistry" class="jump-pill">6. Kimia &amp; Profil</a>
-        <a href="#sec-guidelines" class="jump-pill">7. Pedoman</a>
-        <a href="#sec-live-api" class="jump-pill">8. API Live</a>
-        <a href="#sec-references" class="jump-pill">9. Referensi</a>
+        <a href="#sec-overview" data-i18n="detail.nav.overview" class="jump-pill">1. Overview &amp; Gene</a>
+        <a href="#sec-pharmacology" data-i18n="detail.nav.pharmacology" class="jump-pill">2. Pharmacology &amp; ADME</a>
+        <a href="#sec-phenotype" data-i18n="detail.nav.phenotype" class="jump-pill">3. Phenotypes</a>
+        <a href="#sec-clinical" data-i18n="detail.nav.clinical" class="jump-pill">4. Clinical Monitoring</a>
+        <a href="#sec-variants" data-i18n="detail.nav.variants" class="jump-pill">5. rsID Variants</a>
+        <a href="#sec-chemistry" data-i18n="detail.nav.chemistry" class="jump-pill">6. Chemistry &amp; Profile</a>
+        <a href="#sec-guidelines" data-i18n="detail.nav.guidelines" class="jump-pill">7. Guidelines</a>
+        <a href="#sec-live-api" data-i18n="detail.nav.liveApi" class="jump-pill">8. Live API</a>
+        <a href="#sec-references" data-i18n="detail.nav.references" class="jump-pill">9. References</a>
       </nav>
 
       <!-- 1. OVERVIEW & GENETIC INFORMATION -->
       <article id="sec-overview" class="sci-prose-section scroll-mt-24">
-        <!-- Monograph Hero Header -->
         <div class="p-6 sm:p-7 border-b border-[#E1ECEB] bg-gradient-to-br from-white via-[#FCFDFE] to-[#EAF4FA]/50">
           <div class="flex flex-col xl:flex-row xl:items-start justify-between gap-5">
             <div class="min-w-0 space-y-2.5">
               <div class="flex flex-wrap items-center gap-2">
-                <span id="detail-category-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EAF4FA] text-[#20364D] border border-[#CFE4F2]">Kategori</span>
-                <span id="detail-inheritance-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-[#5E7387] bg-white border border-[#E1ECEB]">Pewarisan</span>
+                <span id="detail-category-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EAF4FA] text-[#20364D] border border-[#CFE4F2]">-</span>
+                <span id="detail-inheritance-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-[#5E7387] bg-white border border-[#E1ECEB]">-</span>
                 <span id="detail-guideline-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">CPIC Level A</span>
                 <span id="detail-provenance-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#EAF4FA] text-[#20364D] border border-[#CFE4F2]">Curated Data</span>
               </div>
-              <h2 id="detail-disease-name" class="font-heading text-2xl sm:text-[26px] font-extrabold text-[#20364D] tracking-tight leading-snug">Memuat...</h2>
+              <h2 id="detail-disease-name" data-i18n="detail.loading" class="font-heading text-2xl sm:text-[26px] font-extrabold text-[#20364D] tracking-tight leading-snug">Loading...</h2>
               <p id="detail-disease-alt" class="text-[13px] text-[#5E7387] font-mono leading-relaxed">...</p>
             </div>
 
             <div class="flex flex-col gap-2.5 shrink-0">
               <div class="grid grid-cols-3 divide-x divide-[#E1ECEB] bg-white border border-[#E1ECEB] rounded-xl shadow-xs">
                 <div class="px-3.5 py-2.5">
-                  <div class="text-[10px] font-mono uppercase text-[#5E7387]">Simbol Gen</div>
+                  <div data-i18n="detail.geneSymbol" class="text-[10px] font-mono uppercase text-[#5E7387]">Gene Symbol</div>
                   <div id="detail-gene-symbol" class="font-mono text-sm font-bold text-[#20364D] mt-0.5">-</div>
                 </div>
                 <div class="px-3.5 py-2.5">
-                  <div class="text-[10px] font-mono uppercase text-[#5E7387]">Lokus</div>
+                  <div data-i18n="detail.locus" class="text-[10px] font-mono uppercase text-[#5E7387]">Locus</div>
                   <div id="detail-gene-locus" class="font-mono text-xs font-semibold text-[#318F89] mt-1">-</div>
                 </div>
                 <div class="px-3.5 py-2.5">
-                  <div class="text-[10px] font-mono uppercase text-[#5E7387]">Obat Target</div>
+                  <div data-i18n="detail.targetDrug" class="text-[10px] font-mono uppercase text-[#5E7387]">Target Drug</div>
                   <div id="detail-drug-name-badge" class="text-xs font-semibold text-[#20364D] mt-1 truncate max-w-[145px]">-</div>
                 </div>
               </div>
               <div class="flex flex-wrap gap-2 no-print">
-                <button id="dossier-open-sim-btn" type="button" onclick="openSimulatorForDisease(activeDiseaseId)" class="flex-1 px-3.5 py-2 rounded-[10px] bg-[#E8F6F5] hover:bg-[#D5EFEA] border border-[#B9E2DF] text-[#1D5E5A] text-xs font-semibold transition">
-                  Buka di Simulator Pasien Virtual
+                <button id="dossier-open-sim-btn" type="button" onclick="openSimulatorForDisease(activeDiseaseId)" data-i18n="detail.openSim" class="flex-1 px-4 py-2 rounded-full bg-[#E8F6F5] hover:bg-[#D5EFEA] border border-[#B9E2DF] text-[#1D5E5A] text-xs font-semibold transition">
+                  Open in Virtual Patient Simulator
                 </button>
-                <button id="dossier-delete-user-btn" type="button" onclick="deleteUserAddedDisease(activeDiseaseId)" class="hidden px-3.5 py-2 rounded-[10px] bg-[#FDF0F2] hover:bg-[#FBDCE2] border border-[#F3C0CA] text-[#B4233C] text-xs font-semibold transition">
-                  Hapus Entri Pengguna
+                <button id="dossier-delete-user-btn" type="button" onclick="deleteUserAddedDisease(activeDiseaseId)" data-i18n="detail.deleteUserEntry" class="hidden px-4 py-2 rounded-full bg-[#FDF0F2] hover:bg-[#FBDCE2] border border-[#F3C0CA] text-[#B4233C] text-xs font-semibold transition">
+                  Delete User Entry
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Gene Biological Roles & Editorial Pathophysiology Reading Layout -->
         <div class="p-6 sm:p-7 space-y-6 bg-white">
           <div class="space-y-2">
-            <div class="text-[11px] font-mono uppercase font-semibold tracking-wider text-[#5E7387]">Klasifikasi Peran Biologis &amp; Klinis Gen</div>
+            <div data-i18n="detail.geneRolesLabel" class="text-[11px] font-mono uppercase font-semibold tracking-wider text-[#5E7387]">Biological &amp; Clinical Gene Role Classification</div>
             <div id="detail-gene-roles" class="flex flex-wrap gap-2"></div>
             <p id="detail-variant-role-note" class="text-[13px] text-[#5E7387] leading-relaxed max-w-4xl"></p>
           </div>
@@ -269,91 +271,88 @@
             <div class="lg:col-span-8 space-y-3">
               <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D] flex items-center gap-2">
                 <svg class="w-4 h-4 text-[#318F89]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                Patofisiologi Genetik &amp; Relevansi Klinis
+                <span data-i18n="detail.pathoTitle">Genetic Pathophysiology &amp; Clinical Relevance</span>
               </h3>
               <ul id="detail-pathophysiology-list" class="sci-bullet-list"></ul>
             </div>
 
             <div class="lg:col-span-4 sci-surface-soft p-5 self-start space-y-2">
-              <div class="text-[11px] font-mono uppercase font-bold tracking-wider text-[#318F89]">Fungsi Biologis Normal Gen</div>
+              <div data-i18n="detail.normalGeneFunc" class="text-[11px] font-mono uppercase font-bold tracking-wider text-[#318F89]">Normal Biological Gene Function</div>
               <p id="detail-normal-gene-function" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- 2. PHARMACOLOGY, MoA & PHARMACOKINETICS (ADME) — EDITORIAL LAYOUT -->
+      <!-- 2. PHARMACOLOGY, MoA & PHARMACOKINETICS (ADME) -->
       <article id="sec-pharmacology" class="sci-prose-section scroll-mt-24">
         <div class="sci-section-header flex-wrap">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#20364D]"></span>
-            <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Farmakologi, Mekanisme Kerja (MoA) &amp; Farmakokinetik (ADME)</h3>
+            <h3 data-i18n="detail.pharmHeader" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Pharmacology, Mechanism of Action (MoA) &amp; Pharmacokinetics (ADME)</h3>
           </div>
           <span id="detail-drug-class" class="text-[11px] font-mono font-semibold text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">-</span>
         </div>
 
         <div class="p-6 sm:p-7 space-y-7 bg-white">
-          <!-- Editorial Prose Columns (NOT card-overloaded) -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
             <div class="sci-editorial-block space-y-1.5">
-              <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#20364D]">Indikasi Klinis</h4>
+              <h4 data-i18n="detail.indication" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#20364D]">Clinical Indication</h4>
               <p id="detail-indication" class="text-[14px] text-[#33485E] leading-[1.7]"></p>
             </div>
 
             <div class="sci-editorial-block-teal space-y-1.5">
-              <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#318F89]">Target Farmakologis</h4>
+              <h4 data-i18n="detail.target" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#318F89]">Pharmacological Target</h4>
               <p id="detail-target-pathway" class="text-[14px] text-[#33485E] leading-[1.7]"></p>
             </div>
 
             <div class="sci-editorial-block space-y-1.5">
-              <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#20364D]">Mekanisme Aksi Obat (MoA)</h4>
+              <h4 data-i18n="detail.moa" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#20364D]">Mechanism of Action (MoA)</h4>
               <p id="detail-moa" class="text-[14px] text-[#33485E] leading-[1.7]"></p>
             </div>
 
             <div class="sci-editorial-block-teal space-y-1.5">
-              <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#318F89]">Pengaruh Genetik terhadap Respons Obat</h4>
+              <h4 data-i18n="detail.geneticInfluence" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#318F89]">Genetic Influence on Drug Response</h4>
               <p id="detail-genetic-influence" class="text-[14px] text-[#33485E] leading-[1.7]"></p>
             </div>
           </div>
 
-          <!-- Highlighted Clinical Safety Callout (ADR) -->
           <div class="p-4 sm:p-5 rounded-xl bg-[#FFF8F9] border border-[#F3C0CA] border-l-4 border-l-[#C83349] space-y-1.5">
-            <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#B4233C]">Reaksi Obat Merugikan (ADR) Relevan</div>
+            <div data-i18n="detail.adr" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#B4233C]">Relevant Adverse Drug Reactions (ADR)</div>
             <p id="detail-adr" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
           </div>
 
-          <!-- Structured 4-Stage ADME Flow -->
           <div class="pt-5 border-t border-[#EDF2F7] space-y-3.5">
             <div class="flex items-center justify-between gap-2">
-              <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-[#20364D]">Profil Farmakokinetik (ADME)</h4>
-              <span class="font-mono text-[10.5px] text-[#5E7387]">Absorption &rarr; Distribution &rarr; Metabolism &rarr; Excretion</span>
+              <h4 data-i18n="detail.admeTitle" class="font-heading font-bold text-xs uppercase tracking-wider text-[#20364D]">Pharmacokinetic Profile (ADME)</h4>
+              <span data-i18n="detail.admeSub" class="font-mono text-[10.5px] text-[#5E7387]">Absorption → Distribution → Metabolism → Excretion</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               <div class="bg-[#F8FAFC] p-4 rounded-xl border border-[#E1ECEB] space-y-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-lg bg-[#EAF4FA] text-[#20364D] font-mono font-bold text-xs flex items-center justify-center">A</span>
-                  <span class="font-mono font-bold uppercase text-[#20364D] text-[11px]">Absorpsi (A)</span>
+                  <span data-i18n="detail.adme.a" class="font-mono font-bold uppercase text-[#20364D] text-[11px]">Absorption (A)</span>
                 </div>
                 <p id="detail-pk-absorption" class="text-[13px] text-[#475569] leading-[1.6]"></p>
               </div>
               <div class="bg-[#F8FAFC] p-4 rounded-xl border border-[#E1ECEB] space-y-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-lg bg-[#EAF4FA] text-[#20364D] font-mono font-bold text-xs flex items-center justify-center">D</span>
-                  <span class="font-mono font-bold uppercase text-[#20364D] text-[11px]">Distribusi (D)</span>
+                  <span data-i18n="detail.adme.d" class="font-mono font-bold uppercase text-[#20364D] text-[11px]">Distribution (D)</span>
                 </div>
                 <p id="detail-pk-distribution" class="text-[13px] text-[#475569] leading-[1.6]"></p>
               </div>
               <div class="bg-[#E8F6F5]/45 p-4 rounded-xl border border-[#B9E2DF] space-y-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-lg bg-[#318F89] text-white font-mono font-bold text-xs flex items-center justify-center">M</span>
-                  <span class="font-mono font-bold uppercase text-[#1D5E5A] text-[11px]">Metabolisme (M)</span>
+                  <span data-i18n="detail.adme.m" class="font-mono font-bold uppercase text-[#1D5E5A] text-[11px]">Metabolism (M)</span>
                 </div>
                 <p id="detail-pk-metabolism" class="text-[13px] text-[#33485E] leading-[1.6]"></p>
               </div>
               <div class="bg-[#F8FAFC] p-4 rounded-xl border border-[#E1ECEB] space-y-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-lg bg-[#EAF4FA] text-[#20364D] font-mono font-bold text-xs flex items-center justify-center">E</span>
-                  <span class="font-mono font-bold uppercase text-[#20364D] text-[11px]">Ekskresi (E)</span>
+                  <span data-i18n="detail.adme.e" class="font-mono font-bold uppercase text-[#20364D] text-[11px]">Excretion (E)</span>
                 </div>
                 <p id="detail-pk-excretion" class="text-[13px] text-[#475569] leading-[1.6]"></p>
               </div>
@@ -367,9 +366,9 @@
         <div class="sci-section-header">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#318F89]"></span>
-            <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Hubungan Genotipe – Fenotipe &amp; Konsekuensi Fungsional</h3>
+            <h3 data-i18n="detail.phenoHeader" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Genotype–Phenotype Relationship &amp; Functional Consequences</h3>
           </div>
-          <span class="text-[10.5px] font-mono font-semibold text-[#20364D] bg-[#EAF4FA] px-2.5 py-0.5 rounded-full border border-[#CFE4F2]">Standar Farmakogenomik</span>
+          <span data-i18n="detail.phenoBadge" class="text-[10.5px] font-mono font-semibold text-[#20364D] bg-[#EAF4FA] px-2.5 py-0.5 rounded-full border border-[#CFE4F2]">Pharmacogenomic Standard</span>
         </div>
         <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="phenotype-matrix-grid"></div>
       </article>
@@ -379,17 +378,17 @@
         <div class="sci-section-header">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>
-            <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Asuhan Kefarmasian: Interaksi Obat &amp; Parameter Pemantauan Klinis</h3>
+            <h3 data-i18n="detail.clinicalHeader" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Clinical Pharmacy: Drug Interactions &amp; Clinical Monitoring Parameters</h3>
           </div>
-          <span class="text-[10.5px] font-mono font-semibold text-[#9A5B06] bg-[#FEF7E6] px-2.5 py-0.5 rounded-full border border-[#F3D58D]">Monitoring &amp; Keamanan</span>
+          <span data-i18n="detail.clinicalBadge" class="text-[10.5px] font-mono font-semibold text-[#9A5B06] bg-[#FEF7E6] px-2.5 py-0.5 rounded-full border border-[#F3D58D]">Monitoring &amp; Safety</span>
         </div>
         <div class="p-6 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6 bg-white">
           <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] space-y-2">
-            <div class="text-[#B4233C] font-bold text-[11px] font-mono uppercase tracking-wider">Interaksi Obat &amp; Fenokonversi</div>
+            <div data-i18n="detail.interactions" class="text-[#B4233C] font-bold text-[11px] font-mono uppercase tracking-wider">Drug Interactions &amp; Phenoconversion</div>
             <p id="detail-interactions" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
           </div>
           <div class="p-5 rounded-xl bg-[#EAF4FA]/50 border border-[#CFE4F2] space-y-2">
-            <div class="text-[#20364D] font-bold text-[11px] font-mono uppercase tracking-wider">Parameter Pemantauan Klinis &amp; Laboratorium</div>
+            <div data-i18n="detail.monitoring" class="text-[#20364D] font-bold text-[11px] font-mono uppercase tracking-wider">Clinical &amp; Laboratory Monitoring Parameters</div>
             <p id="detail-monitoring" class="text-[13.5px] text-[#33485E] leading-[1.7]"></p>
           </div>
         </div>
@@ -400,7 +399,7 @@
         <div class="sci-section-header">
           <div class="flex items-center gap-2.5">
             <svg class="w-4 h-4 text-[#318F89]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-            <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Varian Genetik / Alel Relevan &amp; Klasifikasi</h3>
+            <h3 data-i18n="detail.variantsHeader" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Relevant Genetic Variants / Alleles &amp; Classification</h3>
           </div>
           <span class="text-[11px] font-mono text-[#5E7387]">dbSNP / CPIC / HGVS</span>
         </div>
@@ -409,11 +408,11 @@
           <table class="w-full text-left text-[13px] border-collapse">
             <thead class="bg-[#F8FAFC] text-[#5E7387] font-mono uppercase text-[10.5px] tracking-wider border-b border-[#E1ECEB]">
               <tr>
-                <th class="py-3 px-4 font-semibold">rsID Terverifikasi</th>
-                <th class="py-3 px-4 font-semibold">Alel / Varian</th>
-                <th class="py-3 px-4 font-semibold">Perubahan Molekuler</th>
-                <th class="py-3 px-4 font-semibold">Konsekuensi Fungsional</th>
-                <th class="py-3 px-4 font-semibold">Signifikansi Klinis</th>
+                <th data-i18n="detail.variants.rsid" class="py-3 px-4 font-semibold">Verified rsID</th>
+                <th data-i18n="detail.variants.allele" class="py-3 px-4 font-semibold">Allele / Variant</th>
+                <th data-i18n="detail.variants.change" class="py-3 px-4 font-semibold">Molecular Change</th>
+                <th data-i18n="detail.variants.impact" class="py-3 px-4 font-semibold">Functional Consequence</th>
+                <th data-i18n="detail.variants.risk" class="py-3 px-4 font-semibold">Clinical Significance</th>
               </tr>
             </thead>
             <tbody id="detail-variants-tbody" class="divide-y divide-[#EDF2F7] bg-white"></tbody>
@@ -421,14 +420,14 @@
         </div>
       </article>
 
-      <!-- 6. SPLIT WORKBENCH: MEDICINAL CHEMISTRY 3D + QUALITATIVE PROFILE CHART -->
+      <!-- 6. SPLIT WORKBENCH: MEDICINAL CHEMISTRY 3D/2D + QUALITATIVE PROFILE CHART -->
       <div id="sec-chemistry" class="grid grid-cols-1 xl:grid-cols-12 gap-5 scroll-mt-24">
         <article class="xl:col-span-7 sci-card overflow-hidden flex flex-col justify-between">
           <div>
             <div class="sci-section-header flex-wrap">
               <div class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-[#318F89]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
-                <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-[#20364D]">Kimia Medisinal &amp; Struktur Molekul 3D</h3>
+                <h3 data-i18n="chem.header" class="font-heading font-bold text-xs uppercase tracking-wider text-[#20364D]">Medicinal Chemistry &amp; 3D Molecular Structure</h3>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <span id="molecule-name-tag" class="text-[11px] font-mono font-semibold text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">-</span>
@@ -439,66 +438,57 @@
             <div class="p-5 pb-4 space-y-3">
               <!-- Top 3D Control Toolbar -->
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span id="mol3d-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#B9E2DF] bg-[#E8F6F5] text-[#1D5E5A] text-[10px] font-mono font-semibold">
-                  Model 3D Ball-and-Stick
+                <span id="mol3d-status-badge" data-i18n="chem.statusDefault" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#B9E2DF] bg-[#E8F6F5] text-[#1D5E5A] text-[10px] font-mono font-semibold">
+                  3D Ball-and-Stick Model
                 </span>
 
                 <div class="no-print flex flex-wrap items-center gap-1.5">
-                  <button id="mol-view-toggle-btn" type="button" onclick="toggleMolecule3D2DMode()" title="Beralih antara model 3D interaktif dan struktur rangka 2D" class="px-2.5 py-1 rounded-full bg-[#EAF4FA] hover:bg-[#DCEEF8] text-[#20364D] border border-[#CFE4F2] text-[10.5px] font-mono font-semibold transition">
-                    Lihat 2D
+                  <button id="mol-view-toggle-btn" type="button" onclick="toggleMolecule3D2DMode()" data-i18n="chem.btn.view2d" class="px-2.5 py-1 rounded-full bg-[#EAF4FA] hover:bg-[#DCEEF8] text-[#20364D] border border-[#CFE4F2] text-[10.5px] font-mono font-semibold transition">
+                    View 2D
                   </button>
-                  <button id="mol3d-mode-btn" type="button" onclick="toggleMolecule3DMode()" title="Beralih antara mode Putar (Rotate) dan Geser (Pan)" class="px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#EAF4FA] text-[#20364D] border border-[#E1ECEB] text-[10.5px] font-mono font-semibold transition">
-                    Mode: Putar
+                  <button id="mol3d-mode-btn" type="button" onclick="toggleMolecule3DMode()" data-i18n="chem.btn.modeRotate" class="px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#EAF4FA] text-[#20364D] border border-[#E1ECEB] text-[10.5px] font-mono font-semibold transition">
+                    Mode: Rotate
                   </button>
-                  <button id="mol3d-h-btn" type="button" onclick="toggleMolecule3DHydrogens()" title="Tampilkan atau sembunyikan atom Hidrogen (H)" class="px-2.5 py-1 rounded-full bg-[#E8F6F5] hover:bg-[#D5EFEA] text-[#1D5E5A] border border-[#B9E2DF] text-[10.5px] font-mono font-semibold transition">
-                    H: Tampil
+                  <button id="mol3d-h-btn" type="button" onclick="toggleMolecule3DHydrogens()" data-i18n="chem.btn.hShow" class="px-2.5 py-1 rounded-full bg-[#E8F6F5] hover:bg-[#D5EFEA] text-[#1D5E5A] border border-[#B9E2DF] text-[10.5px] font-mono font-semibold transition">
+                    H: Show
                   </button>
-                  <button id="mol3d-spin-btn" type="button" onclick="toggleMolecule3DSpin()" title="Aktifkan atau jeda rotasi otomatis" class="px-2.5 py-1 rounded-full bg-[#E8F6F5] hover:bg-[#D5EFEA] text-[#1D5E5A] border border-[#B9E2DF] text-[10.5px] font-mono font-semibold transition">
-                    Rotasi: On
+                  <button id="mol3d-spin-btn" type="button" onclick="toggleMolecule3DSpin()" data-i18n="chem.btn.spinOn" class="px-2.5 py-1 rounded-full bg-[#E8F6F5] hover:bg-[#D5EFEA] text-[#1D5E5A] border border-[#B9E2DF] text-[10.5px] font-mono font-semibold transition">
+                    Spin: On
                   </button>
-                  <button type="button" onclick="resetMolecule3DView()" title="Kembalikan posisi kamera 3D ke tampilan awal" class="px-3 py-1 rounded-full bg-[#318F89] hover:bg-[#267570] text-white text-[10.5px] font-mono font-semibold transition inline-flex items-center gap-1">
+                  <button type="button" onclick="resetMolecule3DView()" class="px-3 py-1 rounded-full bg-[#318F89] hover:bg-[#267570] text-white text-[10.5px] font-mono font-semibold transition inline-flex items-center gap-1">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                    <span>Reset View</span>
+                    <span data-i18n="chem.btn.resetView">Reset View</span>
                   </button>
-                  <button id="toggle-pubchem-2d-btn" type="button" onclick="togglePubChem2DImage()" class="hidden px-2.5 py-1 rounded-full bg-[#EAF4FA] hover:bg-[#E8F6F5] text-[#20364D] border border-[#CFE4F2] text-[10.5px] font-mono font-semibold transition">
-                    Lihat 2D PubChem
+                  <button id="toggle-pubchem-2d-btn" type="button" onclick="togglePubChem2DImage()" data-i18n="chem.btn.pubchem2d" class="hidden px-2.5 py-1 rounded-full bg-[#EAF4FA] hover:bg-[#E8F6F5] text-[#20364D] border border-[#CFE4F2] text-[10.5px] font-mono font-semibold transition">
+                    PubChem 2D
                   </button>
                 </div>
               </div>
 
               <!-- Interactive 3D Molecular Stage -->
               <div id="mol3d-stage" class="mol3d-stage relative w-full h-[300px] sm:h-[330px] rounded-2xl border border-[#DCEAE7] flex items-center justify-center overflow-hidden">
-                <!-- Three.js Real-Time 3D WebGL Canvas -->
                 <canvas id="molecule-3d-canvas" class="w-full h-full block cursor-grab"></canvas>
-
-                <!-- WebGL-Unsupported Fallback 2D Canvas (hidden when WebGL works) -->
                 <canvas id="molecule-canvas" width="380" height="220" class="hidden w-full h-full block"></canvas>
-
-                <!-- Optional Live PubChem 2D Reference Image Toggle -->
-                <img id="pubchem-2d-img" src="" alt="Struktur 2D PubChem" class="hidden max-h-[260px] bg-white rounded-xl p-3 object-contain shadow-xs border border-[#E1ECEB]" />
+                <img id="pubchem-2d-img" src="" alt="PubChem 2D Structure" class="hidden max-h-[260px] bg-white rounded-xl p-3 object-contain shadow-xs border border-[#E1ECEB]" />
 
                 <!-- Loading Indicator Overlay -->
                 <div id="mol3d-loading" class="hidden absolute inset-0 bg-[#F8FAFC]/88 backdrop-blur-[2px] flex flex-col items-center justify-center gap-2.5 p-4 text-center z-10">
                   <span class="w-7 h-7 rounded-full border-[2.5px] border-[#318F89] border-t-transparent animate-spin"></span>
-                  <span data-loading-label class="text-xs font-mono font-medium text-[#20364D]">Memuat struktur molekul 3D...</span>
+                  <span data-loading-label data-i18n="chem.loading" class="text-xs font-mono font-medium text-[#20364D]">Loading 3D molecular structure...</span>
                 </div>
 
                 <!-- Biologic / Unavailable 3D Alternative Panel -->
                 <div id="mol3d-fallback-box" class="hidden absolute inset-0 flex items-center justify-center p-6 text-center bg-[#F8FAFC]/95 z-10">
                   <div class="max-w-sm p-5 rounded-xl bg-white border border-dashed border-[#318F89]/60 shadow-xs space-y-2">
                     <div class="w-9 h-9 mx-auto rounded-xl bg-[#E8F6F5] text-[#318F89] flex items-center justify-center font-mono font-bold text-xs">3D</div>
-                    <div data-fallback-title class="font-heading font-bold text-xs text-[#20364D] uppercase tracking-wide">Struktur 3D Tidak Tersedia</div>
-                    <p data-fallback-subtitle class="text-[11.5px] text-[#5E7387] leading-relaxed">Data konformasi 3D tidak tersedia untuk senyawa ini.</p>
+                    <div data-fallback-title class="font-heading font-bold text-xs text-[#20364D] uppercase tracking-wide">-</div>
+                    <p data-fallback-subtitle class="text-[11.5px] text-[#5E7387] leading-relaxed">-</p>
                   </div>
                 </div>
 
                 <!-- Subtle Top-Right Controls Hint -->
                 <div class="no-print pointer-events-none absolute top-2.5 right-2.5 hidden sm:inline-flex items-center gap-1.5 bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#E1ECEB] text-[9.5px] font-mono text-[#5E7387]">
-                  <span>Drag: Putar</span>
-                  <span class="text-[#CBD5E1]">·</span>
-                  <span>Scroll: Zoom</span>
-                  <span class="text-[#CBD5E1]">·</span>
-                  <span>Shift/Kanan: Geser</span>
+                  <span data-i18n="chem.hint">Drag: Rotate · Scroll: Zoom · Shift/Right-Click: Pan</span>
                 </div>
 
                 <!-- Standard CPK Element Color Legend -->
@@ -519,7 +509,7 @@
           <div class="px-5 pb-5 space-y-2.5 font-mono">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
               <div class="bg-[#F8FAFC] p-2.5 rounded-xl border border-[#E1ECEB]">
-                <div class="text-[9.5px] text-[#5E7387] uppercase">Mol Wt</div>
+                <div data-i18n="chem.mw" class="text-[9.5px] text-[#5E7387] uppercase">Mol Wt</div>
                 <div id="param-mw" class="text-[11.5px] font-bold text-[#20364D] mt-0.5">-</div>
               </div>
               <div class="bg-[#F8FAFC] p-2.5 rounded-xl border border-[#E1ECEB]">
@@ -527,41 +517,41 @@
                 <div id="param-logp" class="text-[11.5px] font-bold text-[#318F89] mt-0.5">-</div>
               </div>
               <div class="bg-[#F8FAFC] p-2.5 rounded-xl border border-[#E1ECEB]">
-                <div class="text-[9.5px] text-[#5E7387] uppercase">H-Donor</div>
+                <div data-i18n="chem.hbd" class="text-[9.5px] text-[#5E7387] uppercase">H-Donor</div>
                 <div id="param-hbd" class="text-[11.5px] font-bold text-[#20364D] mt-0.5">-</div>
               </div>
               <div class="bg-[#F8FAFC] p-2.5 rounded-xl border border-[#E1ECEB]">
-                <div class="text-[9.5px] text-[#5E7387] uppercase">H-Acceptor</div>
+                <div data-i18n="chem.hba" class="text-[9.5px] text-[#5E7387] uppercase">H-Acceptor</div>
                 <div id="param-hba" class="text-[11.5px] font-bold text-[#20364D] mt-0.5">-</div>
               </div>
             </div>
             <div class="bg-[#F8FAFC] p-3 rounded-xl border border-[#E1ECEB] text-[10.5px] space-y-1">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div><span class="text-[#5E7387]">Formula:</span> <span id="param-formula" class="text-[#20364D] font-semibold">-</span></div>
-                <div><span class="text-[#5E7387]">PubChem CID:</span> <span id="param-cid-value" class="text-[#318F89] font-semibold">-</span></div>
+                <div><span data-i18n="chem.formula" class="text-[#5E7387]">Formula:</span> <span id="param-formula" class="text-[#20364D] font-semibold">-</span></div>
+                <div><span data-i18n="chem.cid" class="text-[#5E7387]">PubChem CID:</span> <span id="param-cid-value" class="text-[#318F89] font-semibold">-</span></div>
               </div>
-              <div class="truncate" id="param-smiles-wrap"><span class="text-[#5E7387]">SMILES:</span> <span id="param-smiles" class="text-[#33485E]">-</span></div>
+              <div class="truncate" id="param-smiles-wrap"><span data-i18n="chem.smiles" class="text-[#5E7387]">SMILES:</span> <span id="param-smiles" class="text-[#33485E]">-</span></div>
             </div>
           </div>
         </article>
 
-        <!-- 6B: QUALITATIVE PROFILE CHART (NO INVENTED PERCENTAGES) -->
+        <!-- 6B: QUALITATIVE PROFILE CHART -->
         <article class="xl:col-span-5 sci-card overflow-hidden flex flex-col justify-between">
           <div>
             <div class="sci-section-header">
               <div class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-[#318F89]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
-                <h3 id="qual-chart-title" class="font-heading font-bold text-xs uppercase tracking-wider text-[#20364D]">Profil Kualitatif Genotipe</h3>
+                <h3 id="qual-chart-title" data-i18n="chart.defaultTitle" class="font-heading font-bold text-xs uppercase tracking-wider text-[#20364D]">Genotype Qualitative Profile</h3>
               </div>
-              <span class="text-[10.5px] font-mono font-semibold text-[#20364D] bg-[#EAF4FA] px-2.5 py-0.5 rounded-full border border-[#CFE4F2]">Skala Kualitatif</span>
+              <span data-i18n="chart.badge" class="text-[10.5px] font-mono font-semibold text-[#20364D] bg-[#EAF4FA] px-2.5 py-0.5 rounded-full border border-[#CFE4F2]">Qualitative Scale</span>
             </div>
 
             <div class="p-5">
-              <p id="qual-chart-subtitle" class="text-xs text-[#5E7387] mb-3 leading-relaxed">Visualisasi kualitatif berbasis pedoman klinis (tanpa angka probabilitas buatan).</p>
+              <p id="qual-chart-subtitle" data-i18n="chart.defaultSub" class="text-xs text-[#5E7387] mb-3 leading-relaxed">Guideline-based qualitative visualization (no fabricated numerical probabilities).</p>
               <div class="relative w-full h-[220px] flex items-center justify-center">
                 <canvas id="cpic-chart"></canvas>
-                <div id="cpic-chart-empty" class="hidden text-center text-xs text-[#5E7387] p-4 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] w-full">
-                  Data Not Available — Tidak ada profil kualitatif tervalidasi untuk entri tambahan ini.
+                <div id="cpic-chart-empty" data-i18n="chart.empty" class="hidden text-center text-xs text-[#5E7387] p-4 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] w-full">
+                  Data Not Available — No validated qualitative profile for this user-added entry.
                 </div>
               </div>
             </div>
@@ -569,10 +559,10 @@
 
           <div class="px-5 py-3.5 border-t border-[#E1ECEB] bg-[#F8FAFC] space-y-1.5 text-[11.5px] text-[#5E7387]">
             <div class="flex flex-wrap items-center justify-between gap-2 font-mono">
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#318F89]"></span> <span id="qual-legend-1">Profil Aktivasi / Paparan</span></span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#C83349]"></span> <span id="qual-legend-2">Kekhawatiran Klinis</span></span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#318F89]"></span> <span id="qual-legend-1" data-i18n="chart.leg1">Activation / Exposure Profile</span></span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#C83349]"></span> <span id="qual-legend-2" data-i18n="chart.leg2">Clinical Concern</span></span>
             </div>
-            <div id="qual-chart-ref" class="text-[10.5px] text-[#7C8FA3] italic"></div>
+            <div id="qual-chart-ref" class="text-[10.5px] text-[#7C90A3] italic"></div>
           </div>
         </article>
       </div>
@@ -582,9 +572,9 @@
         <div class="sci-section-header">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#318F89]"></span>
-            <h3 id="guideline-section-title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Ringkasan Edukasi Pedoman Klinis</h3>
+            <h3 id="guideline-section-title" data-i18n="detail.guidelinesDefault" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Clinical Guideline Educational Summary</h3>
           </div>
-          <span class="text-[10.5px] font-mono font-semibold text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">Konteks Edukasi</span>
+          <span data-i18n="detail.guidelinesBadge" class="text-[10.5px] font-mono font-semibold text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">Educational Context</span>
         </div>
         <div id="cpic-prescribing-grid" class="p-6 grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </article>
@@ -593,14 +583,14 @@
       <article id="live-api-card" class="no-print sci-card overflow-hidden scroll-mt-24">
         <div id="sec-live-api" class="sci-section-header flex-wrap">
           <div>
-            <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Integrasi Basis Data Ilmiah Langsung (Layer 2 — On-Demand)</h3>
-            <p class="text-xs text-[#5E7387] mt-0.5">PubChem PUG REST, Open Targets GraphQL v4, dan CPIC REST API secara paralel dengan cache lokal.</p>
+            <h3 data-i18n="detail.liveApiHeader" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Live Scientific Database Integration (Layer 2 — On-Demand)</h3>
+            <p data-i18n="detail.liveApiSub" class="text-xs text-[#5E7387] mt-0.5">PubChem PUG REST, Open Targets GraphQL v4, and CPIC REST API in parallel with local caching.</p>
           </div>
           <div class="flex items-center gap-2">
-            <button id="sync-live-api-btn" type="button" onclick="syncActiveDiseaseAPIs(false)" class="px-4 py-2 rounded-[10px] bg-[#318F89] hover:bg-[#267570] text-white text-xs font-semibold transition">
-              Sinkronisasi API Live
+            <button id="sync-live-api-btn" type="button" onclick="syncActiveDiseaseAPIs(false)" data-i18n="detail.liveApiSync" class="px-4 py-2 rounded-full bg-[#318F89] hover:bg-[#267570] text-white text-xs font-semibold transition">
+              Sync Live APIs
             </button>
-            <button type="button" onclick="syncActiveDiseaseAPIs(true)" title="Paksa muat ulang melewati cache lokal" class="px-3 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-medium text-[#5E7387] hover:text-[#20364D] transition">
+            <button type="button" onclick="syncActiveDiseaseAPIs(true)" data-i18n="detail.liveApiRefresh" data-i18n-title="detail.liveApiRefreshTitle" class="px-3.5 py-2 rounded-full bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-medium text-[#5E7387] hover:text-[#20364D] transition">
               Refresh
             </button>
           </div>
@@ -612,14 +602,14 @@
         </div>
       </article>
 
-      <!-- 9. SCIENTIFIC REFERENCES (LAYER 3 — ACADEMIC BIBLIOGRAPHY FORMAT) -->
+      <!-- 9. SCIENTIFIC REFERENCES (LAYER 3) -->
       <article id="sec-references" class="sci-prose-section scroll-mt-24">
         <div class="sci-section-header">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#20364D]"></span>
-            <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Referensi Ilmiah &amp; Sumber Pedoman (Layer 3)</h3>
+            <h3 data-i18n="detail.refsHeader" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Scientific References &amp; Guideline Sources (Layer 3)</h3>
           </div>
-          <span class="text-[10.5px] font-mono font-semibold text-[#20364D] bg-[#EAF4FA] px-2.5 py-0.5 rounded-full border border-[#CFE4F2]">Traceable Citations</span>
+          <span data-i18n="detail.refsBadge" class="text-[10.5px] font-mono font-semibold text-[#20364D] bg-[#EAF4FA] px-2.5 py-0.5 rounded-full border border-[#CFE4F2]">Traceable Citations</span>
         </div>
         <div id="detail-references-list" class="p-6 divide-y divide-[#EDF2F7] bg-white"></div>
       </article>
@@ -628,33 +618,31 @@
       <div class="print-only hidden mt-6 pt-5 border-t-2 border-[#20364D] page-break-inside-avoid">
         <div class="grid grid-cols-2 gap-8 text-xs font-sans text-[#20364D] mb-6">
           <div>
-            <div class="font-bold mb-1">Mahasiswa / Pengkaji Akademik:</div>
+            <div data-i18n="print.reviewer1" class="font-bold mb-1">Student / Academic Reviewer:</div>
             <div class="h-14 border-b border-dashed border-[#5E7387]"></div>
-            <div class="mt-1.5 text-[10px] text-[#5E7387]">Nama &amp; NIM</div>
+            <div data-i18n="print.reviewer1Sub" class="mt-1.5 text-[10px] text-[#5E7387]">Name &amp; Student ID</div>
           </div>
           <div>
-            <div class="font-bold mb-1">Dosen Pembimbing / Peninjau Klinis:</div>
+            <div data-i18n="print.reviewer2" class="font-bold mb-1">Faculty Advisor / Clinical Reviewer:</div>
             <div class="h-14 border-b border-dashed border-[#5E7387]"></div>
-            <div class="mt-1.5 text-[10px] text-[#5E7387]">Tanda Tangan &amp; Keterangan</div>
+            <div data-i18n="print.reviewer2Sub" class="mt-1.5 text-[10px] text-[#5E7387]">Signature &amp; Notes</div>
           </div>
         </div>
-        <div class="p-3 bg-[#F8FAFC] rounded border border-[#E1ECEB] text-[9.5px] text-[#5E7387] leading-relaxed font-mono">
-          <strong class="text-[#20364D]">DISCLAIMER EDUKASI:</strong> GenePharm Explorer adalah platform edukasi farmakogenomik untuk tujuan pembelajaran. Dokumen ini bukan pengganti nasihat medis profesional, diagnosis klinis, atau keputusan terapi individual pasien.
-        </div>
+        <div data-i18n-html="print.disclaimer" class="p-3 bg-[#F8FAFC] rounded border border-[#E1ECEB] text-[9.5px] text-[#5E7387] leading-relaxed font-mono"></div>
       </div>
 
     </section>
   </main>
 
-  <!-- CUSTOM DISEASE INPUT MODAL (WITH PUBCHEM AUTOFILL & SCIENTIFIC FIELDS) -->
+  <!-- CUSTOM DISEASE INPUT MODAL -->
   <div id="custom-disease-modal" class="no-print fixed inset-0 z-50 bg-[#20364D]/45 backdrop-blur-[2px] hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-[#E1ECEB] w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scroll shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-[#E1ECEB] bg-[#F8FAFC]">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-[#E8F6F5] border border-[#B9E2DF] text-[#318F89] flex items-center justify-center font-bold font-mono text-base">+</div>
           <div>
-            <h3 class="font-heading font-bold text-base text-[#20364D]">Tambah Data Kondisi &amp; Farmakogenomik</h3>
-            <p class="text-xs text-[#5E7387]">Entri tambahan pengguna ditandai sebagai <span class="text-[#9A5B06] font-mono font-semibold">User-Added Data · Not Yet Verified</span>.</p>
+            <h3 data-i18n="modal.title" class="font-heading font-bold text-base text-[#20364D]">Add Clinical Condition &amp; Pharmacogenomic Entry</h3>
+            <p data-i18n-html="modal.subtitle" class="text-xs text-[#5E7387]"></p>
           </div>
         </div>
         <button type="button" onclick="closeCustomDiseaseModal()" class="text-[#5E7387] hover:text-[#20364D] p-1.5 rounded-lg hover:bg-[#EAF4FA] transition">
@@ -665,49 +653,49 @@
       <form id="custom-disease-form" onsubmit="handleSaveCustomDisease(event)" class="p-6 space-y-4 text-xs">
         <div class="p-4 bg-[#F8FAFC] border border-[#E1ECEB] rounded-xl space-y-2.5">
           <div class="flex flex-wrap justify-between items-center text-[11px] font-mono gap-2">
-            <span class="text-[#20364D] font-semibold">Contoh Template Tambahan (Non-Duplikat):</span>
-            <span class="text-[10px] text-[#7C8FA3]">Klik lalu gunakan Autofill PubChem</span>
+            <span data-i18n="modal.presetTitle" class="text-[#20364D] font-semibold">Non-Duplicate Sample Templates:</span>
+            <span data-i18n="modal.presetHint" class="text-[10px] text-[#7C90A3]">Click a preset then use PubChem Autofill</span>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="loadModalPreset('ssri')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#E8F6F5] text-[#20364D] hover:text-[#318F89] border border-[#E1ECEB] hover:border-[#318F89] font-mono text-[11px] transition">Depresi (Sertraline / CYP2C19)</button>
-            <button type="button" onclick="loadModalPreset('phenytoin')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#E8F6F5] text-[#20364D] hover:text-[#318F89] border border-[#E1ECEB] hover:border-[#318F89] font-mono text-[11px] transition">Epilepsi (Phenytoin / CYP2C9)</button>
-            <button type="button" onclick="loadModalPreset('voriconazole')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#E8F6F5] text-[#20364D] hover:text-[#318F89] border border-[#E1ECEB] hover:border-[#318F89] font-mono text-[11px] transition">Aspergilosis (Voriconazole / CYP2C19)</button>
+            <button type="button" onclick="loadModalPreset('ssri')" data-i18n="modal.preset1" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#E8F6F5] text-[#20364D] hover:text-[#318F89] border border-[#E1ECEB] hover:border-[#318F89] font-mono text-[11px] transition">Depression (Sertraline / CYP2C19)</button>
+            <button type="button" onclick="loadModalPreset('phenytoin')" data-i18n="modal.preset2" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#E8F6F5] text-[#20364D] hover:text-[#318F89] border border-[#E1ECEB] hover:border-[#318F89] font-mono text-[11px] transition">Epilepsy (Phenytoin / CYP2C9)</button>
+            <button type="button" onclick="loadModalPreset('voriconazole')" data-i18n="modal.preset3" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#E8F6F5] text-[#20364D] hover:text-[#318F89] border border-[#E1ECEB] hover:border-[#318F89] font-mono text-[11px] transition">Aspergillosis (Voriconazole / CYP2C19)</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block font-semibold text-[#20364D] mb-1">Kondisi Klinis <span class="text-[#C83349]">*</span></label>
-            <input type="text" id="modal-disease-name" required placeholder="Contoh: Aspergilosis Invasif" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] focus:outline-none focus:border-[#318F89]">
+            <label class="block font-semibold text-[#20364D] mb-1"><span data-i18n="modal.condition">Clinical Condition</span> <span class="text-[#C83349]">*</span></label>
+            <input type="text" id="modal-disease-name" required data-i18n-placeholder="modal.conditionPh" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] focus:outline-none focus:border-[#318F89]">
           </div>
           <div>
-            <label class="block font-semibold text-[#20364D] mb-1">Kategori Klinis <span class="text-[#C83349]">*</span></label>
+            <label class="block font-semibold text-[#20364D] mb-1"><span data-i18n="modal.category">Clinical Category</span> <span class="text-[#C83349]">*</span></label>
             <select id="modal-disease-category" required class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] focus:outline-none focus:border-[#318F89]">
-              <option value="Kardiologi">Kardiologi</option>
-              <option value="Onkologi">Onkologi</option>
-              <option value="Neurologi & Psikiatri">Neurologi &amp; Psikiatri</option>
-              <option value="Metabolik & Imunologi">Metabolik &amp; Imunologi</option>
-              <option value="Genetik Langka">Genetik Langka</option>
-              <option value="Infeksi/Sistemik">Infeksi/Sistemik</option>
+              <option value="Kardiologi" data-i18n="cat.Kardiologi">Cardiology</option>
+              <option value="Onkologi" data-i18n="cat.Onkologi">Oncology</option>
+              <option value="Neurologi & Psikiatri" data-i18n="cat.Neurologi & Psikiatri">Neurology &amp; Psychiatry</option>
+              <option value="Metabolik & Imunologi" data-i18n="cat.Metabolik & Imunologi">Metabolic &amp; Immunology</option>
+              <option value="Genetik Langka" data-i18n="cat.Genetik Langka">Rare Genetic Disorders</option>
+              <option value="Infeksi/Sistemik" data-i18n="cat.Infeksi/Sistemik">Infectious &amp; Systemic</option>
             </select>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label class="block font-semibold text-[#20364D] mb-1">Gen <span class="text-[#C83349]">*</span></label>
-            <input type="text" id="modal-gene-symbol" required placeholder="Contoh: CYP2C19" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] uppercase font-mono focus:outline-none focus:border-[#318F89]">
+            <label class="block font-semibold text-[#20364D] mb-1"><span data-i18n="modal.gene">Gene</span> <span class="text-[#C83349]">*</span></label>
+            <input type="text" id="modal-gene-symbol" required data-i18n-placeholder="modal.genePh" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] uppercase font-mono focus:outline-none focus:border-[#318F89]">
           </div>
           <div>
-            <label class="block font-semibold text-[#20364D] mb-1">Lokus Kromosom</label>
-            <input type="text" id="modal-gene-locus" placeholder="Contoh: 10q23.33" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] font-mono focus:outline-none focus:border-[#318F89]">
+            <label data-i18n="modal.locus" class="block font-semibold text-[#20364D] mb-1">Chromosomal Locus</label>
+            <input type="text" id="modal-gene-locus" data-i18n-placeholder="modal.locusPh" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] font-mono focus:outline-none focus:border-[#318F89]">
           </div>
           <div>
-            <label class="block font-semibold text-[#20364D] mb-1">Obat Utama <span class="text-[#C83349]">*</span></label>
+            <label class="block font-semibold text-[#20364D] mb-1"><span data-i18n="modal.drug">Primary Drug</span> <span class="text-[#C83349]">*</span></label>
             <div class="flex gap-1.5">
-              <input type="text" id="modal-drug-name" required placeholder="Contoh: Voriconazole" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] focus:outline-none focus:border-[#318F89]">
-              <button type="button" onclick="autofillModalFromPubChem()" class="px-2.5 py-2 rounded-lg bg-[#E8F6F5] hover:bg-[#D5EFEA] border border-[#B9E2DF] text-[#1D5E5A] font-mono font-semibold text-[10px] shrink-0 transition" title="Ambil data molekul resmi dari PubChem">
-                Autofill PubChem
+              <input type="text" id="modal-drug-name" required data-i18n-placeholder="modal.drugPh" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] focus:outline-none focus:border-[#318F89]">
+              <button type="button" onclick="autofillModalFromPubChem()" data-i18n="modal.autofill" data-i18n-title="modal.autofillTitle" class="px-2.5 py-2 rounded-lg bg-[#E8F6F5] hover:bg-[#D5EFEA] border border-[#B9E2DF] text-[#1D5E5A] font-mono font-semibold text-[10px] shrink-0 transition">
+                PubChem Autofill
               </button>
             </div>
           </div>
@@ -717,79 +705,79 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block font-semibold text-[#20364D] mb-1">Varian atau Alel</label>
-            <input type="text" id="modal-variant-allele" placeholder="Contoh: CYP2C19*17 (opsional)" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] font-mono focus:outline-none focus:border-[#318F89]">
+            <label data-i18n="modal.allele" class="block font-semibold text-[#20364D] mb-1">Variant or Allele</label>
+            <input type="text" id="modal-variant-allele" data-i18n-placeholder="modal.allelePh" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] font-mono focus:outline-none focus:border-[#318F89]">
           </div>
           <div>
-            <label class="block font-semibold text-[#20364D] mb-1">rsID Terverifikasi (kosongkan bila tidak diketahui)</label>
-            <input type="text" id="modal-variant-rsid" placeholder="Contoh: rs12248560" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] font-mono focus:outline-none focus:border-[#318F89]">
+            <label data-i18n="modal.rsid" class="block font-semibold text-[#20364D] mb-1">Verified rsID (leave blank if unknown)</label>
+            <input type="text" id="modal-variant-rsid" data-i18n-placeholder="modal.rsidPh" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] font-mono focus:outline-none focus:border-[#318F89]">
           </div>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 font-mono">
           <div>
-            <label class="block text-[10px] font-semibold text-[#5E7387] mb-1">Berat Molekul (MW)</label>
+            <label data-i18n="modal.mw" class="block text-[10px] font-semibold text-[#5E7387] mb-1">Molecular Weight (MW)</label>
             <input type="text" id="modal-mw" placeholder="Data Not Available" class="w-full p-2 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] text-xs">
           </div>
           <div>
-            <label class="block text-[10px] font-semibold text-[#5E7387] mb-1">XLogP</label>
+            <label data-i18n="modal.xlogp" class="block text-[10px] font-semibold text-[#5E7387] mb-1">XLogP</label>
             <input type="text" id="modal-logp" placeholder="Data Not Available" class="w-full p-2 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] text-xs">
           </div>
           <div>
-            <label class="block text-[10px] font-semibold text-[#5E7387] mb-1">H-Bond Donors</label>
+            <label data-i18n="modal.hbd" class="block text-[10px] font-semibold text-[#5E7387] mb-1">H-Bond Donors</label>
             <input type="number" id="modal-hbd" placeholder="-" class="w-full p-2 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] text-xs">
           </div>
           <div>
-            <label class="block text-[10px] font-semibold text-[#5E7387] mb-1">H-Bond Acceptors</label>
+            <label data-i18n="modal.hba" class="block text-[10px] font-semibold text-[#5E7387] mb-1">H-Bond Acceptors</label>
             <input type="number" id="modal-hba" placeholder="-" class="w-full p-2 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] text-xs">
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono">
           <div>
-            <label class="block text-[10px] font-semibold text-[#5E7387] mb-1">Formula Molekul</label>
-            <input type="text" id="modal-formula" placeholder="Diisi via PubChem atau kosong" class="w-full p-2 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] text-xs">
+            <label data-i18n="modal.formula" class="block text-[10px] font-semibold text-[#5E7387] mb-1">Molecular Formula</label>
+            <input type="text" id="modal-formula" data-i18n-placeholder="modal.formulaPh" class="w-full p-2 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] text-xs">
           </div>
           <div>
-            <label class="block text-[10px] font-semibold text-[#5E7387] mb-1">SMILES</label>
-            <input type="text" id="modal-smiles" placeholder="Diisi via PubChem atau kosong" class="w-full p-2 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] text-xs">
+            <label data-i18n="modal.smiles" class="block text-[10px] font-semibold text-[#5E7387] mb-1">SMILES</label>
+            <input type="text" id="modal-smiles" data-i18n-placeholder="modal.smilesPh" class="w-full p-2 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] text-xs">
           </div>
         </div>
 
         <div>
-          <label class="block font-semibold text-[#20364D] mb-1">Mekanisme Aksi Obat (MoA)</label>
-          <textarea id="modal-moa" rows="2" placeholder="Jelaskan target farmakologis dan mekanisme aksi obat..." class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] focus:outline-none focus:border-[#318F89]"></textarea>
+          <label data-i18n="modal.moa" class="block font-semibold text-[#20364D] mb-1">Mechanism of Action (MoA)</label>
+          <textarea id="modal-moa" rows="2" data-i18n-placeholder="modal.moaPh" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] focus:outline-none focus:border-[#318F89]"></textarea>
         </div>
 
         <div>
-          <label class="block font-semibold text-[#20364D] mb-1">Informasi Ilmiah Pendukung &amp; Patofisiologi <span class="text-[#C83349]">*</span></label>
-          <textarea id="modal-pathophysiology" required rows="3" placeholder="Jelaskan hubungan gen–obat, dampak PK/PD, dan relevansi klinis..." class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] focus:outline-none focus:border-[#318F89]"></textarea>
+          <label class="block font-semibold text-[#20364D] mb-1"><span data-i18n="modal.patho">Supporting Scientific Information &amp; Pathophysiology</span> <span class="text-[#C83349]">*</span></label>
+          <textarea id="modal-pathophysiology" required rows="3" data-i18n-placeholder="modal.pathoPh" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] focus:outline-none focus:border-[#318F89]"></textarea>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block font-semibold text-[#20364D] mb-1">Pola Pewarisan</label>
-            <input type="text" id="modal-inheritance" placeholder="Contoh: Autosomal Kodominan" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D]">
+            <label data-i18n="modal.inheritance" class="block font-semibold text-[#20364D] mb-1">Inheritance Pattern</label>
+            <input type="text" id="modal-inheritance" data-i18n-placeholder="modal.inheritancePh" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D]">
           </div>
           <div>
-            <label class="block font-semibold text-[#20364D] mb-1">Ringkasan Catatan Klinis / Pedoman</label>
-            <input type="text" id="modal-cpic-summary" placeholder="Contoh: Konsultasikan pedoman CPIC spesifik gen-obat" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D]">
+            <label data-i18n="modal.guidelineSummary" class="block font-semibold text-[#20364D] mb-1">Clinical / Guideline Notes Summary</label>
+            <input type="text" id="modal-cpic-summary" data-i18n-placeholder="modal.guidelineSummaryPh" class="w-full p-2.5 bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] rounded-lg text-[#20364D]">
           </div>
         </div>
 
         <div class="p-4 bg-[#F8FAFC] border border-[#E1ECEB] rounded-xl space-y-2.5">
-          <div class="text-[11px] font-mono text-[#20364D] font-semibold">Referensi Ilmiah Pendukung</div>
+          <div data-i18n="modal.refHeader" class="text-[11px] font-mono text-[#20364D] font-semibold">Supporting Scientific Reference</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            <input type="text" id="modal-ref-title" placeholder="Judul Referensi / Pedoman" class="w-full p-2 bg-white border border-[#E1ECEB] rounded-lg text-[#20364D]">
-            <input type="url" id="modal-ref-url" placeholder="URL Sumber (https://...)" class="w-full p-2 bg-white border border-[#E1ECEB] rounded-lg text-[#20364D]">
-            <input type="text" id="modal-ref-id" placeholder="DOI atau PMID (opsional)" class="w-full p-2 bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] font-mono">
-            <input type="text" id="modal-ref-year" placeholder="Tahun Publikasi (mis. 2022)" class="w-full p-2 bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] font-mono">
+            <input type="text" id="modal-ref-title" data-i18n-placeholder="modal.refTitlePh" class="w-full p-2 bg-white border border-[#E1ECEB] rounded-lg text-[#20364D]">
+            <input type="url" id="modal-ref-url" data-i18n-placeholder="modal.refUrlPh" class="w-full p-2 bg-white border border-[#E1ECEB] rounded-lg text-[#20364D]">
+            <input type="text" id="modal-ref-id" data-i18n-placeholder="modal.refIdPh" class="w-full p-2 bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] font-mono">
+            <input type="text" id="modal-ref-year" data-i18n-placeholder="modal.refYearPh" class="w-full p-2 bg-white border border-[#E1ECEB] rounded-lg text-[#20364D] font-mono">
           </div>
         </div>
 
         <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-[#E1ECEB]">
-          <button type="button" onclick="closeCustomDiseaseModal()" class="px-4 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] text-[#5E7387] border border-[#E1ECEB] font-medium transition">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-[10px] bg-[#318F89] hover:bg-[#267570] text-white font-semibold transition">Simpan Data Pengguna</button>
+          <button type="button" onclick="closeCustomDiseaseModal()" data-i18n="modal.cancel" class="px-4 py-2 rounded-full bg-white hover:bg-[#F8FAFC] text-[#5E7387] border border-[#E1ECEB] font-medium transition">Cancel</button>
+          <button type="submit" data-i18n="modal.save" class="px-5 py-2 rounded-full bg-[#318F89] hover:bg-[#267570] text-white font-semibold transition">Save User Entry</button>
         </div>
       </form>
     </div>

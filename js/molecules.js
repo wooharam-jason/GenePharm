@@ -48,16 +48,17 @@ function draw2DChemicalCanvas(moleculeType) {
     ctx.setLineDash([5, 4]);
     ctx.strokeRect(-148, -54, 296, 108);
     ctx.setLineDash([]);
+    const isEn = typeof getGenePharmLang === 'function' && getGenePharmLang() === 'en';
     ctx.fillStyle = '#20364D';
     ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('OBAT BIOLOGIS (ENZIM REKOMBINAN)', 0, -20);
+    ctx.fillText(isEn ? 'BIOLOGIC DRUG (RECOMBINANT ENZYME)' : 'OBAT BIOLOGIS (ENZIM REKOMBINAN)', 0, -20);
     ctx.fillStyle = '#33485E';
     ctx.font = '11px "Inter", sans-serif';
-    ctx.fillText('Tetramer Urat Oksidase (~34 kDa/subunit)', 0, 4);
+    ctx.fillText(isEn ? 'Tetrameric Urate Oxidase (~34 kDa/subunit)' : 'Tetramer Urat Oksidase (~34 kDa/subunit)', 0, 4);
     ctx.fillStyle = '#318F89';
     ctx.font = '10px "JetBrains Mono", monospace';
-    ctx.fillText('Struktur Rangka 2D Molekul Kecil: Not Applicable', 0, 28);
+    ctx.fillText(isEn ? 'Small-Molecule 2D Skeletal Structure: Not Applicable' : 'Struktur Rangka 2D Molekul Kecil: Not Applicable', 0, 28);
     ctx.restore();
     return;
   }

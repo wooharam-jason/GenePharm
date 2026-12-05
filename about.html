@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About GenePharm — GenePharm Explorer</title>
+  <title>About &amp; Scientific Sources — GenePharm</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter, Plus Jakarta Sans, JetBrains Mono -->
@@ -11,9 +11,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <!-- Centralized Bilingual i18n System -->
+  <script src="js/translations/en.js"></script>
+  <script src="js/translations/id.js"></script>
+  <script src="js/translations/database_en.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="assets/site.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
+<body data-i18n-page-title="page.title.about" class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
 
   <!-- GLOBAL NAVIGATION BAR -->
   <div id="site-navbar"></div>
@@ -22,14 +27,14 @@
   <section class="page-ambient-header border-b border-[#E1ECEB]">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
       <div class="max-w-3xl space-y-2.5">
-        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#EAF4FA] border border-[#CFE4F2] text-[11px] font-mono font-semibold text-[#20364D] uppercase">
+        <div data-i18n="about.badge" class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#EAF4FA] border border-[#CFE4F2] text-[11px] font-mono font-semibold text-[#20364D] uppercase">
           Platform Identity &amp; Scientific Foundation
         </div>
-        <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#20364D] tracking-tight">
+        <h1 data-i18n-html="about.title" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#20364D] tracking-tight">
           About Gene<span class="text-[#318F89]">Pharm</span> Explorer
         </h1>
-        <p class="text-sm sm:text-[15px] text-[#5E7387] leading-relaxed">
-          Mengenal tujuan pengembangan, ruang lingkup ilmiah, peruntukan penggunaan, serta prinsip etis di balik portal farmakogenomik GenePharm Explorer.
+        <p data-i18n="about.subtitle" class="text-sm sm:text-[15px] text-[#5E7387] leading-relaxed">
+          Discover the development goals, scientific scope, intended academic use, hybrid API architecture, and ethical principles behind the GenePharm Explorer portal.
         </p>
       </div>
     </div>
@@ -41,16 +46,12 @@
     <!-- 1. Overview of GenePharm Explorer -->
     <section class="sci-prose-section">
       <div class="sci-section-header">
-        <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">1. Overview of GenePharm Explorer</h2>
-        <span class="font-mono text-[10.5px] text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">Genetics &amp; Pharmaceuticals</span>
+        <h2 data-i18n="about.s1.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">1. Overview of GenePharm Explorer</h2>
+        <span data-i18n="about.s1.tag" class="font-mono text-[10.5px] text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">Genetics &amp; Pharmaceuticals</span>
       </div>
       <div class="p-6 sm:p-7 space-y-3.5 text-[14.5px] text-[#33485E] leading-[1.75] max-w-4xl">
-        <p>
-          <strong class="text-[#20364D]">GenePharm Explorer</strong> adalah portal ilmiah berbasis web yang dirancang untuk menjembatani wawasan genetika molekuler dengan praktik ilmu kefarmasian presisi (<em>precision pharmaceutical care</em>).
-        </p>
-        <p class="text-[14px] text-[#5E7387]">
-          Terinspirasi dari standar penyajian data portal bioinformatika internasional seperti <strong class="text-[#20364D]">PharmGKB</strong>, <strong class="text-[#20364D]">CPIC</strong>, dan <strong class="text-[#20364D]">PubChem</strong>, platform ini menyajikan monograf interaksi gen-obat secara ringkas, visual, dan mudah dipindai—lengkap dengan profil varian <span class="font-mono text-[#20364D]">rsID</span>, model struktur molekul 3D interaktif, matriks respons genotipe, serta format dossier klinis A4.
-        </p>
+        <p data-i18n-html="about.s1.p1"></p>
+        <p data-i18n-html="about.s1.p2" class="text-[14px] text-[#5E7387]"></p>
       </div>
     </section>
 
@@ -58,26 +59,26 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <section class="sci-prose-section">
         <div class="sci-section-header">
-          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">2. Platform Objectives</h2>
-          <span class="font-mono text-[11px] text-[#5E7387]">Core Mission</span>
+          <h2 data-i18n="about.s2.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">2. Platform Objectives</h2>
+          <span data-i18n="about.s2.tag" class="font-mono text-[11px] text-[#5E7387]">Core Mission</span>
         </div>
         <div class="p-6">
           <ul class="sci-bullet-list">
             <li class="sci-bullet-item">
               <span class="sci-bullet-dot bg-[#318F89]"></span>
-              <span><strong class="text-[#20364D]">Strukturasi Data Klinis:</strong> Menyajikan keterkaitan penyakit, gen target, varian alel, dan obat secara sistematis tanpa narasi berlebihan.</span>
+              <span data-i18n-html="about.s2.b1"></span>
             </li>
             <li class="sci-bullet-item">
               <span class="sci-bullet-dot bg-[#20364D]"></span>
-              <span><strong class="text-[#20364D]">Literasi Farmakogenomik:</strong> Menyediakan Knowledge Center untuk memahami fenotipe metabolizer dan tingkat bukti CPIC.</span>
+              <span data-i18n-html="about.s2.b2"></span>
             </li>
             <li class="sci-bullet-item">
               <span class="sci-bullet-dot bg-[#318F89]"></span>
-              <span><strong class="text-[#20364D]">Eksplorasi &amp; Dokumentasi Reproduktif:</strong> Mendukung pencarian cepat, penambahan entri riset kustom, ekspor/impor JSON, dan pencetakan dossier formal A4.</span>
+              <span data-i18n-html="about.s2.b3"></span>
             </li>
             <li class="sci-bullet-item">
               <span class="sci-bullet-dot bg-[#20364D]"></span>
-              <span><strong class="text-[#20364D]">Standardisasi Nomenklatur Bersih:</strong> Menerapkan penulisan alel bebas asteris mentah untuk mencegah kesalahan pembacaan pada sistem medis digital.</span>
+              <span data-i18n-html="about.s2.b4"></span>
             </li>
           </ul>
         </div>
@@ -85,22 +86,22 @@
 
       <section class="sci-prose-section">
         <div class="sci-section-header">
-          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">3. Scientific Scope</h2>
-          <span class="font-mono text-[11px] text-[#5E7387]">Reference Standards</span>
+          <h2 data-i18n="about.s3.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">3. Scientific Scope</h2>
+          <span data-i18n="about.s3.tag" class="font-mono text-[11px] text-[#5E7387]">Reference Standards</span>
         </div>
         <div class="p-6 space-y-5">
           <ul class="sci-bullet-list">
             <li class="sci-bullet-item">
               <span class="sci-bullet-dot bg-[#318F89]"></span>
-              <span><strong class="text-[#20364D]">Domain Terapeutik:</strong> Kardiologi, Onkologi, Metabolik, Penyakit Genetik Langka, serta Infeksi &amp; Imunogenetika.</span>
+              <span data-i18n-html="about.s3.b1"></span>
             </li>
             <li class="sci-bullet-item">
               <span class="sci-bullet-dot bg-[#20364D]"></span>
-              <span><strong class="text-[#20364D]">Pedoman Acuan:</strong> CPIC (<em>Clinical Pharmacogenetics Implementation Consortium</em>), PharmGKB, DPWG, dan biomarker FDA.</span>
+              <span data-i18n-html="about.s3.b2"></span>
             </li>
             <li class="sci-bullet-item">
               <span class="sci-bullet-dot bg-[#318F89]"></span>
-              <span><strong class="text-[#20364D]">Anatomi Data Varian &amp; Molekul:</strong> Penanda dbSNP (<span class="font-mono">rsID</span>), nomenklatur HGVS, model struktur molekul 3D interaktif (Ball-and-Stick CPK), dan deskriptor Lipinski (MW, LogP, HBD, HBA).</span>
+              <span data-i18n-html="about.s3.b3"></span>
             </li>
           </ul>
 
@@ -117,27 +118,21 @@
     <!-- 4. Intended Use -->
     <section class="sci-card overflow-hidden">
       <div class="sci-section-header">
-        <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">4. Intended Use</h2>
-        <span class="font-mono text-[11px] text-[#5E7387]">Target Audience</span>
+        <h2 data-i18n="about.s4.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">4. Intended Use</h2>
+        <span data-i18n="about.s4.tag" class="font-mono text-[11px] text-[#5E7387]">Target Audience</span>
       </div>
       <div class="p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] space-y-1.5">
-          <h3 class="font-heading text-sm font-bold text-[#20364D]">Pendidikan Farmasi &amp; Kedokteran</h3>
-          <p class="text-[13px] text-[#5E7387] leading-relaxed">
-            Sarana pembelajaran terstruktur bagi mahasiswa dan pendidik untuk menganalisis studi kasus farmakogenomik klinis.
-          </p>
+          <h3 data-i18n="about.s4.c1.title" class="font-heading text-sm font-bold text-[#20364D]">Pharmacy &amp; Medical Education</h3>
+          <p data-i18n="about.s4.c1.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
         </div>
         <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] space-y-1.5">
-          <h3 class="font-heading text-sm font-bold text-[#20364D]">Riset &amp; Eksplorasi Akademik</h3>
-          <p class="text-[13px] text-[#5E7387] leading-relaxed">
-            Referensi cepat pasangan gen-obat serta penyusunan katalog data penelitian dengan dukungan ekspor/impor JSON.
-          </p>
+          <h3 data-i18n="about.s4.c2.title" class="font-heading text-sm font-bold text-[#20364D]">Academic Research &amp; Exploration</h3>
+          <p data-i18n="about.s4.c2.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
         </div>
         <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] space-y-1.5">
-          <h3 class="font-heading text-sm font-bold text-[#20364D]">Pengenalan Precision Care</h3>
-          <p class="text-[13px] text-[#5E7387] leading-relaxed">
-            Membantu memahami prinsip asuhan kefarmasian presisi, pemantauan TDM, dan identifikasi risiko interaksi obat-gen.
-          </p>
+          <h3 data-i18n="about.s4.c3.title" class="font-heading text-sm font-bold text-[#20364D]">Introduction to Precision Care</h3>
+          <p data-i18n="about.s4.c3.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
         </div>
       </div>
     </section>
@@ -145,16 +140,12 @@
     <!-- 5. Scientific Disclaimer -->
     <section class="sci-prose-section border-l-4 border-l-[#20364D]">
       <div class="sci-section-header">
-        <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">5. Scientific &amp; Clinical Disclaimer</h2>
-        <span class="font-mono text-[10.5px] font-semibold text-[#9A5B06] bg-[#FEF7E6] px-2.5 py-0.5 rounded-full border border-[#F3D58D]">Important Notice</span>
+        <h2 data-i18n="about.s5.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">5. Scientific &amp; Clinical Disclaimer</h2>
+        <span data-i18n="about.s5.tag" class="font-mono text-[10.5px] font-semibold text-[#9A5B06] bg-[#FEF7E6] px-2.5 py-0.5 rounded-full border border-[#F3D58D]">Important Notice</span>
       </div>
       <div class="p-6 sm:p-7 text-[14px] text-[#33485E] leading-[1.75] space-y-3 max-w-4xl">
-        <p>
-          Seluruh data, tabel varian genetik, visualisasi respons obat, dan ringkasan rekomendasi dosis yang ditampilkan pada <strong class="text-[#20364D]">GenePharm Explorer</strong> ditujukan khusus untuk keperluan <strong class="text-[#20364D]">edukasi, akademik, dan referensi ilmiah</strong>.
-        </p>
-        <p class="text-[#5E7387]">
-          Informasi pada platform ini <strong class="text-[#20364D]">bukan merupakan saran medis langsung</strong> dan tidak boleh digunakan sebagai satu-satunya dasar untuk menegakkan diagnosis, memulai, menghentikan, atau mengubah regimen pengobatan pasien tanpa konsultasi dan validasi dokter penanggung jawab pelayanan (DPJP) serta apoteker klinis berlisensi.
-        </p>
+        <p data-i18n-html="about.s5.p1"></p>
+        <p data-i18n-html="about.s5.p2" class="text-[#5E7387]"></p>
       </div>
     </section>
 
@@ -162,15 +153,15 @@
     <section id="scientific-sources" class="sci-card overflow-hidden scroll-mt-20">
       <div class="sci-section-header flex-wrap">
         <div>
-          <span class="font-mono text-[10.5px] font-semibold text-[#318F89] uppercase">Arsitektur Hibrida 3-Lapis</span>
-          <h2 class="font-heading font-bold text-sm text-[#20364D] mt-0.5">6. Sumber Ilmiah, Integrasi API &amp; Transparansi Data</h2>
+          <span data-i18n="about.s6.eyebrow" class="font-mono text-[10.5px] font-semibold text-[#318F89] uppercase">Hybrid 3-Layer Architecture</span>
+          <h2 data-i18n="about.s6.title" class="font-heading font-bold text-sm text-[#20364D] mt-0.5">6. Scientific Sources, API Integration &amp; Data Transparency</h2>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="testAllApisConnectivity()" class="px-4 py-2 rounded-[10px] bg-[#318F89] hover:bg-[#267570] text-white text-xs font-semibold transition">
-            Uji Koneksi API Live
+          <button type="button" onclick="testAllApisConnectivity()" data-i18n="about.s6.testBtn" class="px-4 py-2 rounded-full bg-[#318F89] hover:bg-[#267570] text-white text-xs font-semibold transition">
+            Test Live API Connectivity
           </button>
-          <button type="button" onclick="clearApiCache(); showToast('Cache API lokal dibersihkan.', 'info');" class="px-3.5 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-medium text-[#5E7387] hover:text-[#20364D] transition">
-            Bersihkan Cache API
+          <button type="button" onclick="clearApiCache(); showToast(t('toast.cacheCleared'), 'info');" data-i18n="about.s6.clearCacheBtn" class="px-3.5 py-2 rounded-full bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-medium text-[#5E7387] hover:text-[#20364D] transition">
+            Clear API Cache
           </button>
         </div>
       </div>
@@ -180,16 +171,16 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[13px] leading-relaxed">
           <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] space-y-2">
-            <div class="font-heading font-bold text-[#20364D]">Layer 1: Database Kurasi Lokal</div>
-            <p class="text-[#5E7387]">20 entri kondisi klinis &amp; pasangan gen–obat terkurasi dengan informasi patofisiologi, ADME, varian rsID terverifikasi dbSNP, parameter kimia medisinal PubChem, dan referensi CPIC/DPWG/FDA yang tetap berfungsi offline.</p>
+            <div data-i18n="about.s6.l1.title" class="font-heading font-bold text-[#20364D]">Layer 1: Local Curated Database</div>
+            <p data-i18n="about.s6.l1.body" class="text-[#5E7387]"></p>
           </div>
           <div class="p-5 rounded-xl bg-[#F4FBF9] border border-[#B9E2DF] space-y-2">
-            <div class="font-heading font-bold text-[#1D5E5A]">Layer 2: API Ilmiah Live (Browser CORS)</div>
-            <p class="text-[#33485E]">Terintegrasi langsung dengan <strong>PubChem PUG REST API</strong> (CID, formula, MW, XLogP3, HBD/HBA, SMILES, konformasi 3D &amp; gambar 2D), <strong>Open Targets GraphQL API v4</strong>, dan <strong>CPIC REST API v1</strong>.</p>
+            <div data-i18n="about.s6.l2.title" class="font-heading font-bold text-[#1D5E5A]">Layer 2: Live Scientific APIs (Browser CORS)</div>
+            <p data-i18n-html="about.s6.l2.body" class="text-[#33485E]"></p>
           </div>
           <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] space-y-2">
-            <div class="font-heading font-bold text-[#20364D]">Layer 3: Provenance &amp; Sitasi</div>
-            <p class="text-[#5E7387]">Setiap data dilabeli jujur: <span class="font-mono text-[#20364D]">Curated Data</span>, <span class="font-mono text-[#318F89]">Live API Data</span>, <span class="font-mono text-[#20364D]">Cached API Data</span>, atau <span class="font-mono text-[#9A5B06]">User-Added (Not Yet Verified)</span>.</p>
+            <div data-i18n="about.s6.l3.title" class="font-heading font-bold text-[#20364D]">Layer 3: Provenance &amp; Citations</div>
+            <p data-i18n-html="about.s6.l3.body" class="text-[#5E7387]"></p>
           </div>
         </div>
       </div>
@@ -198,18 +189,18 @@
     <!-- 7. CONSOLIDATED SCIENTIFIC REFERENCES TABLE -->
     <section class="sci-card overflow-hidden">
       <div class="sci-section-header">
-        <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">7. Daftar Terkonsolidasi Referensi Ilmiah (20 Entri)</h2>
-        <span class="font-mono text-[11px] text-[#5E7387]">Traceable PMID &amp; DOI</span>
+        <h2 data-i18n="about.s7.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">7. Consolidated Scientific References (20 Entries)</h2>
+        <span data-i18n="about.s7.tag" class="font-mono text-[11px] text-[#5E7387]">Traceable PMID &amp; DOI</span>
       </div>
       <div class="overflow-x-auto custom-scroll">
         <table class="w-full text-left text-[13px] border-collapse">
           <thead class="bg-[#F8FAFC] text-[#5E7387] font-mono uppercase text-[10.5px] border-b border-[#E1ECEB]">
             <tr>
-              <th class="py-3 px-4 font-semibold">Kondisi Klinis</th>
-              <th class="py-3 px-4 font-semibold">Gen</th>
-              <th class="py-3 px-4 font-semibold">Obat</th>
-              <th class="py-3 px-4 font-semibold">Judul Referensi &amp; Organisasi</th>
-              <th class="py-3 px-4 font-semibold">PMID / DOI</th>
+              <th data-i18n="about.s7.th1" class="py-3 px-4 font-semibold">Clinical Condition</th>
+              <th data-i18n="about.s7.th2" class="py-3 px-4 font-semibold">Gene</th>
+              <th data-i18n="about.s7.th3" class="py-3 px-4 font-semibold">Drug</th>
+              <th data-i18n="about.s7.th4" class="py-3 px-4 font-semibold">Reference Title &amp; Organization</th>
+              <th data-i18n="about.s7.th5" class="py-3 px-4 font-semibold">PMID / DOI</th>
             </tr>
           </thead>
           <tbody id="sources-all-references-tbody" class="divide-y divide-[#EDF2F7] bg-white"></tbody>
@@ -219,11 +210,11 @@
 
     <!-- Bottom Quick Navigation CTA -->
     <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-      <a href="knowledge.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#20364D] hover:text-[#318F89] transition">
-        <span>&larr; Kunjungi Knowledge Center &amp; Quiz</span>
+      <a href="knowledge.html" data-i18n="about.backResources" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#20364D] hover:text-[#318F89] transition">
+        ← Visit Knowledge Center &amp; Quiz
       </a>
       <a href="database.html" class="btn-primary px-5 py-2.5 text-xs">
-        <span>Explore Gene &amp; Drug Database</span>
+        <span data-i18n="about.openDb">Explore Gene &amp; Drug Database</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
       </a>
     </div>

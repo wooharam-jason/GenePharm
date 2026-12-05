@@ -994,15 +994,16 @@
       this.currentCompound = compound;
       this.currentData = null;
 
-      const drugLabel = (compound.genericDrugName || compound.drugName || 'Senyawa').split('(')[0].trim();
+      const tr = (k, p, fb) => (typeof global.t === 'function' ? global.t(k, p) : (fb || k));
+      const drugLabel = (compound.genericDrugName || compound.drugName || 'Compound').split('(')[0].trim();
 
       // 1. Handle Biologic Macromolecules (e.g., Rasburicase recombinant tetramer enzyme)
       if (compound.moleculeType === 'biologic-rasburicase' || (!compound.pubchemCid && /Not Applicable|Protein|Biologis/i.test(compound.formula || ''))) {
         this._setLoading(false);
-        this._setStatusBadge('Biologic Macromolecule', 'slate');
+        this._setStatusBadge(tr('chem.biologicBadge', null, 'Biologic Macromolecule'), 'slate');
         this._showFallback(
-          'OBAT BIOLOGIS (ENZIM REKOMBINAN)',
-          'Rasburicase adalah tetramer urat oksidase rekombinan (~34 kDa/subunit). Struktur molekul kecil 3D PubChem tidak berlaku untuk protein biologis makromolekul.',
+          tr('chem.biologicTitle', null, 'BIOLOGIC DRUG (RECOMBINANT ENZYME)'),
+          tr('chem.biologicSub'),
           false
         );
         return;
@@ -1011,10 +1012,10 @@
       // 2. WebGL Unsupported Fallback
       if (!this.isWebGLReady) {
         this._setLoading(false);
-        this._setStatusBadge('WebGL Tidak Didukung · Fallback 2D', 'amber');
+        this._setStatusBadge(tr('chem.noWebglBadge'), 'amber');
         this._showFallback(
-          'WebGL Tidak Tersedia pada Perangkat Ini',
-          'Menampilkan visualisasi alternatif 2D untuk mempertahankan keterbacaan struktur kimia.',
+          tr('chem.noWebglTitle'),
+          tr('chem.noWebglSub'),
           true,
           compound.moleculeType || 'generic'
         );
@@ -1024,8 +1025,8 @@
       // 3. Fetch Scientifically Accurate 3D Conformer SDF
       this._hideFallback();
       this.clearMolecule();
-      this._setLoading(true, `Memuat konformasi 3D ${drugLabel} dari PubChem...`);
-      this._setStatusBadge('Memuat 3D...', 'slate');
+      this._setLoading(true, tr('chem.loadingDrug', { drug: drugLabel }));
+      this._setStatusBadge(tr('chem.loadingBadge'), 'slate');
 
       const resolved = await resolveCompound3DSDF(compound);
       if (seq !== this.loadSeq) return; // Stale request guard on fast switching
@@ -1033,10 +1034,10 @@
       this._setLoading(false);
 
       if (!resolved || !resolved.sdf) {
-        this._setStatusBadge('Struktur 3D Tidak Tersedia', 'amber');
+        this._setStatusBadge(tr('chem.unavailBadge'), 'amber');
         this._showFallback(
-          `Model 3D ${drugLabel} Tidak Tersedia Saat Ini`,
-          'Data konformasi 3D tidak ditemukan atau koneksi ke PubChem sedang terputus. Pastikan PubChem CID atau SMILES valid tersedia.',
+          tr('chem.unavailTitle', { drug: drugLabel }),
+          tr('chem.unavailSub'),
           Boolean(compound.moleculeType && compound.moleculeType !== 'generic'),
           compound.moleculeType || 'generic'
         );
@@ -1045,16 +1046,17 @@
 
       const parsed = parseSDF(resolved.sdf);
       if (!parsed || parsed.atoms.length === 0) {
-        this._setStatusBadge('Format SDF Tidak Valid', 'amber');
+        this._setStatusBadge(tr('chem.invalidBadge'), 'amber');
         this._showFallback(
-          'Gagal Memproses Geometri Molekul 3D',
-          'Data struktur kimia tidak dapat diparsing menjadi koordinat 3D.',
+          tr('chem.invalidTitle'),
+          tr('chem.invalidSub'),
           false
         );
         return;
       }
 
       this.currentData = parsed;
+      this.lastResolvedSource = resolved.source;
       this.autoRotate = true;
       this._notifyUiState();
       this._buildMoleculeMeshes(parsed);
@@ -1062,9 +1064,23 @@
       const atomCount = parsed.atoms.length;
       const bondCount = parsed.bonds.length;
       const badgeLabel = parsed.is3D
-        ? `${resolved.source} · ${atomCount} Atom, ${bondCount} Ikatan`
-        : `${resolved.source} (Proyeksi 2D)`;
+        ? tr('chem.atomsBonds', { source: resolved.source, atoms: atomCount, bonds: bondCount })
+        : tr('chem.proj2d', { source: resolved.source });
       this._setStatusBadge(badgeLabel, parsed.is3D ? 'teal' : 'amber');
+    }
+
+    refreshLanguage() {
+      if (!this.currentCompound) return;
+      const tr = (k, p) => (typeof global.t === 'function' ? global.t(k, p) : k);
+      if (this.currentData && this.lastResolvedSource) {
+        const badgeLabel = this.currentData.is3D
+          ? tr('chem.atomsBonds', { source: this.lastResolvedSource, atoms: this.currentData.atoms.length, bonds: this.currentData.bonds.length })
+          : tr('chem.proj2d', { source: this.lastResolvedSource });
+        this._setStatusBadge(badgeLabel, this.currentData.is3D ? 'teal' : 'amber');
+      } else {
+        this.loadCompound(this.currentCompound);
+      }
+      this._notifyUiState();
     }
 
     renderSnapshotNow() {
