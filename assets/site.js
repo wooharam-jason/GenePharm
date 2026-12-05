@@ -1,7 +1,6 @@
 // ============================================================================
-// GenePharm — Shared Translucent Biotech Navbar, Pill Search & Site Chrome
-// Palette: Off-White (#F8FAFC), Muted Teal (#318F89), Soft Aqua (#B9E2DF),
-// Deep Navy (#20364D)
+// GenePharm — Shared Translucent Biotech Navbar, EN | ID Language Switcher,
+// Pill Search & Localized Global Footer
 // ============================================================================
 
 if (typeof tailwind !== 'undefined') {
@@ -33,7 +32,16 @@ if (typeof tailwind !== 'undefined') {
   };
 }
 
-// Official GenePharm Brand SVG Mark (Refined to Deep Navy #20364D + Muted Teal #318F89)
+// Helper safe lookup if i18n is loaded
+function siteT(key, fallback) {
+  if (typeof window.t === 'function') {
+    const val = window.t(key);
+    return val === key && fallback !== undefined ? fallback : val;
+  }
+  return fallback !== undefined ? fallback : key;
+}
+
+// Official GenePharm Brand SVG Mark (Deep Navy #20364D + Muted Teal #318F89)
 function getGenePharmLogoSVG(sizeClass = 'w-10 h-10') {
   return `
     <svg class="${sizeClass} shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -78,7 +86,6 @@ function handleGlobalNavSearch(event) {
   const input = form.querySelector('input[type="search"]');
   const query = (input ? input.value : '').trim();
 
-  // If already on database.html, filter live immediately
   const dbInput = document.getElementById('disease-search-input');
   if (dbInput) {
     dbInput.value = query;
@@ -87,7 +94,6 @@ function handleGlobalNavSearch(event) {
     return;
   }
 
-  // Otherwise navigate to database.html with query param ?q=...
   if (query) {
     window.location.href = `database.html?q=${encodeURIComponent(query)}`;
   } else {
@@ -95,23 +101,41 @@ function handleGlobalNavSearch(event) {
   }
 }
 
-// Render Consistent Translucent Navigation Bar + Pill Search + Mobile Drawer + Footer
+// Reusable Segmented Pill Language Switcher (EN | ID)
+function getLanguageSwitcherHTML() {
+  const cur = typeof window.getGenePharmLang === 'function' ? window.getGenePharmLang() : 'en';
+  const activeCls = 'px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-[#318F89] text-white shadow-xs transition-all';
+  const idleCls = 'px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold text-[#5E7387] hover:text-[#20364D] transition-all';
+
+  return `
+    <div class="inline-flex items-center p-0.5 rounded-full bg-white/90 border border-[#D4E6E4] shadow-xs shrink-0" role="group" data-i18n-aria="nav.langAria" aria-label="${siteT('nav.langAria', 'Select language')}">
+      <button type="button" data-lang-switch="en" onclick="setGenePharmLang('en')" aria-pressed="${cur === 'en'}" class="${cur === 'en' ? activeCls : idleCls}">EN</button>
+      <span class="text-[#CBE0DE] text-[10px] select-none px-0.5">|</span>
+      <button type="button" data-lang-switch="id" onclick="setGenePharmLang('id')" aria-pressed="${cur === 'id'}" class="${cur === 'id' ? activeCls : idleCls}">ID</button>
+    </div>
+  `;
+}
+
+let _currentChromePage = 'home';
+
+// Render Consistent Translucent Navigation Bar + EN | ID Switcher + Pill Search + Footer
 function initGlobalChrome(activePage) {
+  _currentChromePage = activePage || _currentChromePage;
   const navHost = document.getElementById('site-navbar');
   const footerHost = document.getElementById('site-footer');
 
   const navItems = [
-    { id: 'home', label: 'Home', href: 'index.html' },
-    { id: 'database', label: 'Database', href: 'database.html' },
-    { id: 'simulator', label: 'Simulator', href: 'simulator.html' },
-    { id: 'knowledge', label: 'Resources', href: 'knowledge.html' },
-    { id: 'about', label: 'About', href: 'about.html' }
+    { id: 'home', key: 'nav.home', fallback: 'Home', href: 'index.html' },
+    { id: 'database', key: 'nav.database', fallback: 'Database', href: 'database.html' },
+    { id: 'simulator', key: 'nav.simulator', fallback: 'Simulator', href: 'simulator.html' },
+    { id: 'knowledge', key: 'nav.resources', fallback: 'Resources', href: 'knowledge.html' },
+    { id: 'about', key: 'nav.about', fallback: 'About', href: 'about.html' }
   ];
 
   if (navHost) {
     navHost.innerHTML = `
       <header id="site-header" class="no-print sticky top-0 z-40 site-header-glass">
-        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 h-[74px] flex items-center justify-between gap-4">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 h-[74px] flex items-center justify-between gap-3">
           <!-- Brand Logo (Left) -->
           <a href="index.html" class="flex items-center gap-3 group shrink-0" aria-label="GenePharm Explorer Home">
             <div class="transition-transform duration-200 group-hover:scale-105">
@@ -121,8 +145,8 @@ function initGlobalChrome(activePage) {
               <div class="font-heading font-extrabold text-[20px] tracking-tight">
                 <span class="text-[#20364D]">Gene</span><span class="text-[#318F89]">Pharm</span>
               </div>
-              <div class="text-[8.5px] font-heading font-bold tracking-[0.19em] text-[#5E7387] uppercase mt-1">
-                GENETICS &amp; PHARMACEUTICALS
+              <div data-i18n="nav.tagline" class="text-[8.5px] font-heading font-bold tracking-[0.19em] text-[#5E7387] uppercase mt-1">
+                ${siteT('nav.tagline', 'GENETICS & PHARMACEUTICALS')}
               </div>
             </div>
           </a>
@@ -130,31 +154,37 @@ function initGlobalChrome(activePage) {
           <!-- Centered Clean Navigation Menu with Thin Teal Active Underline -->
           <nav class="hidden lg:flex items-center justify-center" aria-label="Primary Navigation">
             ${navItems.map(item => `
-              <a href="${item.href}" class="nav-link ${activePage === item.id ? 'active' : ''}" ${activePage === item.id ? 'aria-current="page"' : ''}>
-                ${item.label}
+              <a href="${item.href}" data-i18n="${item.key}" class="nav-link ${activePage === item.id ? 'active' : ''}" ${activePage === item.id ? 'aria-current="page"' : ''}>
+                ${siteT(item.key, item.fallback)}
               </a>
             `).join('')}
           </nav>
 
-          <!-- Right: Pill-Shaped Search Bar + Mobile Toggle -->
-          <div class="flex items-center gap-3">
-            <form onsubmit="handleGlobalNavSearch(event)" class="hidden sm:flex items-center relative w-[220px] xl:w-[270px]" role="search">
+          <!-- Right: Pill Search Bar + EN | ID Switcher + Mobile Toggle -->
+          <div class="flex items-center gap-2.5">
+            <form onsubmit="handleGlobalNavSearch(event)" class="hidden md:flex items-center relative w-[200px] xl:w-[250px]" role="search">
               <svg class="w-4 h-4 text-[#5E7387] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
               </svg>
               <input
                 type="search"
                 id="global-nav-search"
-                placeholder="Search gene, drug, rsID..."
-                aria-label="Search GenePharm database"
+                data-i18n-placeholder="nav.searchPlaceholder"
+                data-i18n-aria="nav.searchAria"
+                placeholder="${siteT('nav.searchPlaceholder', 'Search gene, drug, rsID...')}"
+                aria-label="${siteT('nav.searchAria', 'Search GenePharm database')}"
                 class="w-full pl-10 pr-4 py-2 rounded-full bg-white/90 border border-[#D4E6E4] text-xs text-[#20364D] placeholder-[#7C90A3] shadow-xs focus:outline-none focus:bg-white focus:border-[#318F89] focus:ring-2 focus:ring-[#318F89]/15 transition"
               >
             </form>
 
+            <!-- Compact EN | ID Segmented Language Switcher -->
+            ${getLanguageSwitcherHTML()}
+
             <button
               type="button"
               id="mobile-menu-toggle"
-              aria-label="Toggle Navigation Menu"
+              data-i18n-aria="nav.menuAria"
+              aria-label="${siteT('nav.menuAria', 'Toggle Navigation Menu')}"
               aria-expanded="false"
               class="lg:hidden p-2.5 rounded-full bg-white/85 border border-[#D4E6E4] text-[#20364D] hover:bg-[#E8F6F5] transition"
             >
@@ -176,15 +206,17 @@ function initGlobalChrome(activePage) {
             </svg>
             <input
               type="search"
-              placeholder="Search gene, drug, rsID..."
-              aria-label="Search GenePharm database"
+              data-i18n-placeholder="nav.searchPlaceholder"
+              data-i18n-aria="nav.searchAria"
+              placeholder="${siteT('nav.searchPlaceholder', 'Search gene, drug, rsID...')}"
+              aria-label="${siteT('nav.searchAria', 'Search GenePharm database')}"
               class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#F8FAFC] border border-[#D4E6E4] text-xs text-[#20364D] placeholder-[#7C90A3] focus:outline-none focus:bg-white focus:border-[#318F89]"
             >
           </form>
           <div class="space-y-1">
             ${navItems.map(item => `
-              <a href="${item.href}" class="block px-4 py-2.5 rounded-xl text-sm font-medium transition ${activePage === item.id ? 'bg-[#E8F6F5] text-[#318F89] font-semibold' : 'text-[#5E7387] hover:bg-[#F3F8F9] hover:text-[#20364D]'}">
-                ${item.label}
+              <a href="${item.href}" data-i18n="${item.key}" class="block px-4 py-2.5 rounded-xl text-sm font-medium transition ${activePage === item.id ? 'bg-[#E8F6F5] text-[#318F89] font-semibold' : 'text-[#5E7387] hover:bg-[#F3F8F9] hover:text-[#20364D]'}">
+                ${siteT(item.key, item.fallback)}
               </a>
             `).join('')}
           </div>
@@ -192,7 +224,6 @@ function initGlobalChrome(activePage) {
       </header>
     `;
 
-    // Subtle scroll shadow transition on navbar
     const headerEl = document.getElementById('site-header');
     if (headerEl) {
       const onScroll = () => {
@@ -232,43 +263,53 @@ function initGlobalChrome(activePage) {
                   <div class="font-heading font-extrabold text-lg tracking-tight">
                     <span class="text-[#20364D]">Gene</span><span class="text-[#318F89]">Pharm</span>
                   </div>
-                  <div class="text-[8px] font-heading font-bold tracking-[0.19em] text-[#5E7387] uppercase mt-0.5">
-                    GENETICS &amp; PHARMACEUTICALS
+                  <div data-i18n="nav.tagline" class="text-[8px] font-heading font-bold tracking-[0.19em] text-[#5E7387] uppercase mt-0.5">
+                    ${siteT('nav.tagline', 'GENETICS & PHARMACEUTICALS')}
                   </div>
                 </div>
               </a>
-              <p class="text-[13px] text-[#5E7387] leading-relaxed max-w-md">
-                GenePharm Explorer adalah portal ilmiah terintegrasi untuk menelusuri hubungan variasi genetik, respons obat, dan implikasi klinis berbasis bukti farmakogenomik (CPIC, PharmGKB, dan dbSNP/HGVS).
+              <p data-i18n="footer.summary" class="text-[13px] text-[#5E7387] leading-relaxed max-w-md">
+                ${siteT('footer.summary')}
               </p>
             </div>
 
             <!-- Quick Navigation -->
             <div class="md:col-span-3">
-              <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-[#20364D] mb-3.5">Quick Navigation</h3>
+              <h3 data-i18n="footer.quickNav" class="font-heading font-bold text-xs uppercase tracking-wider text-[#20364D] mb-3.5">
+                ${siteT('footer.quickNav', 'Quick Navigation')}
+              </h3>
               <ul class="space-y-2.5 text-[13px]">
-                <li><a href="index.html" class="text-[#5E7387] hover:text-[#318F89] transition">Home</a></li>
-                <li><a href="database.html" class="text-[#5E7387] hover:text-[#318F89] transition">Explore Database</a></li>
-                <li><a href="simulator.html" class="text-[#5E7387] hover:text-[#318F89] transition">Virtual Patient Simulator</a></li>
-                <li><a href="knowledge.html" class="text-[#5E7387] hover:text-[#318F89] transition">Knowledge Center &amp; Resources</a></li>
-                <li><a href="about.html" class="text-[#5E7387] hover:text-[#318F89] transition">About &amp; Scientific Sources</a></li>
+                <li><a href="index.html" data-i18n="footer.link.home" class="text-[#5E7387] hover:text-[#318F89] transition">${siteT('footer.link.home', 'Home')}</a></li>
+                <li><a href="database.html" data-i18n="footer.link.database" class="text-[#5E7387] hover:text-[#318F89] transition">${siteT('footer.link.database', 'Explore Database')}</a></li>
+                <li><a href="simulator.html" data-i18n="footer.link.simulator" class="text-[#5E7387] hover:text-[#318F89] transition">${siteT('footer.link.simulator', 'Virtual Patient Simulator')}</a></li>
+                <li><a href="knowledge.html" data-i18n="footer.link.resources" class="text-[#5E7387] hover:text-[#318F89] transition">${siteT('footer.link.resources', 'Knowledge Center & Resources')}</a></li>
+                <li><a href="about.html" data-i18n="footer.link.about" class="text-[#5E7387] hover:text-[#318F89] transition">${siteT('footer.link.about', 'About & Scientific Sources')}</a></li>
               </ul>
             </div>
 
             <!-- Scientific Disclaimer -->
             <div class="md:col-span-4">
-              <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-[#20364D] mb-3.5">Scientific &amp; Educational Disclaimer</h3>
-              <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E1ECEB] text-xs text-[#5E7387] leading-relaxed">
-                Seluruh informasi farmakogenomik pada platform ini disusun semata-mata sebagai referensi edukasi dan ilmiah, bukan pengganti diagnosis medis, pertimbangan klinis dokter penanggung jawab (DPJP), maupun keputusan apoteker profesional.
+              <h3 data-i18n="footer.disclaimerTitle" class="font-heading font-bold text-xs uppercase tracking-wider text-[#20364D] mb-3.5">
+                ${siteT('footer.disclaimerTitle', 'Scientific & Educational Disclaimer')}
+              </h3>
+              <div data-i18n="footer.disclaimerBody" class="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E1ECEB] text-xs text-[#5E7387] leading-relaxed">
+                ${siteT('footer.disclaimerBody')}
               </div>
             </div>
           </div>
 
           <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11.5px] text-[#7C90A3] font-mono">
-            <span>&copy; 2026 GenePharm Explorer — Genetics &amp; Pharmaceuticals Portal</span>
-            <span>Standards: CPIC v2024.1 · PharmGKB · HGVS / dbSNP</span>
+            <span data-i18n="footer.copyright">${siteT('footer.copyright')}</span>
+            <span data-i18n="footer.standards">${siteT('footer.standards')}</span>
           </div>
         </div>
       </footer>
     `;
+  }
+
+  // Apply static i18n translations across the entire page once global chrome is mounted
+  if (window.GenePharmI18n && typeof window.GenePharmI18n.applyTranslations === 'function') {
+    window.GenePharmI18n.applyTranslations(document);
+    window.GenePharmI18n.updateLanguageSwitchers();
   }
 }

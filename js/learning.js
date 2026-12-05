@@ -661,7 +661,7 @@ function clearQuizProgress() {
   try {
     localStorage.removeItem(QUIZ_STORAGE_KEY);
     renderQuizProgressBanner();
-    showToast("Riwayat progres kuis berhasil direset.", "info");
+    showToast(typeof t === 'function' ? t('quiz.noHistory') : 'Quiz progress cleared.', "info");
   } catch (e) {}
 }
 
@@ -674,31 +674,34 @@ function initLearningSection() {
 function renderClinicalCases() {
   const container = document.getElementById('clinical-cases-grid');
   if (!container) return;
+  const tr = (k, p) => (typeof t === 'function' ? t(k, p) : k);
 
-  container.innerHTML = CLINICAL_CASES.map(c => `
+  container.innerHTML = CLINICAL_CASES.map(rawCase => {
+    const c = window.GenePharmI18n ? window.GenePharmI18n.localizeClinicalCase(rawCase) : rawCase;
+    return `
     <article class="sci-card p-5 flex flex-col justify-between gap-3.5">
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-bold bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">
-            Kasus #${c.number} · ${escapeHtml(c.area)}
+            ${escapeHtml(tr('cases.caseNum', { num: c.number, area: c.area }))}
           </span>
           <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-semibold bg-[#FEF7E6] text-[#9A5B06] border border-[#F3D58D]">
-            Kasus Edukasi Fiktif
+            ${escapeHtml(tr('cases.badgeFictional'))}
           </span>
         </div>
         <h4 class="font-heading font-bold text-[15px] text-[#20364D] mb-2">${escapeHtml(c.title)}</h4>
-        <p class="text-[13px] text-[#33485E] leading-relaxed mb-3"><strong class="text-[#20364D]">Profil Pasien:</strong> ${escapeHtml(c.patientProfile)}</p>
+        <p class="text-[13px] text-[#33485E] leading-relaxed mb-3"><strong class="text-[#20364D]">${escapeHtml(tr('cases.patient'))}</strong> ${escapeHtml(c.patientProfile)}</p>
         <div class="bg-[#F8FAFC] rounded-xl p-3.5 border border-[#E1ECEB] space-y-1.5 text-xs">
-          <div><span class="text-[#5E7387] font-mono font-semibold">Kondisi:</span> <span class="text-[#20364D]">${escapeHtml(c.condition)}</span></div>
-          <div><span class="text-[#5E7387] font-mono font-semibold">Terapi:</span> <span class="text-[#20364D] font-medium">${escapeHtml(c.medication)}</span></div>
-          <div><span class="text-[#5E7387] font-mono font-semibold">Hasil Genetik:</span> <span class="text-[#318F89] font-mono font-semibold">${escapeHtml(c.geneticResult)}</span></div>
-          <div><span class="text-[#5E7387] font-mono font-semibold">Temuan Klinis:</span> <span class="text-[#33485E]">${escapeHtml(c.clinicalFindings)}</span></div>
+          <div><span class="text-[#5E7387] font-mono font-semibold">${escapeHtml(tr('cases.condition'))}</span> <span class="text-[#20364D]">${escapeHtml(c.condition)}</span></div>
+          <div><span class="text-[#5E7387] font-mono font-semibold">${escapeHtml(tr('cases.therapy'))}</span> <span class="text-[#20364D] font-medium">${escapeHtml(c.medication)}</span></div>
+          <div><span class="text-[#5E7387] font-mono font-semibold">${escapeHtml(tr('cases.genetics'))}</span> <span class="text-[#318F89] font-mono font-semibold">${escapeHtml(c.geneticResult)}</span></div>
+          <div><span class="text-[#5E7387] font-mono font-semibold">${escapeHtml(tr('cases.findings'))}</span> <span class="text-[#33485E]">${escapeHtml(c.clinicalFindings)}</span></div>
         </div>
         <div class="mt-3 text-[13px] text-[#33485E] leading-relaxed">
-          <strong class="text-[#9A5B06]">Masalah Farmakogenomik:</strong> ${escapeHtml(c.pgxProblem)}
+          <strong class="text-[#9A5B06]">${escapeHtml(tr('cases.problem'))}</strong> ${escapeHtml(c.pgxProblem)}
         </div>
         <div class="mt-3">
-          <div class="text-xs font-semibold text-[#20364D] mb-1.5">Pertanyaan Penalaran Klinis:</div>
+          <div class="text-xs font-semibold text-[#20364D] mb-1.5">${escapeHtml(tr('cases.questions'))}</div>
           <ul class="list-disc list-inside text-xs text-[#5E7387] space-y-1">
             ${c.reasoningQuestions.map(rq => `<li>${escapeHtml(rq)}</li>`).join('')}
           </ul>
@@ -708,29 +711,30 @@ function renderClinicalCases() {
       <div class="pt-3.5 border-t border-[#EDF2F7] space-y-3">
         <details class="group bg-[#F8FAFC] rounded-xl border border-[#E1ECEB] p-3.5">
           <summary class="cursor-pointer text-xs font-semibold text-[#318F89] flex items-center justify-between select-none">
-            <span>Lihat Pembahasan Berbasis Bukti</span>
-            <span class="text-[10.5px] font-mono text-[#5E7387] group-open:hidden">Klik untuk buka</span>
-            <span class="text-[10.5px] font-mono text-[#5E7387] hidden group-open:inline">Tutup</span>
+            <span>${escapeHtml(tr('cases.viewDiscussion'))}</span>
+            <span class="text-[10.5px] font-mono text-[#5E7387] group-open:hidden">${escapeHtml(tr('cases.clickOpen'))}</span>
+            <span class="text-[10.5px] font-mono text-[#5E7387] hidden group-open:inline">${escapeHtml(tr('cases.close'))}</span>
           </summary>
           <p class="mt-2.5 text-[13px] text-[#33485E] leading-[1.68]">${escapeHtml(c.discussion)}</p>
           <div class="mt-2.5">
             <a href="${sanitizeUrl(c.reference.url)}" target="_blank" rel="noopener noreferrer" class="text-[11.5px] font-mono text-[#20364D] hover:text-[#318F89] hover:underline">
-              Referensi: ${escapeHtml(c.reference.title)} (PMID: ${escapeHtml(c.reference.pmid)}) &nearr;
+              ${escapeHtml(tr('cases.ref'))} ${escapeHtml(c.reference.title)} (PMID: ${escapeHtml(c.reference.pmid)}) &nearr;
             </a>
           </div>
         </details>
 
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="openDiseaseFromLearning('${escapeHtml(c.diseaseId)}')" class="px-3.5 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-semibold text-[#20364D] transition">
-            Buka Monograf di Database
+          <button type="button" onclick="openDiseaseFromLearning('${escapeHtml(c.diseaseId)}')" class="px-3.5 py-2 rounded-full bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-semibold text-[#20364D] transition">
+            ${escapeHtml(tr('cases.openDb'))}
           </button>
-          <button type="button" onclick="openSimulatorForDisease('${escapeHtml(c.diseaseId)}')" class="px-3.5 py-2 rounded-[10px] bg-[#E8F6F5] hover:bg-[#D5EFEA] border border-[#B9E2DF] text-xs font-semibold text-[#1D5E5A] transition">
-            Simulasikan di Simulator
+          <button type="button" onclick="openSimulatorForDisease('${escapeHtml(c.diseaseId)}')" class="px-3.5 py-2 rounded-full bg-[#E8F6F5] hover:bg-[#D5EFEA] border border-[#B9E2DF] text-xs font-semibold text-[#1D5E5A] transition">
+            ${escapeHtml(tr('cases.openSim'))}
           </button>
         </div>
       </div>
     </article>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function openDiseaseFromLearning(diseaseId) {
@@ -740,22 +744,23 @@ function openDiseaseFromLearning(diseaseId) {
 function renderQuizProgressBanner() {
   const banner = document.getElementById('quiz-progress-summary');
   if (!banner) return;
+  const tr = (k, p) => (typeof t === 'function' ? t(k, p) : k);
   const p = loadQuizProgress();
   if (p.latestScore === null) {
-    banner.innerHTML = `<span class="text-[#4A6572]">Belum ada riwayat penyelesaian kuis tersimpan.</span>`;
+    banner.innerHTML = `<span class="text-[#5E7387]">${escapeHtml(tr('quiz.noHistory'))}</span>`;
     return;
   }
   const incCount = (p.lastIncorrectIds || []).length;
   banner.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2 w-full">
       <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
-        <span class="text-[#4A6572]">Percobaan: <strong class="text-[#0F3B5C]">${p.attempts}</strong></span>
-        <span class="text-[#0F3B5C]">Skor Terakhir: <strong>${p.latestScore}/${p.latestTotal} (${p.latestPct}%)</strong></span>
-        <span class="text-[#168C75]">Skor Terbaik: <strong>${p.bestPct}%</strong></span>
+        <span class="text-[#5E7387]">${escapeHtml(tr('quiz.attempts'))} <strong class="text-[#20364D]">${p.attempts}</strong></span>
+        <span class="text-[#20364D]">${escapeHtml(tr('quiz.lastScore'))} <strong>${p.latestScore}/${p.latestTotal} (${p.latestPct}%)</strong></span>
+        <span class="text-[#318F89]">${escapeHtml(tr('quiz.bestScore'))} <strong>${p.bestPct}%</strong></span>
       </div>
       <div class="flex items-center gap-2">
-        ${incCount > 0 ? `<button type="button" onclick="startIncorrectReviewFromStorage()" class="px-2.5 py-1 rounded-lg bg-[#FEF7E6] hover:bg-[#FDECC4] border border-[#F3D58D] text-[11px] text-[#9A5B06] font-semibold transition">Ulas ${incCount} Soal Salah Terakhir</button>` : ''}
-        <button type="button" onclick="clearQuizProgress()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#F5F8FA] border border-[#D8E4EA] text-[11px] text-[#4A6572] hover:text-[#0F3B5C] transition">Reset Riwayat</button>
+        ${incCount > 0 ? `<button type="button" onclick="startIncorrectReviewFromStorage()" class="px-2.5 py-1 rounded-full bg-[#FEF7E6] hover:bg-[#FDECC4] border border-[#F3D58D] text-[11px] text-[#9A5B06] font-semibold transition">${escapeHtml(tr('quiz.reviewLastWrong', { count: incCount }))}</button>` : ''}
+        <button type="button" onclick="clearQuizProgress()" class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-[11px] text-[#5E7387] hover:text-[#20364D] transition">${escapeHtml(tr('quiz.resetHistory'))}</button>
       </div>
     </div>
   `;
@@ -863,10 +868,11 @@ function restartQuiz(onlyIncorrect = false) {
 function renderQuizQuestion() {
   const container = document.getElementById('quiz-interactive-box');
   if (!container) return;
+  const tr = (k, p) => (typeof t === 'function' ? t(k, p) : k);
 
   const total = quizState.questions.length;
   if (total === 0) {
-    container.innerHTML = `<p class="text-xs text-[#4A6572]">Tidak ada soal pada filter ini.</p>`;
+    container.innerHTML = `<p class="text-xs text-[#5E7387]">${escapeHtml(tr('quiz.emptyFilter'))}</p>`;
     return;
   }
 
@@ -877,53 +883,55 @@ function renderQuizQuestion() {
 
     container.innerHTML = `
       <div class="space-y-4">
-        <div class="p-6 rounded-xl bg-[#F5F8FA] border border-[#BFE3DA] text-center space-y-2">
-          <div class="text-xs font-mono font-semibold uppercase text-[#168C75]">Hasil Evaluasi Kuis Farmakogenomik</div>
-          <div class="text-3xl font-heading font-extrabold text-[#0F3B5C]">${score} / ${total} <span class="text-[#168C75]">(${pct}%)</span></div>
-          <p class="text-xs text-[#4A6572] max-w-xl mx-auto">
-            ${pct >= 80 ? 'Pemahaman sangat baik terhadap konsep farmakogenomik, mekanisme obat, dan pedoman klinis.' : pct >= 60 ? 'Pemahaman cukup baik. Tinjau kembali soal yang masih keliru untuk memperkuat interpretasi klinis.' : 'Disarankan mengulas kembali kasus klinis dan mencoba kuis ulang.'}
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-[#B9E2DF] text-center space-y-2">
+          <div class="text-xs font-mono font-semibold uppercase text-[#318F89]">${escapeHtml(tr('quiz.resultHeading'))}</div>
+          <div class="text-3xl font-heading font-extrabold text-[#20364D]">${score} / ${total} <span class="text-[#318F89]">(${pct}%)</span></div>
+          <p class="text-xs text-[#5E7387] max-w-xl mx-auto">
+            ${escapeHtml(pct >= 80 ? tr('quiz.resultHigh') : pct >= 60 ? tr('quiz.resultMid') : tr('quiz.resultLow'))}
           </p>
           <div class="flex flex-wrap justify-center gap-2.5 pt-2">
-            <button type="button" onclick="restartQuiz(false)" class="px-4 py-2 rounded-lg bg-[#168C75] hover:bg-[#11705D] text-white text-xs font-semibold transition">
-              Mulai Ulang Kuis
+            <button type="button" onclick="restartQuiz(false)" class="px-5 py-2 rounded-full bg-[#318F89] hover:bg-[#267570] text-white text-xs font-semibold transition">
+              ${escapeHtml(tr('quiz.restart'))}
             </button>
             ${incorrectList.length > 0 ? `
-              <button type="button" onclick="restartQuiz(true)" class="px-4 py-2 rounded-lg bg-[#FEF7E6] hover:bg-[#FDECC4] border border-[#F3D58D] text-[#9A5B06] text-xs font-semibold transition">
-                Latih Ulang ${incorrectList.length} Soal Salah
+              <button type="button" onclick="restartQuiz(true)" class="px-4 py-2 rounded-full bg-[#FEF7E6] hover:bg-[#FDECC4] border border-[#F3D58D] text-[#9A5B06] text-xs font-semibold transition">
+                ${escapeHtml(tr('quiz.retryWrong', { count: incorrectList.length }))}
               </button>` : ''}
           </div>
         </div>
 
         ${incorrectList.length > 0 ? `
           <div class="space-y-2.5">
-            <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-[#9A5B06]">Tinjauan Jawaban yang Masih Keliru (${incorrectList.length})</h4>
-            ${incorrectList.map(q => {
+            <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-[#9A5B06]">${escapeHtml(tr('quiz.wrongListTitle', { count: incorrectList.length }))}</h4>
+            ${incorrectList.map(rawQ => {
+              const q = window.GenePharmI18n ? window.GenePharmI18n.localizeQuizQuestion(rawQ) : rawQ;
               const ans = quizState.answers[q.id];
               return `
-                <div class="p-4 rounded-lg bg-[#FFF9FA] border border-[#F3C0CA] space-y-1.5 text-xs">
-                  <div class="flex items-center justify-between text-[10px] font-mono text-[#4A6572]">
+                <div class="p-4 rounded-xl bg-[#FFF9FA] border border-[#F3C0CA] space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#5E7387]">
                     <span>${escapeHtml(q.difficulty)} · ${escapeHtml(q.topic)}</span>
                   </div>
-                  <p class="font-semibold text-[#0F3B5C]">${escapeHtml(q.question)}</p>
-                  <div class="text-[#B4233C]">Jawaban Anda: ${escapeHtml(q.options[ans.selectedIndex])}</div>
-                  <div class="text-[#11705D] font-semibold">Jawaban Benar: ${escapeHtml(q.options[q.correctIndex])}</div>
-                  <p class="text-[#2B475C] leading-relaxed">${escapeHtml(q.explanation)}</p>
-                  <p class="text-[#9A5B06] leading-relaxed"><strong>Miskonsepsi kunci:</strong> ${escapeHtml(q.misconception)}</p>
-                  <a href="${sanitizeUrl(q.ref.url)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-mono text-[#0F3B5C] hover:text-[#168C75] hover:underline">${escapeHtml(q.ref.title)} &nearr;</a>
+                  <p class="font-semibold text-[#20364D]">${escapeHtml(q.question)}</p>
+                  <div class="text-[#B4233C]">${escapeHtml(tr('quiz.yourAnswer'))} ${escapeHtml(q.options[ans.selectedIndex])}</div>
+                  <div class="text-[#1D5E5A] font-semibold">${escapeHtml(tr('quiz.rightAnswer'))} ${escapeHtml(q.options[q.correctIndex])}</div>
+                  <p class="text-[#33485E] leading-relaxed">${escapeHtml(q.explanation)}</p>
+                  <p class="text-[#9A5B06] leading-relaxed"><strong>${escapeHtml(tr('quiz.keyMisconception'))}</strong> ${escapeHtml(q.misconception)}</p>
+                  <a href="${sanitizeUrl(q.ref.url)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-mono text-[#20364D] hover:text-[#318F89] hover:underline">${escapeHtml(q.ref.title)} &nearr;</a>
                 </div>
               `;
             }).join('')}
           </div>
-        ` : `<div class="p-4 rounded-lg bg-[#E8F5F2] border border-[#BFE3DA] text-xs font-semibold text-[#11705D] text-center">Luar biasa! Seluruh soal pada sesi ini dijawab dengan benar.</div>`}
+        ` : `<div class="p-4 rounded-xl bg-[#E8F6F5] border border-[#B9E2DF] text-xs font-semibold text-[#1D5E5A] text-center">${escapeHtml(tr('quiz.perfect'))}</div>`}
       </div>
     `;
     return;
   }
 
-  const q = quizState.questions[quizState.currentIndex];
+  const rawQ = quizState.questions[quizState.currentIndex];
+  const q = window.GenePharmI18n ? window.GenePharmI18n.localizeQuizQuestion(rawQ) : rawQ;
   const progressPct = Math.round(((quizState.currentIndex + (quizState.submitted ? 1 : 0)) / total) * 100);
   const diffColor = q.difficulty === 'Basic'
-    ? 'bg-[#E8F5F2] text-[#11705D] border-[#BFE3DA]'
+    ? 'bg-[#E8F6F5] text-[#1D5E5A] border-[#B9E2DF]'
     : q.difficulty === 'Intermediate'
       ? 'bg-[#FEF7E6] text-[#9A5B06] border-[#F3D58D]'
       : 'bg-[#FDF0F2] text-[#B4233C] border-[#F3C0CA]';
@@ -935,11 +943,11 @@ function renderQuizQuestion() {
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="font-mono font-bold text-[#0F3B5C]">Soal ${quizState.currentIndex + 1} dari ${total}</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${diffColor}">${escapeHtml(q.difficulty)}</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-[#EDF3F7] text-[#4A6572] border border-[#D8E4EA]">${escapeHtml(q.topic)}</span>
+            <span class="font-mono font-bold text-[#20364D]">${escapeHtml(tr('quiz.qOfTotal', { cur: quizState.currentIndex + 1, total }))}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold border ${diffColor}">${escapeHtml(q.difficulty)}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#EAF4FA] text-[#5E7387] border border-[#E1ECEB]">${escapeHtml(q.topic)}</span>
           </div>
-          ${relatedCase ? `<span class="text-[11px] text-[#4A6572] font-mono">Terkait Kasus #${relatedCase.number}</span>` : ''}
+          ${relatedCase ? `<span class="text-[11px] text-[#5E7387] font-mono">${escapeHtml(tr('quiz.relatedCase', { num: relatedCase.number }))}</span>` : ''}
         </div>
         <div class="w-full h-2 bg-[#EAF4FA] rounded-full overflow-hidden border border-[#E1ECEB]">
           <div class="h-full bg-[#318F89] transition-all duration-300" style="width: ${progressPct}%"></div>
@@ -980,34 +988,34 @@ function renderQuizQuestion() {
         <div class="flex items-center gap-2">
           ${!quizState.submitted ? `
             <button type="button" onclick="submitQuizAnswer()" ${quizState.selectedOption === null ? 'disabled' : ''}
-              class="px-5 py-2.5 rounded-[10px] text-xs font-semibold transition ${quizState.selectedOption === null ? 'bg-[#EAF4FA] text-[#94A3B8] border border-[#E1ECEB] cursor-not-allowed' : 'bg-[#318F89] hover:bg-[#267570] text-white'}">
-              Kirim Jawaban
+              class="px-5 py-2.5 rounded-full text-xs font-semibold transition ${quizState.selectedOption === null ? 'bg-[#EAF4FA] text-[#94A3B8] border border-[#E1ECEB] cursor-not-allowed' : 'bg-[#318F89] hover:bg-[#267570] text-white'}">
+              ${escapeHtml(tr('quiz.submit'))}
             </button>
           ` : `
             <button type="button" onclick="nextQuizQuestion()"
-              class="px-5 py-2.5 rounded-[10px] bg-[#318F89] hover:bg-[#267570] text-white text-xs font-semibold transition">
-              ${quizState.currentIndex + 1 < total ? 'Soal Berikutnya &rarr;' : 'Lihat Skor Akhir &rarr;'}
+              class="px-5 py-2.5 rounded-full bg-[#318F89] hover:bg-[#267570] text-white text-xs font-semibold transition">
+              ${escapeHtml(quizState.currentIndex + 1 < total ? tr('quiz.next') : tr('quiz.viewScore'))}
             </button>
           `}
         </div>
-        <button type="button" onclick="restartQuiz(false)" class="px-3.5 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-medium text-[#5E7387] hover:text-[#20364D] transition">
-          Ulangi Kuis
+        <button type="button" onclick="restartQuiz(false)" class="px-3.5 py-2 rounded-full bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-medium text-[#5E7387] hover:text-[#20364D] transition">
+          ${escapeHtml(tr('quiz.restart'))}
         </button>
       </div>
 
       ${quizState.submitted ? (() => {
         const isCorrect = quizState.selectedOption === q.correctIndex;
         return `
-          <div class="p-4 rounded-lg border ${isCorrect ? 'bg-[#F7FCFA] border-[#BFE3DA] border-l-4 border-l-[#168C75]' : 'bg-[#FFF9FA] border-[#F3C0CA] border-l-4 border-l-[#C83349]'} space-y-2 text-xs">
-            <div class="flex items-center gap-2 font-heading font-bold text-sm ${isCorrect ? 'text-[#11705D]' : 'text-[#B4233C]'}">
-              <span>${isCorrect ? 'Jawaban Benar' : 'Jawaban Belum Tepat'}</span>
+          <div class="p-4 rounded-xl border ${isCorrect ? 'bg-[#F4FBF9] border-[#B9E2DF] border-l-4 border-l-[#318F89]' : 'bg-[#FFF9FA] border-[#F3C0CA] border-l-4 border-l-[#C83349]'} space-y-2 text-xs">
+            <div class="flex items-center gap-2 font-heading font-bold text-sm ${isCorrect ? 'text-[#1D5E5A]' : 'text-[#B4233C]'}">
+              <span>${escapeHtml(isCorrect ? tr('quiz.correct') : tr('quiz.incorrect'))}</span>
               <span class="text-xs font-mono">(${letters[q.correctIndex]})</span>
             </div>
-            <p class="text-[#2B475C] leading-relaxed"><strong class="text-[#0F3B5C]">Penjelasan:</strong> ${escapeHtml(q.explanation)}</p>
-            <p class="text-[#9A5B06] leading-relaxed"><strong>Miskonsepsi &amp; Mengapa Opsi Lain Salah:</strong> ${escapeHtml(q.misconception)}</p>
+            <p class="text-[#33485E] leading-relaxed"><strong class="text-[#20364D]">${escapeHtml(tr('quiz.explanation'))}</strong> ${escapeHtml(q.explanation)}</p>
+            <p class="text-[#9A5B06] leading-relaxed"><strong>${escapeHtml(tr('quiz.misconception'))}</strong> ${escapeHtml(q.misconception)}</p>
             <div class="pt-1">
-              <a href="${sanitizeUrl(q.ref.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[11px] text-[#0F3B5C] hover:text-[#168C75] hover:underline">
-                Referensi Ilmiah: ${escapeHtml(q.ref.title)} &nearr;
+              <a href="${sanitizeUrl(q.ref.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[11px] text-[#20364D] hover:text-[#318F89] hover:underline">
+                ${escapeHtml(tr('quiz.refLabel'))} ${escapeHtml(q.ref.title)} &nearr;
               </a>
             </div>
           </div>

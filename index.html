@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,9 +13,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <!-- Centralized Bilingual i18n System -->
+  <script src="js/translations/en.js"></script>
+  <script src="js/translations/id.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="assets/site.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
+<body data-i18n-page-title="page.title.home" class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
 
   <!-- GLOBAL TRANSLUCENT NAVIGATION BAR -->
   <div id="site-navbar"></div>
@@ -55,40 +59,40 @@
 
       <!-- Open Full-Width Editorial Hero Content (Left Aligned) -->
       <div class="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-24 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
-        <div class="max-w-[590px] space-y-7 fade-in-up">
+        <div class="max-w-[600px] space-y-7 fade-in-up">
 
           <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-[#CBE6E3] text-[11px] font-mono font-semibold tracking-wider text-[#1D5E5A] shadow-xs">
             <span class="w-2 h-2 rounded-full bg-[#318F89]"></span>
-            <span>PHARMACOGENOMICS RESEARCH PLATFORM · CPIC / PHARMGKB</span>
+            <span data-i18n="home.badge">PHARMACOGENOMICS RESEARCH PLATFORM · CPIC / PHARMGKB</span>
           </div>
 
-          <h1 class="font-heading text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-[-0.028em] leading-[1.09]">
-            <span class="block text-[#20364D]">Decoding Genetics.</span>
-            <span class="block text-[#318F89] mt-1">Personalizing Medicine.</span>
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.028em] leading-[1.1]">
+            <span class="block text-[#20364D]" data-i18n="home.hero.line1">Decoding Genetics.</span>
+            <span class="block text-[#318F89] mt-1" data-i18n="home.hero.line2">Personalizing Medicine.</span>
           </h1>
 
-          <p class="text-[15.5px] sm:text-[17px] text-[#4A6278] leading-[1.72] max-w-[540px]">
+          <p data-i18n="home.hero.desc" class="text-[15.5px] sm:text-[17px] text-[#4A6278] leading-[1.72] max-w-[540px]">
             Explore the connection between genetic variations, drug response, and personalized pharmacotherapy through an integrated pharmacogenomics database.
           </p>
 
           <!-- Two Modern Rounded Pill Buttons -->
           <div class="flex flex-wrap items-center gap-3.5 pt-2">
             <a href="database.html" class="btn-primary px-7 py-3.5 text-sm">
-              <span>Explore Database</span>
+              <span data-i18n="home.hero.ctaPrimary">Explore Database</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
             </a>
             <a href="#explore-pharmacogenomics" class="btn-secondary px-7 py-3.5 text-sm">
-              <span>Discover Pharmacogenomics</span>
+              <span data-i18n="home.hero.ctaSecondary">Discover Pharmacogenomics</span>
             </a>
           </div>
 
           <!-- Subtle Scientific Metrics Footnote -->
-          <div class="flex flex-wrap items-center gap-x-7 gap-y-2 pt-3 text-xs font-mono text-[#5E7387]">
-            <span class="inline-flex items-center gap-2"><strong class="text-[#20364D] font-bold">20</strong> Curated Monographs</span>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs font-mono text-[#5E7387]">
+            <span class="inline-flex items-center gap-1.5"><strong class="text-[#20364D] font-bold">20</strong> <span data-i18n="home.hero.metric1">Curated Monographs</span></span>
             <span class="text-[#C7DCDB]">·</span>
-            <span class="inline-flex items-center gap-2"><strong class="text-[#318F89] font-bold">3D</strong> Molecular Structures</span>
+            <span class="inline-flex items-center gap-1.5"><strong class="text-[#318F89] font-bold">3D</strong> <span data-i18n="home.hero.metric2">Molecular Structures</span></span>
             <span class="text-[#C7DCDB]">·</span>
-            <span class="inline-flex items-center gap-2"><strong class="text-[#20364D] font-bold">Live</strong> PubChem / CPIC APIs</span>
+            <span class="inline-flex items-center gap-1.5"><strong class="text-[#20364D] font-bold">Live</strong> <span data-i18n="home.hero.metric3">PubChem / CPIC APIs</span></span>
           </div>
         </div>
       </div>
@@ -104,11 +108,11 @@
 
           <!-- Left Column: Section Heading & Intro -->
           <div class="lg:col-span-4 space-y-2.5 lg:pr-6 lg:border-r lg:border-[#DFECEB]">
-            <div class="text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#318F89]">Mechanism Overview</div>
-            <h2 class="font-heading text-2xl sm:text-[26px] font-extrabold text-[#20364D] tracking-tight leading-snug">
+            <div data-i18n="home.pgx.eyebrow" class="text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#318F89]">Mechanism Overview</div>
+            <h2 data-i18n="home.pgx.title" class="font-heading text-2xl sm:text-[26px] font-extrabold text-[#20364D] tracking-tight leading-snug">
               Explore Pharmacogenomics
             </h2>
-            <p class="text-[13.5px] sm:text-sm text-[#5E7387] leading-relaxed">
+            <p data-i18n="home.pgx.desc" class="text-[13.5px] sm:text-sm text-[#5E7387] leading-relaxed">
               Understand how genes influence drug metabolism, efficacy, and adverse drug reactions.
             </p>
           </div>
@@ -120,7 +124,6 @@
               <!-- Stage 1: GENETIC VARIATIONS (DNA Icon) -->
               <div class="md:col-span-3 flex flex-col items-start md:items-center md:text-center gap-2.5 p-3 rounded-2xl hover:bg-[#F3FAFA] transition">
                 <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#E6F6F5] to-[#D4EFEC] border border-[#BDE3DF] text-[#318F89] flex items-center justify-center shadow-xs">
-                  <!-- Illustrative DNA Double Helix Icon -->
                   <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M9 4 C9 11, 23 11, 23 16 C23 21, 9 21, 9 28"/>
                     <path d="M23 4 C23 11, 9 11, 9 16 C9 21, 23 21, 23 28" stroke="#20364D"/>
@@ -131,8 +134,8 @@
                   </svg>
                 </div>
                 <div class="space-y-1">
-                  <h3 class="font-heading text-xs font-extrabold tracking-[0.08em] uppercase text-[#20364D]">Genetic Variations</h3>
-                  <p class="text-[12px] text-[#5E7387] leading-snug">
+                  <h3 data-i18n="home.pgx.step1.title" class="font-heading text-xs font-extrabold tracking-[0.08em] uppercase text-[#20364D]">Genetic Variations</h3>
+                  <p data-i18n="home.pgx.step1.desc" class="text-[12px] text-[#5E7387] leading-snug">
                     SNPs, alleles &amp; rsID variants altering enzyme or target expression.
                   </p>
                 </div>
@@ -147,7 +150,6 @@
               <!-- Stage 2: DRUG METABOLISM (Liver Icon) -->
               <div class="md:col-span-3 flex flex-col items-start md:items-center md:text-center gap-2.5 p-3 rounded-2xl hover:bg-[#F3FAFA] transition">
                 <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#EAF4FA] to-[#D8ECF7] border border-[#C6E1F2] text-[#2B6E94] flex items-center justify-center shadow-xs">
-                  <!-- Illustrative Anatomical Liver Icon -->
                   <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 17.5 C5 10.5, 11 7, 19.5 7 C24.5 7, 27.5 9.2, 27.5 13 C27.5 16.4, 24.5 18.6, 20.5 19.2 C18 19.6, 16.4 20.5, 14.5 22.8 C12.4 25.2, 8.8 25.5, 6.8 23.5 C5.4 22.1, 5 19.8, 5 17.5 Z" fill="#E8F6F5"/>
                     <path d="M17.5 7.4 C16.6 11.2, 15.8 14.2, 14.8 17.2" stroke="#318F89"/>
@@ -155,8 +157,8 @@
                   </svg>
                 </div>
                 <div class="space-y-1">
-                  <h3 class="font-heading text-xs font-extrabold tracking-[0.08em] uppercase text-[#20364D]">Drug Metabolism</h3>
-                  <p class="text-[12px] text-[#5E7387] leading-snug">
+                  <h3 data-i18n="home.pgx.step2.title" class="font-heading text-xs font-extrabold tracking-[0.08em] uppercase text-[#20364D]">Drug Metabolism</h3>
+                  <p data-i18n="home.pgx.step2.desc" class="text-[12px] text-[#5E7387] leading-snug">
                     Hepatic CYP450 &amp; Phase II pathways governing drug activation &amp; clearance.
                   </p>
                 </div>
@@ -171,15 +173,14 @@
               <!-- Stage 3: CLINICAL RESPONSE (Medical Cross Icon) -->
               <div class="md:col-span-3 flex flex-col items-start md:items-center md:text-center gap-2.5 p-3 rounded-2xl hover:bg-[#F3FAFA] transition">
                 <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#E6F6F5] to-[#D4EFEC] border border-[#BDE3DF] text-[#318F89] flex items-center justify-center shadow-xs">
-                  <!-- Illustrative Medical Cross Icon -->
                   <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="5" y="5" width="22" height="22" rx="6" fill="#FFFFFF"/>
                     <path d="M16 10.5 V21.5 M10.5 16 H21.5" stroke="#318F89" stroke-width="3"/>
                   </svg>
                 </div>
                 <div class="space-y-1">
-                  <h3 class="font-heading text-xs font-extrabold tracking-[0.08em] uppercase text-[#20364D]">Clinical Response</h3>
-                  <p class="text-[12px] text-[#5E7387] leading-snug">
+                  <h3 data-i18n="home.pgx.step3.title" class="font-heading text-xs font-extrabold tracking-[0.08em] uppercase text-[#20364D]">Clinical Response</h3>
+                  <p data-i18n="home.pgx.step3.desc" class="text-[12px] text-[#5E7387] leading-snug">
                     Personalized efficacy, ADR prevention &amp; CPIC-guided dosing.
                   </p>
                 </div>
@@ -202,15 +203,15 @@
         <div class="lg:col-span-8 flex flex-col justify-between gap-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div class="space-y-1">
-              <h2 class="font-heading text-2xl sm:text-[28px] font-extrabold text-[#20364D] tracking-tight">
+              <h2 data-i18n="home.db.title" class="font-heading text-2xl sm:text-[28px] font-extrabold text-[#20364D] tracking-tight">
                 Explore the Database
               </h2>
-              <p class="text-sm text-[#5E7387]">
+              <p data-i18n="home.db.subtitle" class="text-sm text-[#5E7387]">
                 Browse key gene-drug-condition interactions.
               </p>
             </div>
             <a href="database.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#318F89] hover:text-[#1D5E5A] transition shrink-0">
-              <span>View all 20 monographs</span>
+              <span data-i18n="home.db.viewAll">View all 20 monographs</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
             </a>
           </div>
@@ -221,14 +222,13 @@
             <!-- Card 1: CYP2C19 — Clopidogrel Resistance -->
             <a href="database.html?id=clopidogrel-resistance" class="sci-card sci-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-4 group relative overflow-hidden">
               <div class="space-y-2.5">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E8F6F5] border border-[#C7E6E3] text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D5E5A]">Gene</span>
+                <span data-i18n="home.db.cardTag" class="inline-block px-2.5 py-0.5 rounded-full bg-[#E8F6F5] border border-[#C7E6E3] text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D5E5A]">Gene</span>
                 <div>
                   <h3 class="font-heading text-xl font-extrabold text-[#20364D] group-hover:text-[#318F89] transition">CYP2C19</h3>
-                  <p class="text-[13px] font-medium text-[#5E7387] mt-0.5">Clopidogrel Resistance</p>
+                  <p data-i18n="home.db.card1.sub" class="text-[13px] font-medium text-[#5E7387] mt-0.5">Clopidogrel Resistance</p>
                 </div>
               </div>
 
-              <!-- 3D Glossy Molecular Visual Preview -->
               <div class="h-28 flex items-center justify-center my-1">
                 <svg class="w-28 h-28 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <defs>
@@ -273,14 +273,13 @@
             <!-- Card 2: SLCO1B1 — Statin Myopathy -->
             <a href="database.html?id=simvastatin-myopathy" class="sci-card sci-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-4 group relative overflow-hidden">
               <div class="space-y-2.5">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#EAF4FA] border border-[#CFE3F2] text-[10px] font-mono font-bold uppercase tracking-wider text-[#20364D]">Gene</span>
+                <span data-i18n="home.db.cardTag" class="inline-block px-2.5 py-0.5 rounded-full bg-[#EAF4FA] border border-[#CFE3F2] text-[10px] font-mono font-bold uppercase tracking-wider text-[#20364D]">Gene</span>
                 <div>
                   <h3 class="font-heading text-xl font-extrabold text-[#20364D] group-hover:text-[#318F89] transition">SLCO1B1</h3>
-                  <p class="text-[13px] font-medium text-[#5E7387] mt-0.5">Statin Myopathy</p>
+                  <p data-i18n="home.db.card2.sub" class="text-[13px] font-medium text-[#5E7387] mt-0.5">Statin Myopathy</p>
                 </div>
               </div>
 
-              <!-- 3D Glossy Protein / Transporter Ribbon Visual Preview -->
               <div class="h-28 flex items-center justify-center my-1">
                 <svg class="w-28 h-28 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <defs>
@@ -312,14 +311,13 @@
             <!-- Card 3: TPMT — Thiopurine Toxicity -->
             <a href="database.html?id=all-mercaptopurine" class="sci-card sci-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-4 group relative overflow-hidden">
               <div class="space-y-2.5">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E8F6F5] border border-[#C7E6E3] text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D5E5A]">Gene</span>
+                <span data-i18n="home.db.cardTag" class="inline-block px-2.5 py-0.5 rounded-full bg-[#E8F6F5] border border-[#C7E6E3] text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D5E5A]">Gene</span>
                 <div>
                   <h3 class="font-heading text-xl font-extrabold text-[#20364D] group-hover:text-[#318F89] transition">TPMT</h3>
-                  <p class="text-[13px] font-medium text-[#5E7387] mt-0.5">Thiopurine Toxicity</p>
+                  <p data-i18n="home.db.card3.sub" class="text-[13px] font-medium text-[#5E7387] mt-0.5">Thiopurine Toxicity</p>
                 </div>
               </div>
 
-              <!-- 3D Glossy Aromatic Ring Molecular Preview -->
               <div class="h-28 flex items-center justify-center my-1">
                 <svg class="w-28 h-28 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <polygon points="56,30 78,43 78,69 56,82 34,69 34,43" stroke="#B6D3D8" stroke-width="4.5" stroke-linejoin="round"/>
@@ -351,18 +349,18 @@
         <div class="lg:col-span-4 flex">
           <div class="sci-mint-panel p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden w-full min-h-[340px]">
             <div class="relative z-10 space-y-4 max-w-[300px]">
-              <span class="inline-block px-3 py-1 rounded-full bg-white/75 border border-[#C2E5DD] text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#1D5E5A]">
+              <span data-i18n="home.why.eyebrow" class="inline-block px-3 py-1 rounded-full bg-white/75 border border-[#C2E5DD] text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#1D5E5A]">
                 Integrated Science
               </span>
-              <h2 class="font-heading text-2xl sm:text-[28px] font-extrabold text-[#20364D] tracking-tight leading-tight">
+              <h2 data-i18n="home.why.title" class="font-heading text-2xl sm:text-[28px] font-extrabold text-[#20364D] tracking-tight leading-tight">
                 Why GenePharm?
               </h2>
-              <p class="text-[14px] text-[#334B61] leading-[1.72]">
+              <p data-i18n="home.why.desc" class="text-[14px] text-[#334B61] leading-[1.72]">
                 An integrated platform combining pharmacology, pharmacokinetics, medicinal chemistry, pharmacogenomics, and clinical pharmacy.
               </p>
               <div class="pt-2">
                 <a href="about.html" class="btn-primary px-6 py-2.5 text-xs">
-                  <span>Learn More</span>
+                  <span data-i18n="home.why.cta">Learn More</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                 </a>
               </div>
@@ -388,7 +386,6 @@
                     <stop offset="100%" stop-color="#5C68B2"/>
                   </radialGradient>
                 </defs>
-                <!-- Bonds -->
                 <line x1="78" y1="112" x2="116" y2="88" stroke="#8FBEB9" stroke-width="6" stroke-linecap="round"/>
                 <line x1="116" y1="88" x2="152" y2="114" stroke="#8FBEB9" stroke-width="6" stroke-linecap="round"/>
                 <line x1="116" y1="88" x2="122" y2="46" stroke="#8FBEB9" stroke-width="5.5" stroke-linecap="round"/>
@@ -396,7 +393,6 @@
                 <line x1="152" y1="114" x2="136" y2="158" stroke="#8FBEB9" stroke-width="5.5" stroke-linecap="round"/>
                 <line x1="88" y1="156" x2="136" y2="158" stroke="#8FBEB9" stroke-width="5.5" stroke-linecap="round"/>
                 <line x1="78" y1="112" x2="42" y2="96" stroke="#8FBEB9" stroke-width="5" stroke-linecap="round"/>
-                <!-- 3D Glossy Atoms -->
                 <circle cx="116" cy="88" r="20" fill="url(#wm-teal)"/>
                 <circle cx="78" cy="112" r="16" fill="url(#wm-blue)"/>
                 <circle cx="152" cy="114" r="17" fill="url(#wm-lav)"/>
@@ -419,11 +415,11 @@
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-14">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
           <div>
-            <div class="text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#318F89] mb-1">Platform Modules</div>
-            <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-[#20364D] tracking-tight">Explore GenePharm Suite</h2>
+            <div data-i18n="home.suite.eyebrow" class="text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#318F89] mb-1">Platform Modules</div>
+            <h2 data-i18n="home.suite.title" class="font-heading text-xl sm:text-2xl font-extrabold text-[#20364D] tracking-tight">Explore GenePharm Suite</h2>
           </div>
-          <p class="text-xs sm:text-[13px] text-[#5E7387] max-w-md">
-            Akses penuh ke basis data monograf, simulator pasien virtual, kuis &amp; studi kasus klinis, serta integrasi API ilmiah.
+          <p data-i18n="home.suite.desc" class="text-xs sm:text-[13px] text-[#5E7387] max-w-md">
+            Full access to curated gene-drug monographs, virtual patient simulator, clinical quiz &amp; case studies, and live scientific API integrations.
           </p>
         </div>
 
@@ -431,49 +427,49 @@
           <a href="database.html" class="sci-card sci-card-interactive p-5 flex flex-col justify-between gap-4 group">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#C7E6E3]">01 · Database</span>
+                <span data-i18n="home.suite.m1.tag" class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#C7E6E3]">01 · Database</span>
                 <svg class="w-4 h-4 text-[#318F89]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
               </div>
-              <h3 class="font-heading text-[15px] font-bold text-[#20364D] group-hover:text-[#318F89] transition">Gene &amp; Drug Database</h3>
-              <p class="text-xs text-[#5E7387] leading-relaxed">20 curated gene-drug monographs, ADME profiles, interactive 3D molecules, and live PubChem/CPIC/Open Targets APIs.</p>
+              <h3 data-i18n="home.suite.m1.title" class="font-heading text-[15px] font-bold text-[#20364D] group-hover:text-[#318F89] transition">Gene &amp; Drug Database</h3>
+              <p data-i18n="home.suite.m1.desc" class="text-xs text-[#5E7387] leading-relaxed">20 curated gene-drug monographs, ADME profiles, interactive 3D molecules, and live PubChem/CPIC/Open Targets APIs.</p>
             </div>
-            <span class="text-xs font-semibold text-[#318F89]">Explore Database &rarr;</span>
+            <span data-i18n="home.suite.m1.cta" class="text-xs font-semibold text-[#318F89]">Explore Database →</span>
           </a>
 
           <a href="simulator.html" class="sci-card sci-card-interactive p-5 flex flex-col justify-between gap-4 group">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EAF4FA] text-[#20364D] border border-[#CFE3F2]">02 · Simulator</span>
+                <span data-i18n="home.suite.m2.tag" class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EAF4FA] text-[#20364D] border border-[#CFE3F2]">02 · Simulator</span>
                 <svg class="w-4 h-4 text-[#20364D]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
               </div>
-              <h3 class="font-heading text-[15px] font-bold text-[#20364D] group-hover:text-[#318F89] transition">Virtual Patient Simulator</h3>
-              <p class="text-xs text-[#5E7387] leading-relaxed">Simulate genotype-to-phenotype pathways, 2D biological flow, and side-by-side patient comparisons.</p>
+              <h3 data-i18n="home.suite.m2.title" class="font-heading text-[15px] font-bold text-[#20364D] group-hover:text-[#318F89] transition">Virtual Patient Simulator</h3>
+              <p data-i18n="home.suite.m2.desc" class="text-xs text-[#5E7387] leading-relaxed">Simulate genotype-to-phenotype pathways, 2D biological flow, and side-by-side patient comparisons.</p>
             </div>
-            <span class="text-xs font-semibold text-[#20364D] group-hover:text-[#318F89] transition">Launch Simulator &rarr;</span>
+            <span data-i18n="home.suite.m2.cta" class="text-xs font-semibold text-[#20364D] group-hover:text-[#318F89] transition">Launch Simulator →</span>
           </a>
 
           <a href="knowledge.html" class="sci-card sci-card-interactive p-5 flex flex-col justify-between gap-4 group">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EAF4FA] text-[#20364D] border border-[#CFE3F2]">03 · Resources</span>
+                <span data-i18n="home.suite.m3.tag" class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EAF4FA] text-[#20364D] border border-[#CFE3F2]">03 · Resources</span>
                 <svg class="w-4 h-4 text-[#20364D]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
               </div>
-              <h3 class="font-heading text-[15px] font-bold text-[#20364D] group-hover:text-[#318F89] transition">Knowledge Center &amp; Quiz</h3>
-              <p class="text-xs text-[#5E7387] leading-relaxed">Core pharmacogenomic concepts, 24 interactive clinical quiz questions, and 10 fictional clinical cases.</p>
+              <h3 data-i18n="home.suite.m3.title" class="font-heading text-[15px] font-bold text-[#20364D] group-hover:text-[#318F89] transition">Knowledge Center &amp; Quiz</h3>
+              <p data-i18n="home.suite.m3.desc" class="text-xs text-[#5E7387] leading-relaxed">Core pharmacogenomic concepts, 24 interactive clinical quiz questions, and 10 fictional clinical cases.</p>
             </div>
-            <span class="text-xs font-semibold text-[#20364D] group-hover:text-[#318F89] transition">Open Resources &rarr;</span>
+            <span data-i18n="home.suite.m3.cta" class="text-xs font-semibold text-[#20364D] group-hover:text-[#318F89] transition">Open Resources →</span>
           </a>
 
           <a href="about.html" class="sci-card sci-card-interactive p-5 flex flex-col justify-between gap-4 group">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EAF4FA] text-[#20364D] border border-[#CFE3F2]">04 · Sources</span>
+                <span data-i18n="home.suite.m4.tag" class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EAF4FA] text-[#20364D] border border-[#CFE3F2]">04 · Sources</span>
                 <svg class="w-4 h-4 text-[#20364D]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               </div>
-              <h3 class="font-heading text-[15px] font-bold text-[#20364D] group-hover:text-[#318F89] transition">About &amp; Scientific Sources</h3>
-              <p class="text-xs text-[#5E7387] leading-relaxed">Platform objectives, hybrid 3-layer API connectivity check, and consolidated traceable PMIDs/DOIs.</p>
+              <h3 data-i18n="home.suite.m4.title" class="font-heading text-[15px] font-bold text-[#20364D] group-hover:text-[#318F89] transition">About &amp; Scientific Sources</h3>
+              <p data-i18n="home.suite.m4.desc" class="text-xs text-[#5E7387] leading-relaxed">Platform objectives, hybrid 3-layer API connectivity check, and consolidated traceable PMIDs/DOIs.</p>
             </div>
-            <span class="text-xs font-semibold text-[#20364D] group-hover:text-[#318F89] transition">About GenePharm &rarr;</span>
+            <span data-i18n="home.suite.m4.cta" class="text-xs font-semibold text-[#20364D] group-hover:text-[#318F89] transition">About GenePharm →</span>
           </a>
         </div>
       </div>
