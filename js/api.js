@@ -5,11 +5,11 @@
 //   2. Open Targets GraphQL API (https://api.platform.opentargets.org/api/v4/graphql)
 //   3. CPIC REST API (https://api.cpicpgx.org/v1/)
 // Note on ClinPGx API: api.clinpgx.org does not expose browser CORS headers
-// (Access-Control-Allow-Origin), so browser requests are not attempted;
+// (Access-Control-Allow-Origin), so direct browser requests are not attempted;
 // curated ClinPGx links & Open Targets PharmGKB/ClinPGx annotations are used.
 // ============================================================================
 
-const API_CACHE_KEY = 'genepharm_api_cache_v1';
+const API_CACHE_KEY = 'genepharm_api_cache_v2';
 const API_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 jam
 const API_TIMEOUT_MS = 9000;
 
@@ -53,8 +53,7 @@ function writeApiCache(cacheKey, payload) {
     const raw = localStorage.getItem(API_CACHE_KEY);
     const store = raw ? JSON.parse(raw) : {};
     const keys = Object.keys(store);
-    if (keys.length > 60) {
-      // Evict oldest entry to keep localStorage lean
+    if (keys.length > 80) {
       let oldestKey = keys[0];
       for (const k of keys) {
         if (store[k].timestamp < store[oldestKey].timestamp) oldestKey = k;
@@ -75,6 +74,7 @@ function writeApiCache(cacheKey, payload) {
 function clearApiCache() {
   try {
     localStorage.removeItem(API_CACHE_KEY);
+    localStorage.removeItem('genepharm_api_cache_v1');
     return true;
   } catch (e) {
     return false;
@@ -94,14 +94,37 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = API_TIMEOUT_MS) {
 
 function normalizeDrugSearchTerm(rawDrugName) {
   if (!rawDrugName) return '';
-  // Remove brand names in parentheses and common salt suffixes to resolve active moiety
   let clean = rawDrugName.split('(')[0].split('/')[0].trim();
-  const saltPattern = /\b(hydrochloride|hcl|sodium|potassium|besylate|tartrate|succinate|fumarate|mesylate|maleate|sulfate|phosphate|citrate|acetate|bromide|calcium|disoproxil|alafenamide)\b/gi;
+  const saltPattern = /\b(hydrochloride|hcl|sodium|potassium|besylate|bisulfate|tartrate|succinate|fumarate|mesylate|maleate|sulfate|phosphate|citrate|acetate|bromide|calcium|disoproxil|alafenamide|hydrate|monohydrate|trihydrate)\b/gi;
   clean = clean.replace(saltPattern, '').replace(/\s+/g, ' ').trim();
-  // Normalize common 5-FU naming
   if (/^5-?fluorouracil$/i.test(clean) || /^5-?fu$/i.test(clean)) return 'fluorouracil';
   if (/^6-?mercaptopurine$/i.test(clean) || /^6-?mp$/i.test(clean)) return 'mercaptopurine';
   return clean;
+}
+
+function getDrugMatchAliases(diseaseOrDrug) {
+  const raw = typeof diseaseOrDrug === 'object' && diseaseOrDrug !== null
+    ? (diseaseOrDrug.genericDrugName || diseaseOrDrug.drugName || '')
+    : String(diseaseOrDrug || '');
+  const base = normalizeDrugSearchTerm(raw).toLowerCase();
+  const aliases = new Set();
+  if (base) aliases.add(base);
+  if (raw) {
+    const firstPart = raw.split('(')[0].split('/')[0].trim().toLowerCase();
+    if (firstPart) aliases.add(firstPart);
+  }
+  if (base === 'fluorouracil' || base === '5-fluorouracil') {
+    aliases.add('fluorouracil');
+    aliases.add('5-fluorouracil');
+  }
+  if (base === 'mercaptopurine' || base === '6-mercaptopurine') {
+    aliases.add('mercaptopurine');
+    aliases.add('6-mercaptopurine');
+  }
+  if (base === 'warfarin') {
+    aliases.add('warfarin');
+  }
+  return Array.from(aliases);
 }
 
 // ----------------------------------------------------------------------------
@@ -123,6 +146,9 @@ async function fetchPubChemCompound(diseaseOrDrug, forceRefresh = false) {
   }
 
   const activeName = normalizeDrugSearchTerm(rawDrug);
+  const rawClean = (rawDrug || '').split('(')[0].split('/')[0].trim();
+  const saltStripped = Boolean(rawClean && activeName && rawClean.toLowerCase() !== activeName.toLowerCase());
+
   if (!activeName && !cid) {
     return {
       status: 'error',
@@ -155,7 +181,7 @@ async function fetchPubChemCompound(diseaseOrDrug, forceRefresh = false) {
     };
   }
 
-  const propsList = 'Title,MolecularFormula,MolecularWeight,XLogP,HBondDonorCount,HBondAcceptorCount,ConnectivitySMILES,CanonicalSMILES';
+  const propsList = 'Title,MolecularFormula,MolecularWeight,XLogP,HBondDonorCount,HBondAcceptorCount,ConnectivitySMILES,SMILES';
   const endpoint = cid
     ? `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${encodeURIComponent(cid)}/property/${propsList}/JSON`
     : `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(activeName)}/property/${propsList}/JSON`;
@@ -167,7 +193,7 @@ async function fetchPubChemCompound(diseaseOrDrug, forceRefresh = false) {
         status: 'not_found',
         source: 'PubChem PUG REST API',
         provenanceLabel: 'Data Not Available',
-        message: `Senyawa "${activeName}" tidak ditemukan di PubChem Compound.`
+        message: `Senyawa aktif "${activeName}" tidak ditemukan di PubChem Compound.`
       };
     }
     if (!res.ok) {
@@ -188,12 +214,15 @@ async function fetchPubChemCompound(diseaseOrDrug, forceRefresh = false) {
       cid: props.CID,
       title: props.Title || activeName,
       queriedTerm: activeName,
+      originalInput: rawDrug,
+      saltStripped,
+      compoundFormNote: (isObject && diseaseOrDrug.params?.compoundFormNote) || (saltStripped ? `Bentuk molekul aktif (${activeName}) dipisahkan dari bentuk garamnya.` : 'Entitas senyawa aktif tunggal (non-garam/parent).'),
       formula: props.MolecularFormula || 'Data Not Available',
       mw: props.MolecularWeight ? `${props.MolecularWeight} g/mol` : 'Data Not Available',
       xlogp: props.XLogP !== undefined && props.XLogP !== null ? String(props.XLogP) : 'Data Not Available',
       hbd: props.HBondDonorCount !== undefined ? props.HBondDonorCount : 'Data Not Available',
       hba: props.HBondAcceptorCount !== undefined ? props.HBondAcceptorCount : 'Data Not Available',
-      smiles: props.ConnectivitySMILES || props.CanonicalSMILES || 'Data Not Available',
+      smiles: props.SMILES || props.ConnectivitySMILES || 'Data Not Available',
       recordUrl: `https://pubchem.ncbi.nlm.nih.gov/compound/${props.CID}`,
       image2dUrl: `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${props.CID}/PNG?record_type=2d&image_size=320x220`
     };
@@ -237,13 +266,33 @@ async function runOpenTargetsGraphQL(query, variables = {}) {
   return json.data;
 }
 
+function evidenceLevelRank(level) {
+  const map = { '1A': 1, '1B': 2, '2A': 3, '2B': 4, '3': 5, '4': 6 };
+  return map[String(level || '').toUpperCase()] || 99;
+}
+
+function matchesSelectedDrugInOT(pgxRow, aliases) {
+  if (!aliases || aliases.length === 0) return false;
+  const drugs = pgxRow?.drugs || [];
+  return drugs.some(d => {
+    const candidates = [d.drug?.name, d.drugFromSource]
+      .filter(Boolean)
+      .map(s => normalizeDrugSearchTerm(s).toLowerCase());
+    return candidates.some(cand =>
+      aliases.some(alias => cand === alias || cand.includes(alias) || alias.includes(cand))
+    );
+  });
+}
+
 async function fetchOpenTargetsInsights(disease, forceRefresh = false) {
   if (!disease) {
     return { status: 'error', provenanceLabel: 'Data Not Available', message: 'Entri klinis kosong.' };
   }
 
   const primarySymbol = (disease.officialGeneSymbol || disease.geneSymbol || '').split('/')[0].split('(')[0].trim();
-  const cacheKey = `ot_${disease.id}_${disease.efoId || 'search'}_${disease.ensemblId || primarySymbol}`;
+  const drugAliases = getDrugMatchAliases(disease);
+  const cacheKey = `ot_v2_${disease.id}_${disease.efoId || 'search'}_${disease.ensemblId || primarySymbol}`;
+
   if (!forceRefresh) {
     const cached = readApiCache(cacheKey);
     if (cached) {
@@ -270,7 +319,6 @@ async function fetchOpenTargetsInsights(disease, forceRefresh = false) {
     let efoId = disease.efoId || null;
     let ensemblId = disease.ensemblId || null;
 
-    // Resolve IDs dynamically if user-added record doesn't specify them
     if (!efoId || !ensemblId) {
       const searchQ = `
         query ResolveIds($dQuery: String!, $tQuery: String!) {
@@ -355,7 +403,24 @@ async function fetchOpenTargetsInsights(disease, forceRefresh = false) {
       hasTarget: Boolean(ensemblId)
     });
 
+    const allPgx = (otData?.target?.pharmacogenomics || []).slice().sort(
+      (a, b) => evidenceLevelRank(a.evidenceLevel) - evidenceLevelRank(b.evidenceLevel)
+    );
+
+    const mapPgx = (p) => ({
+      evidenceLevel: p.evidenceLevel || 'N/A',
+      haplotypeId: p.haplotypeId || p.variantRsId || 'N/A',
+      category: p.pgxCategory || 'N/A',
+      phenotype: p.phenotypeText || 'N/A',
+      annotation: p.genotypeAnnotationText || '',
+      drugs: Array.from(new Set((p.drugs || []).map(d => d.drug?.name || d.drugFromSource).filter(Boolean)))
+    });
+
+    const selectedMatches = allPgx.filter(p => matchesSelectedDrugInOT(p, drugAliases)).map(mapPgx);
+    const otherMatchesRaw = allPgx.filter(p => !matchesSelectedDrugInOT(p, drugAliases)).map(mapPgx);
+
     const formatted = {
+      selectedDrugDisplay: disease.genericDrugName || normalizeDrugSearchTerm(disease.drugName) || disease.drugName,
       disease: otData?.disease ? {
         id: otData.disease.id,
         name: otData.disease.name,
@@ -382,14 +447,11 @@ async function fetchOpenTargetsInsights(disease, forceRefresh = false) {
         url: `https://platform.opentargets.org/target/${otData.target.id}`,
         chromosome: otData.target.genomicLocation?.chromosome || 'N/A',
         functionSummary: otData.target.functionDescriptions?.[0] || 'Data Not Available',
-        pgxAnnotations: (otData.target.pharmacogenomics || []).slice(0, 6).map(p => ({
-          evidenceLevel: p.evidenceLevel || 'N/A',
-          haplotypeId: p.haplotypeId || p.variantRsId || 'N/A',
-          category: p.pgxCategory || 'N/A',
-          phenotype: p.phenotypeText || 'N/A',
-          annotation: p.genotypeAnnotationText || '',
-          drugs: (p.drugs || []).map(d => d.drug?.name || d.drugFromSource).filter(Boolean)
-        }))
+        totalPgxCount: allPgx.length,
+        selectedDrugPgxCount: selectedMatches.length,
+        selectedDrugPgx: selectedMatches.slice(0, 8),
+        otherDrugsPgxCount: otherMatchesRaw.length,
+        otherDrugsPgx: otherMatchesRaw.slice(0, 12)
       } : null
     };
 
@@ -431,7 +493,10 @@ async function fetchCPICLiveGuideline(disease, forceRefresh = false) {
   }
 
   const gid = disease.cpicGuidelineId;
-  const cacheKey = `cpic_guideline_${gid}`;
+  const drugAliases = getDrugMatchAliases(disease);
+  const selectedDrugDisplay = disease.genericDrugName || normalizeDrugSearchTerm(disease.drugName) || disease.drugName;
+  const cacheKey = `cpic_v2_gid_${gid}_${(drugAliases[0] || 'all')}`;
+
   if (!forceRefresh) {
     const cached = readApiCache(cacheKey);
     if (cached) {
@@ -455,10 +520,10 @@ async function fetchCPICLiveGuideline(disease, forceRefresh = false) {
   }
 
   try {
-    const [gRes, rRes, pRes] = await Promise.all([
+    const [gRes, dRes, pRes] = await Promise.all([
       fetchWithTimeout(`https://api.cpicpgx.org/v1/guideline?id=eq.${gid}&select=id,name,url,genes,clinpgxid,version`),
-      fetchWithTimeout(`https://api.cpicpgx.org/v1/recommendation?guidelineid=eq.${gid}&select=id,drugid,implications,drugrecommendation,classification,phenotypes,activityscore&limit=10`),
-      fetchWithTimeout(`https://api.cpicpgx.org/v1/publication?guidelineid=eq.${gid}&select=pmid,doi,title,year,journal&order=year.desc`)
+      fetchWithTimeout(`https://api.cpicpgx.org/v1/drug?guidelineid=eq.${gid}&select=drugid,name`),
+      fetchWithTimeout(`https://api.cpicpgx.org/v1/publication?guidelineid=eq.${gid}&select=pmid,doi,title,year,journal&order=year.desc,pmid.desc`)
     ]);
 
     if (!gRes.ok) throw new Error(`HTTP ${gRes.status}`);
@@ -473,8 +538,37 @@ async function fetchCPICLiveGuideline(disease, forceRefresh = false) {
       };
     }
 
+    const guidelineDrugs = dRes.ok ? await dRes.json() : [];
+    const matchedDrug = (guidelineDrugs || []).find(gd => {
+      const dn = normalizeDrugSearchTerm(gd.name).toLowerCase();
+      return drugAliases.some(a => dn === a || dn.includes(a) || a.includes(dn));
+    });
+
+    const recUrl = matchedDrug
+      ? `https://api.cpicpgx.org/v1/recommendation?guidelineid=eq.${gid}&drugid=eq.${encodeURIComponent(matchedDrug.drugid)}&select=id,drugid,implications,drugrecommendation,classification,phenotypes,activityscore&limit=20`
+      : `https://api.cpicpgx.org/v1/recommendation?guidelineid=eq.${gid}&select=id,drugid,implications,drugrecommendation,classification,phenotypes,activityscore&limit=12`;
+
+    const rRes = await fetchWithTimeout(recUrl);
     const recommendations = rRes.ok ? await rRes.json() : [];
-    const publications = pRes.ok ? await pRes.json() : [];
+    const publicationsRaw = pRes.ok ? await pRes.json() : [];
+
+    // Deduplicate and sort descending by year then numeric PMID
+    const seenPmids = new Set();
+    const sortedPublications = (publicationsRaw || [])
+      .filter(pub => {
+        const key = String(pub.pmid || pub.title || Math.random());
+        if (seenPmids.has(key)) return false;
+        seenPmids.add(key);
+        return true;
+      })
+      .sort((a, b) => {
+        const yDiff = (Number(b.year) || 0) - (Number(a.year) || 0);
+        if (yDiff !== 0) return yDiff;
+        return (Number(b.pmid) || 0) - (Number(a.pmid) || 0);
+      });
+
+    const latestPublication = sortedPublications[0] || null;
+    const previousPublications = sortedPublications.slice(1);
 
     const payload = {
       id: guideline.id,
@@ -483,14 +577,18 @@ async function fetchCPICLiveGuideline(disease, forceRefresh = false) {
       clinpgxId: guideline.clinpgxid,
       genes: guideline.genes || [],
       version: guideline.version,
-      recommendations: (recommendations || []).slice(0, 6).map(r => ({
+      selectedDrug: matchedDrug?.name || selectedDrugDisplay,
+      drugFiltered: Boolean(matchedDrug),
+      latestPublication,
+      previousPublications,
+      recommendations: (recommendations || []).slice(0, 12).map(r => ({
+        drugId: r.drugid || '',
         classification: r.classification || 'N/A',
         phenotypes: r.phenotypes || {},
         activityScore: r.activityscore || {},
         implications: r.implications || {},
         recommendation: r.drugrecommendation || ''
-      })),
-      publications: (publications || []).slice(0, 4)
+      }))
     };
 
     writeApiCache(cacheKey, payload);
@@ -506,7 +604,9 @@ async function fetchCPICLiveGuideline(disease, forceRefresh = false) {
       status: 'error',
       source: 'CPIC REST API (api.cpicpgx.org)',
       provenanceLabel: 'External Database Temporarily Unavailable',
-      message: `Gagal memuat data CPIC API (${err.message}). Menampilkan data kurasi lokal.`
+      message: err.name === 'AbortError'
+        ? 'Permintaan CPIC API melewati batas waktu (timeout). Menggunakan data lokal.'
+        : `Gagal memuat data CPIC API (${err.message}). Menampilkan data kurasi lokal.`
     };
   }
 }

@@ -562,6 +562,9 @@ function selectDisease(id) {
   }
 
   if (disease.cpicRecs && disease.cpicRecs.length > 0) {
+    cpicGrid.className = disease.cpicRecs.length === 4 || disease.cpicRecs.length === 2
+      ? 'grid grid-cols-1 md:grid-cols-2 gap-3'
+      : 'grid grid-cols-1 md:grid-cols-3 gap-3';
     cpicGrid.innerHTML = disease.cpicRecs.map(rec => `
       <div class="bg-[#070b14]/80 p-3.5 rounded-xl border ${rec.badgeColor || 'border-slate-700 text-slate-300'} flex flex-col justify-between">
         <div>
@@ -572,6 +575,7 @@ function selectDisease(id) {
       </div>
     `).join('');
   } else {
+    cpicGrid.className = 'grid grid-cols-1 gap-3';
     cpicGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400 p-3 bg-[#070b14]/80 rounded-xl border border-slate-800">Insufficient Clinical Evidence / Data Not Available</div>`;
   }
 
@@ -581,12 +585,33 @@ function selectDisease(id) {
   // Reset Live API Panel to on-demand state
   resetLiveApiPanels(disease);
 
-  // Simulator quick-link state
+  // Simulator quick-link & user-added delete button state
   const simJumpBtn = document.getElementById('dossier-open-sim-btn');
   if (simJumpBtn) {
     const hasSim = typeof SIMULATOR_MODELS !== 'undefined' && Boolean(SIMULATOR_MODELS[disease.id]);
     simJumpBtn.textContent = hasSim ? 'Buka di Simulator Pasien Virtual' : 'Cek Status di Simulator';
   }
+  const delUserBtn = document.getElementById('dossier-delete-user-btn');
+  if (delUserBtn) {
+    if (disease.isUserAdded) delUserBtn.classList.remove('hidden');
+    else delUserBtn.classList.add('hidden');
+  }
+}
+
+function deleteUserAddedDisease(id) {
+  const target = masterDiseases.find(d => d.id === id);
+  if (!target || !target.isUserAdded) return;
+  if (!confirm(`Hapus entri tambahan pengguna "${target.name}"?`)) return;
+
+  masterDiseases = masterDiseases.filter(d => d.id !== id);
+  saveDatabase();
+  activeDiseaseId = masterDiseases[0]?.id || 'clopidogrel-resistance';
+  renderDashboardStats();
+  renderCategoryFilters();
+  renderDiseaseList();
+  selectDisease(activeDiseaseId);
+  initSimulatorSection();
+  showToast("Entri tambahan pengguna berhasil dihapus.", "info");
 }
 
 function renderDiseaseReferences(disease) {
@@ -612,8 +637,8 @@ function renderDiseaseReferences(disease) {
         ${r.supports ? `<p class="text-[11px] text-slate-400">Mendukung: ${escapeHtml(r.supports)}</p>` : ''}
       </div>
       <div class="shrink-0 text-[10px] font-mono text-slate-400 space-y-0.5 sm:text-right">
-        ${r.pmid && r.pmid !== 'Not Applicable' ? `<div>PMID: <span class="text-slate-200">${escapeHtml(r.pmid)}</span></div>` : ''}
-        ${r.doi && r.doi !== 'Not Applicable' && r.doi !== 'Not Available' ? `<div>DOI: <span class="text-slate-200">${escapeHtml(r.doi)}</span></div>` : ''}
+        ${r.pmid && r.pmid !== 'Not Applicable' ? `<div>PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(r.pmid)}/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">${escapeHtml(r.pmid)} ↗</a></div>` : ''}
+        ${r.doi && r.doi !== 'Not Applicable' && r.doi !== 'Not Available' ? `<div>DOI: <a href="https://doi.org/${encodeURIComponent(r.doi).replace(/%2F/g, '/')}" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">${escapeHtml(r.doi)} ↗</a></div>` : ''}
       </div>
     </div>
   `).join('');
@@ -734,7 +759,15 @@ function renderQualitativeChart(qualData) {
 // ----------------------------------------------------------------------------
 // 6. ON-DEMAND HYBRID SCIENTIFIC API INTEGRATION
 // ----------------------------------------------------------------------------
+let activeApiSyncSeq = 0;
+
 function resetLiveApiPanels(disease) {
+  activeApiSyncSeq += 1;
+  const btn = document.getElementById('sync-live-api-btn');
+  if (btn) {
+    btn.disabled = false;
+    btn.textContent = 'Sinkronisasi API Live';
+  }
   const pubPanel = document.getElementById('live-pubchem-panel');
   const otPanel = document.getElementById('live-opentargets-panel');
   const cpicPanel = document.getElementById('live-cpic-panel');
@@ -747,7 +780,7 @@ function resetLiveApiPanels(disease) {
   }
   if (cpicPanel) {
     cpicPanel.innerHTML = disease.cpicGuidelineId
-      ? `<div class="text-xs text-slate-400">Klik <strong>"Sinkronisasi API Live"</strong> untuk memverifikasi pedoman & publikasi terkini dari CPIC REST API.</div>`
+      ? `<div class="text-xs text-slate-400">Klik <strong>"Sinkronisasi API Live"</strong> untuk memverifikasi pedoman, rekomendasi & publikasi terkini dari CPIC REST API.</div>`
       : `<div class="text-xs text-slate-400">Not Applicable — Pasangan ini menggunakan pedoman ${escapeHtml(disease.guidelineAuthority || 'Non-CPIC')}.</div>`;
   }
 }
@@ -755,6 +788,9 @@ function resetLiveApiPanels(disease) {
 async function syncActiveDiseaseAPIs(forceRefresh = false) {
   const disease = masterDiseases.find(d => d.id === activeDiseaseId);
   if (!disease) return;
+
+  const requestSeq = ++activeApiSyncSeq;
+  const targetDiseaseId = disease.id;
 
   const btn = document.getElementById('sync-live-api-btn');
   const pubPanel = document.getElementById('live-pubchem-panel');
@@ -777,14 +813,33 @@ async function syncActiveDiseaseAPIs(forceRefresh = false) {
       fetchCPICLiveGuideline(disease, forceRefresh)
     ]);
 
+    // Guard against stale responses when the user switches condition rapidly
+    if (requestSeq !== activeApiSyncSeq || activeDiseaseId !== targetDiseaseId) {
+      return;
+    }
+
     renderPubChemPanel(pubRes);
     renderOpenTargetsPanel(otRes);
     renderCPICLivePanel(cpicRes);
-    showToast("Sinkronisasi basis data ilmiah selesai.", "success");
+
+    const results = [pubRes, otRes, cpicRes];
+    const okCount = results.filter(r => r.status === 'ok').length;
+    const errorCount = results.filter(r => r.status === 'error' || r.status === 'offline').length;
+    const missingCount = results.filter(r => r.status === 'not_found').length;
+
+    if (errorCount === 0 && missingCount === 0 && okCount > 0) {
+      showToast("Sinkronisasi seluruh API ilmiah yang berlaku berhasil.", "success");
+    } else if (okCount > 0) {
+      showToast(`Sinkronisasi selesai sebagian (${okCount} berhasil, ${errorCount + missingCount} tidak tersedia/gagal). Fallback kurasi lokal aktif.`, "info");
+    } else {
+      showToast("Gagal terhubung ke API eksternal; menampilkan data kurasi lokal sebagai fallback.", "error");
+    }
   } catch (err) {
-    showToast("Terjadi kendala saat sinkronisasi API eksternal.", "error");
+    if (requestSeq === activeApiSyncSeq && activeDiseaseId === targetDiseaseId) {
+      showToast("Terjadi kendala saat sinkronisasi API eksternal.", "error");
+    }
   } finally {
-    if (btn) {
+    if (requestSeq === activeApiSyncSeq && btn) {
       btn.disabled = false;
       btn.textContent = 'Sinkronisasi API Live';
     }
@@ -798,7 +853,9 @@ function renderProvenanceTag(res) {
     ? 'bg-emerald-950/70 text-emerald-300 border-emerald-700/60'
     : label.includes('Cached')
       ? 'bg-cyan-950/70 text-cyan-300 border-cyan-700/60'
-      : 'bg-amber-950/70 text-amber-300 border-amber-700/60';
+      : label === 'Not Applicable'
+        ? 'bg-slate-900 text-slate-300 border-slate-700'
+        : 'bg-amber-950/70 text-amber-300 border-amber-700/60';
   return `<span class="px-2 py-0.5 rounded text-[10px] font-mono border ${cls}">${escapeHtml(label)}${time ? ` • ${escapeHtml(time)}` : ''}</span>`;
 }
 
@@ -831,15 +888,18 @@ function renderPubChemPanel(res) {
         <span class="font-semibold text-cyan-300">PubChem Compound: ${escapeHtml(d.title)} (CID ${escapeHtml(d.cid)})</span>
         ${renderProvenanceTag(res)}
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px]">
-        <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800"><span class="text-slate-400">Formula:</span> <strong class="text-white">${escapeHtml(d.formula)}</strong></div>
-        <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800"><span class="text-slate-400">MW:</span> <strong class="text-white">${escapeHtml(d.mw)}</strong></div>
-        <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800"><span class="text-slate-400">XLogP3:</span> <strong class="text-cyan-300">${escapeHtml(d.xlogp)}</strong></div>
-        <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800"><span class="text-slate-400">HBD / HBA:</span> <strong class="text-emerald-300">${escapeHtml(d.hbd)} / ${escapeHtml(d.hba)}</strong></div>
-        <div class="col-span-2 p-2 rounded-lg bg-slate-950/80 border border-slate-800 truncate"><span class="text-slate-400">SMILES:</span> <span class="text-slate-200">${escapeHtml(d.smiles)}</span></div>
+      <div class="text-[11px] text-slate-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+        <span class="text-slate-400">Entitas Molekul:</span> ${escapeHtml(d.compoundFormNote || 'Senyawa aktif (parent compound)')} • <span class="text-slate-400">Sumber:</span> <span class="font-mono text-cyan-300">NCBI PubChem PUG REST</span>
       </div>
-      <div class="flex items-center justify-between pt-1">
-        <span class="text-[11px] text-slate-400">Catatan: Data kurasi lokal dipertahankan; nilai PubChem ditampilkan berdampingan untuk transparansi sumber.</span>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px]">
+        <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800"><span class="text-slate-400">Formula (PubChem):</span> <strong class="text-white">${escapeHtml(d.formula)}</strong></div>
+        <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800"><span class="text-slate-400">MW (PubChem):</span> <strong class="text-white">${escapeHtml(d.mw)}</strong></div>
+        <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800"><span class="text-slate-400">XLogP3 (PubChem):</span> <strong class="text-cyan-300">${escapeHtml(d.xlogp)}</strong></div>
+        <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800"><span class="text-slate-400">HBD / HBA (PubChem):</span> <strong class="text-emerald-300">${escapeHtml(d.hbd)} / ${escapeHtml(d.hba)}</strong></div>
+        <div class="col-span-2 p-2 rounded-lg bg-slate-950/80 border border-slate-800 truncate" title="${escapeHtml(d.smiles)}"><span class="text-slate-400">SMILES (PubChem):</span> <span class="text-slate-200">${escapeHtml(d.smiles)}</span></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <span class="text-[11px] text-slate-400">Catatan: Data kurasi lokal di panel atas tetap dipertahankan; nilai PubChem ditampilkan berdampingan sesuai sumber aslinya.</span>
         <a href="${sanitizeUrl(d.recordUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-cyan-400 hover:underline shrink-0">Rekord PubChem ↗</a>
       </div>
     </div>
@@ -882,7 +942,18 @@ function renderOpenTargetsPanel(res) {
     return;
   }
 
-  const { disease, target } = res.data;
+  const { disease, target, selectedDrugDisplay } = res.data;
+  const renderPgxItem = (p, showDrugs = false) => `
+    <li class="p-2 rounded-lg bg-slate-900/70 border border-slate-800/80 space-y-0.5">
+      <div class="flex flex-wrap items-center justify-between gap-1.5">
+        <span class="font-mono font-semibold text-cyan-300">${escapeHtml(p.haplotypeId)}</span>
+        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-950/70 text-emerald-300 border border-emerald-800/50">Level ${escapeHtml(p.evidenceLevel)} • ${escapeHtml(p.category)}</span>
+      </div>
+      <div class="text-[11px] text-slate-200">${escapeHtml(p.phenotype)}</div>
+      ${showDrugs && p.drugs.length ? `<div class="text-[10px] font-mono text-amber-300">Obat Terkait: ${escapeHtml(p.drugs.join(', '))}</div>` : ''}
+    </li>
+  `;
+
   panel.innerHTML = `
     <div class="space-y-3 text-xs">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -891,39 +962,67 @@ function renderOpenTargetsPanel(res) {
       </div>
 
       <div class="p-2.5 rounded-lg bg-amber-950/30 border border-amber-800/50 text-[11px] text-amber-200">
-        <strong>Catatan Interpretasi Ilmiah:</strong> Association score (0–1) di Open Targets menunjukkan <em>kekuatan bukti</em> keterkaitan target–penyakit dalam literatur/genetik, <strong>BUKAN</strong> probabilitas terjadinya penyakit atau probabilitas keberhasilan terapi. Asosiasi penyakit dibedakan dari hubungan farmakogenomik klinis.
+        <strong>Catatan Interpretasi Ilmiah:</strong> Association score (0–1) di Open Targets menunjukkan <em>kekuatan bukti</em> keterkaitan target–penyakit dalam literatur/genetik, <strong>BUKAN</strong> probabilitas terjadinya penyakit atau probabilitas keberhasilan terapi. Gen yang terkait dengan penyakit, target terapeutik obat, dan biomarker farmakogenomik respons obat dibedakan secara eksplisit di bawah ini.
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         ${disease ? `
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white">${escapeHtml(disease.name)} (${escapeHtml(disease.id)})</span>
-              <a href="${sanitizeUrl(disease.url)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-mono text-cyan-400 hover:underline">Open Targets ↗</a>
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-white">Asosiasi Penyakit: ${escapeHtml(disease.name)} (${escapeHtml(disease.id)})</span>
+              <a href="${sanitizeUrl(disease.url)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-mono text-cyan-400 hover:underline shrink-0">Open Targets ↗</a>
             </div>
-            <div class="text-[11px] text-slate-400">Top Target Terasosiasi Penyakit (${disease.totalAssociatedTargets} total):</div>
-            <ul class="space-y-1 text-[11px]">
-              ${disease.topTargets.map(t => `<li class="flex justify-between"><span><strong class="font-mono text-cyan-300">${escapeHtml(t.symbol)}</strong> — ${escapeHtml(t.name)}</span><span class="font-mono text-slate-400">skor ${escapeHtml(t.score)}</span></li>`).join('')}
-            </ul>
-            ${disease.topDrugs.length ? `<div class="text-[11px] text-slate-400 pt-1">Kandidat Obat Terkait (${disease.drugCandidatesCount}): <span class="text-slate-200">${disease.topDrugs.map(dr => `${escapeHtml(dr.name)} (${escapeHtml(dr.stage)})`).join(', ')}</span></div>` : ''}
+            <div>
+              <div class="text-[11px] font-semibold text-slate-300 mb-1">Gen/Target Terasosiasi Penyakit (${disease.totalAssociatedTargets} total):</div>
+              <ul class="space-y-1 text-[11px]">
+                ${disease.topTargets.map(t => `<li class="flex justify-between gap-2"><span><strong class="font-mono text-cyan-300">${escapeHtml(t.symbol)}</strong> — ${escapeHtml(t.name)}</span><span class="font-mono text-slate-400 shrink-0">skor ${escapeHtml(t.score)}</span></li>`).join('')}
+              </ul>
+            </div>
+            ${disease.topDrugs.length ? `
+              <div class="pt-1.5 border-t border-slate-800/80 text-[11px] text-slate-400">
+                <strong class="text-slate-300">Kandidat / Target Obat Terapeutik Penyakit (${disease.drugCandidatesCount}):</strong>
+                <span class="text-slate-200"> ${disease.topDrugs.map(dr => `${escapeHtml(dr.name)} (${escapeHtml(dr.stage)})`).join(', ')}</span>
+              </div>` : ''}
           </div>
         ` : ''}
 
         ${target ? `
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white">Target Gen: ${escapeHtml(target.symbol)} (Chr ${escapeHtml(target.chromosome)})</span>
-              <a href="${sanitizeUrl(target.url)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-mono text-cyan-400 hover:underline">Open Targets ↗</a>
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-white">Gen Farmakogenomik: ${escapeHtml(target.symbol)} (Chr ${escapeHtml(target.chromosome)})</span>
+              <a href="${sanitizeUrl(target.url)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-mono text-cyan-400 hover:underline shrink-0">Open Targets ↗</a>
             </div>
             <div class="text-[11px] text-slate-400">${escapeHtml(target.name)}</div>
-            <div class="text-[11px] text-slate-300">
-              <strong class="text-emerald-300">Anotasi Farmakogenomik (ClinPGx/PharmGKB via Open Targets):</strong>
-              ${target.pgxAnnotations.length ? `
-                <ul class="mt-1 space-y-1">
-                  ${target.pgxAnnotations.slice(0, 3).map(p => `<li>• <span class="font-mono text-cyan-300">${escapeHtml(p.haplotypeId)}</span> [Level ${escapeHtml(p.evidenceLevel)} — ${escapeHtml(p.category)}]: ${escapeHtml(p.phenotype)} ${p.drugs.length ? `(${escapeHtml(p.drugs.slice(0, 3).join(', '))})` : ''}</li>`).join('')}
+
+            <!-- Section 1: Selected Drug Pharmacogenomics -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <strong class="text-emerald-300 text-[11px]">Selected Drug Pharmacogenomics (${escapeHtml(selectedDrugDisplay || 'Obat Terpilih')}):</strong>
+                <span class="text-[10px] font-mono text-emerald-300">${target.selectedDrugPgxCount} anotasi</span>
+              </div>
+              ${target.selectedDrugPgx && target.selectedDrugPgx.length > 0 ? `
+                <ul class="space-y-1.5 max-h-52 overflow-y-auto custom-scroll pr-1">
+                  ${target.selectedDrugPgx.map(p => renderPgxItem(p, false)).join('')}
                 </ul>
-              ` : '<span class="text-slate-400"> Tidak ada anotasi PGx terindeks langsung di field pharmacogenomics target ini.</span>'}
+              ` : `
+                <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-[11px] text-slate-400">
+                  Data Not Available — Tidak ditemukan anotasi farmakogenomik spesifik untuk <strong>${escapeHtml(selectedDrugDisplay || 'obat ini')}</strong> pada field <em>pharmacogenomics</em> gen ${escapeHtml(target.symbol)} di Open Targets.
+                </div>
+              `}
             </div>
+
+            <!-- Section 2: Other Drugs Associated with This Gene (Collapsible) -->
+            ${target.otherDrugsPgx && target.otherDrugsPgx.length > 0 ? `
+              <details class="bg-slate-900/40 rounded-lg border border-slate-800/80 p-2">
+                <summary class="cursor-pointer text-[11px] font-medium text-slate-300 hover:text-cyan-300 select-none flex items-center justify-between">
+                  <span>Other Drugs Associated with This Gene (${target.otherDrugsPgxCount} anotasi lain pada ${escapeHtml(target.symbol)})</span>
+                  <span class="text-[10px] font-mono text-slate-400">Lihat / Tutup</span>
+                </summary>
+                <ul class="mt-2 space-y-1.5 max-h-48 overflow-y-auto custom-scroll pr-1">
+                  ${target.otherDrugsPgx.map(p => renderPgxItem(p, true)).join('')}
+                </ul>
+              </details>
+            ` : ''}
           </div>
         ` : ''}
       </div>
@@ -948,24 +1047,83 @@ function renderCPICLivePanel(res) {
   }
 
   const d = res.data;
+  const renderPubRow = (pub, isLatest) => {
+    const pmidUrl = pub.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(pub.pmid)}/` : null;
+    const doiUrl = pub.doi ? `https://doi.org/${encodeURIComponent(pub.doi).replace(/%2F/g, '/')}` : null;
+    return `
+      <div class="p-2.5 rounded-lg ${isLatest ? 'bg-emerald-950/25 border border-emerald-700/50' : 'bg-slate-900/60 border border-slate-800/80'} space-y-1">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="text-[10px] font-mono font-bold ${isLatest ? 'text-emerald-300' : 'text-slate-400'}">
+            ${isLatest ? 'Latest Applicable Guideline Publication' : 'Previous Guideline Publication'} • ${escapeHtml(pub.year || 'N/A')}
+          </span>
+          <span class="text-[10px] font-mono text-slate-400">${escapeHtml(pub.journal || 'Clin Pharmacol Ther')}</span>
+        </div>
+        <div class="text-[11px] font-medium text-slate-100">${escapeHtml(pub.title || 'Publikasi Pedoman CPIC')}</div>
+        <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono">
+          ${pmidUrl ? `<a href="${pmidUrl}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">PMID: ${escapeHtml(pub.pmid)} ↗</a>` : ''}
+          ${doiUrl ? `<a href="${doiUrl}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">DOI: ${escapeHtml(pub.doi)} ↗</a>` : ''}
+        </div>
+      </div>
+    `;
+  };
+
+  const formatRecordObj = (obj) => {
+    if (!obj || typeof obj !== 'object') return '';
+    return Object.entries(obj).map(([k, v]) => `${k}: ${v}`).join('; ');
+  };
+
   panel.innerHTML = `
-    <div class="space-y-2 text-xs">
+    <div class="space-y-3 text-xs">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-semibold text-emerald-300">CPIC Live Guideline: ${escapeHtml(d.name)} (ID ${escapeHtml(d.id)})</span>
         ${renderProvenanceTag(res)}
       </div>
-      <div class="text-[11px] text-slate-300">
-        Gen tercakup: <span class="font-mono text-cyan-300">${escapeHtml((d.genes || []).join(', '))}</span> • ClinPGx ID: <span class="font-mono text-slate-200">${escapeHtml(d.clinpgxId || 'N/A')}</span>
-      </div>
-      ${d.publications.length ? `
-        <div class="space-y-1">
-          <div class="text-[11px] font-semibold text-slate-400">Publikasi Pedoman Terdaftar di CPIC API:</div>
-          ${d.publications.map(pub => `
-            <div class="text-[11px] text-slate-300">• ${escapeHtml(pub.title || 'Publikasi CPIC')} (${escapeHtml(pub.year || '')}) — PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(pub.pmid)}/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-mono">${escapeHtml(pub.pmid)}</a></div>
-          `).join('')}
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+        <div>
+          Gen tercakup: <span class="font-mono text-cyan-300">${escapeHtml((d.genes || []).join(', '))}</span> • ClinPGx ID: <span class="font-mono text-slate-200">${escapeHtml(d.clinpgxId || 'N/A')}</span> • Versi API: <span class="font-mono text-slate-200">v${escapeHtml(d.version || 'N/A')}</span>
         </div>
-      ` : ''}
-      ${d.url ? `<a href="${sanitizeUrl(d.url)}" target="_blank" rel="noopener noreferrer" class="inline-block font-mono text-[11px] text-cyan-400 hover:underline">Buka Halaman Resmi Pedoman di ClinPGx ↗</a>` : ''}
+        ${d.url ? `<a href="${sanitizeUrl(d.url)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-cyan-400 hover:underline shrink-0">Halaman Resmi Pedoman CPIC/ClinPGx ↗</a>` : ''}
+      </div>
+
+      <!-- A. Publication Metadata (Latest vs Previous Guidelines) -->
+      <div class="space-y-2 pt-1 border-t border-slate-800/80">
+        <div class="text-[11px] font-mono uppercase font-semibold text-cyan-300">Metadata Publikasi Pedoman</div>
+        ${d.latestPublication ? renderPubRow(d.latestPublication, true) : '<div class="text-[11px] text-slate-400">Data publikasi tidak tersedia.</div>'}
+        ${d.previousPublications && d.previousPublications.length > 0 ? `
+          <details class="bg-slate-900/40 rounded-lg border border-slate-800/80 p-2">
+            <summary class="cursor-pointer text-[11px] font-medium text-slate-300 hover:text-cyan-300 select-none flex items-center justify-between">
+              <span>Previous Guidelines / Publikasi Sebelumnya (${d.previousPublications.length} versi terdahulu)</span>
+              <span class="text-[10px] font-mono text-slate-400">Lihat / Tutup</span>
+            </summary>
+            <div class="mt-2 space-y-2">
+              ${d.previousPublications.map(pub => renderPubRow(pub, false)).join('')}
+            </div>
+          </details>
+        ` : ''}
+      </div>
+
+      <!-- B. Actual Guideline Recommendations from CPIC API -->
+      <div class="space-y-2 pt-2 border-t border-slate-800/80">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-mono uppercase font-semibold text-emerald-300">Rekomendasi Klinis API CPIC (${escapeHtml(d.selectedDrug || 'Obat Terkait')})</span>
+          <span class="text-[10px] font-mono text-slate-400">${d.drugFiltered ? 'Difilter khusus untuk obat terpilih' : 'Sampel rekomendasi pedoman'}</span>
+        </div>
+        ${d.recommendations && d.recommendations.length > 0 ? `
+          <div class="space-y-1.5 max-h-56 overflow-y-auto custom-scroll pr-1">
+            ${d.recommendations.map(rec => `
+              <div class="p-2.5 rounded-lg bg-slate-950/75 border border-slate-800 space-y-1 text-[11px]">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="font-semibold text-cyan-300">${escapeHtml(formatRecordObj(rec.phenotypes) || formatRecordObj(rec.activityScore) || 'Profil Genotipe')}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-cyan-950/60 text-cyan-300 border border-cyan-800/50">${escapeHtml(rec.classification)}</span>
+                </div>
+                ${formatRecordObj(rec.implications) ? `<div class="text-slate-400"><strong>Implikasi:</strong> ${escapeHtml(formatRecordObj(rec.implications))}</div>` : ''}
+                ${rec.recommendation ? `<div class="text-slate-200"><strong>Rekomendasi:</strong> ${escapeHtml(rec.recommendation)}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        ` : '<div class="text-[11px] text-slate-400">Rekomendasi terstruktur untuk obat ini tidak tersedia di endpoint rekomendasi API CPIC.</div>'}
+      </div>
     </div>
   `;
 }
@@ -1004,8 +1162,9 @@ function renderConsolidatedSourcesView() {
         <a href="${sanitizeUrl(r.url)}" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">${escapeHtml(r.title)} ↗</a>
         <div class="text-[10px] text-slate-400 font-mono">${escapeHtml(r.org)} (${escapeHtml(r.year)}) • ${escapeHtml(r.level || '')}</div>
       </td>
-      <td class="py-2.5 px-3 font-mono text-[11px] text-slate-300 whitespace-nowrap">
-        ${r.pmid && r.pmid !== 'Not Applicable' ? `PMID: ${escapeHtml(r.pmid)}` : 'N/A'}
+      <td class="py-2.5 px-3 font-mono text-[11px] text-slate-300 whitespace-nowrap space-y-0.5">
+        ${r.pmid && r.pmid !== 'Not Applicable' && r.pmid !== 'Data Not Available' ? `<div><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(String(r.pmid).replace(/^PMID:\s*/i, ''))}/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">PMID: ${escapeHtml(r.pmid)} ↗</a></div>` : '<div>N/A</div>'}
+        ${r.doi && r.doi !== 'Not Applicable' && r.doi !== 'Not Available' ? `<div class="text-[10px]"><a href="https://doi.org/${encodeURIComponent(r.doi).replace(/%2F/g, '/')}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-cyan-300 hover:underline">DOI ↗</a></div>` : ''}
       </td>
     </tr>
   `).join('');

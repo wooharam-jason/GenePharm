@@ -432,46 +432,46 @@ const QUIZ_QUESTIONS = [
     topic: "Genotipe-Fenotipe",
     question: "Mengapa monoterapi ivacaftor tidak direkomendasikan pada pasien fibrosis kistik dengan genotipe F508del homozigot tanpa varian gating?",
     options: [
-      "Karena F508del menyebabkan protein CFTR salah lipat dan terdegradasi sebelum mencapai membran sel sehingga tidak ada cukup kanal untuk dipotensiasi",
       "Karena ivacaftor hanya bekerja di pankreas dan tidak masuk ke paru",
       "Karena F508del meningkatkan aktivitas CYP3A4 hingga menghancurkan ivacaftor di usus",
+      "Karena F508del menyebabkan protein CFTR salah lipat dan terdegradasi sebelum mencapai membran sel sehingga tidak ada cukup kanal untuk dipotensiasi",
       "Karena F508del menyebabkan kelebihan aliran ion klorida"
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: "F508del adalah mutasi Kelas II (defek pelipatan dan trafficking) sehingga sebagian besar protein CFTR terdegradasi di retikulum endoplasma. Diperlukan kombinasi korektor + potensiator.",
     misconception: "Ivacaftor tetap diserap baik bila diminum dengan makanan berlemak; masalahnya ada pada absennya kanal target CFTR di permukaan membran epitel.",
     ref: { title: "CPIC Guidelines for Ivacaftor Therapy in Context of CFTR Genotype", url: "https://pubmed.ncbi.nlm.nih.gov/24598717/" }
   },
   {
     id: "q15",
-    caseId: "case-5",
+    caseId: null,
     difficulty: "Intermediate",
     topic: "Varian Genetik",
     question: "Pasien kanker kolorektal akan mendapat regimen berbasis irinotecan. Pedoman farmakogenomik resmi mana yang menjadi rujukan utama penyesuaian dosis awal UGT1A1*28/*28?",
     options: [
-      "Pedoman DPWG (Dutch Pharmacogenetics Working Group) dan label FDA Camptosar (bukan pedoman CPIC saat ini)",
       "Pedoman CPIC khusus untuk kombinasi BRCA1 dan Irinotecan",
       "Pedoman CPIC khusus untuk HLA-B*57:01 dan Irinotecan",
-      "Tidak ada pedoman atau label regulatori mana pun mengenai UGT1A1 dan irinotecan"
+      "Tidak ada pedoman atau label regulatori mana pun mengenai UGT1A1 dan irinotecan",
+      "Pedoman DPWG (Dutch Pharmacogenetics Working Group) dan label FDA Camptosar (bukan pedoman CPIC saat ini)"
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     explanation: "DPWG menerbitkan pedoman klinis resmi UGT1A1–Irinotecan (menganjurkan mulai pada 70% dosis standar untuk Poor Metabolizer seperti *28/*28 atau *6/*6), dan label FDA juga mencantumkan peringatan UGT1A1*28.",
     misconception: "CPIC saat ini menerbitkan pedoman UGT1A1 untuk atazanavir (bukan irinotecan). Membedakan cakupan masing-masing konsorsium mencegah kesalahan rujukan klinis.",
     ref: { title: "DPWG Guideline for UGT1A1 and Irinotecan (2023)", url: "https://pubmed.ncbi.nlm.nih.gov/36443464/" }
   },
   {
     id: "q16",
-    caseId: "case-3",
+    caseId: null,
     difficulty: "Intermediate",
     topic: "Pemantauan Klinis",
     question: "Pada pasien kanker payudara ER-positif yang mengonsumsi tamoxifen, mengapa pemberian bersamaan antidepresan paroxetine atau fluoxetine harus dihindari bila memungkinkan?",
     options: [
-      "Paroxetine dan fluoxetine adalah inhibitor kuat CYP2D6 yang menghambat bioaktivasi tamoxifen menjadi endoxifen",
       "Paroxetine menghambat enzim VKORC1 sehingga memicu perdarahan",
+      "Paroxetine dan fluoxetine adalah inhibitor kuat CYP2D6 yang menghambat bioaktivasi tamoxifen menjadi endoxifen",
       "Fluoxetine menginduksi transporter SLCO1B1 secara berlebihan",
       "Keduanya menyebabkan defisiensi G6PD akut"
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: "Paroxetine dan fluoxetine adalah inhibitor kuat CYP2D6 yang menurunkan konsentrasi metabolit aktif endoxifen (fenokonversi menuju Poor Metabolizer).",
     misconception: "Semua SSRI tidak sama dalam menghambat CYP2D6; venlafaxine atau escitalopram/citalopram memiliki inhibisi CYP2D6 jauh lebih lemah dibanding paroxetine/fluoxetine.",
     ref: { title: "CPIC Guideline for CYP2D6 and Tamoxifen Therapy (2018)", url: "https://pubmed.ncbi.nlm.nih.gov/29385237/" }
@@ -497,17 +497,17 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: "q18",
-    caseId: "case-6",
+    caseId: null,
     difficulty: "Advanced",
     topic: "Metabolisme Obat",
     question: "Mengapa polimorfisme VKORC1 -1639G>A dan CYP2C9*3 memengaruhi dosis warfarin melalui mekanisme yang berbeda?",
     options: [
-      "VKORC1 -1639G>A menurunkan ekspresi target enzim (farmakodinamik), sedangkan CYP2C9*3 menurunkan klirens metabolik S-warfarin (farmakokinetik)",
       "Keduanya merupakan enzim fase II di ginjal",
       "VKORC1 mempercepat eliminasi R-warfarin, sedangkan CYP2C9 memblokir absorpsi vitamin K",
+      "VKORC1 -1639G>A menurunkan ekspresi target enzim (farmakodinamik), sedangkan CYP2C9*3 menurunkan klirens metabolik S-warfarin (farmakokinetik)",
       "CYP2C9*3 meningkatkan ekspresi VKORC1 untuk melawan efek warfarin"
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: "Varian promoter VKORC1 -1639G>A (rs9923231) mengurangi jumlah protein target VKORC1 sehingga kadar warfarin lebih kecil sudah cukup menghambat regenerasi vitamin K. Sebaliknya, CYP2C9*3 (rs1057910) menurunkan klirens S-warfarin yang jauh lebih poten.",
     misconception: "Membedakan kontribusi farmakodinamik (target sensitivitas) dan farmakokinetik (klirens obat) penting untuk memahami mengapa pembawa kombinasi AA + *3/*3 sangat sensitif.",
     ref: { title: "CPIC Guideline for Pharmacogenetics-Guided Warfarin Dosing: 2017 Update", url: "https://pubmed.ncbi.nlm.nih.gov/28198005/" }
@@ -519,12 +519,12 @@ const QUIZ_QUESTIONS = [
     topic: "Pemantauan Klinis",
     question: "Seorang pasien kanker memiliki genotipe DPYD Activity Score 1,0 (Intermediate) dan memulai 5-FU dengan pengurangan dosis 50%. Mengapa pemantauan klinis siklus pertama tetap krusial?",
     options: [
-      "Karena aktivitas DPD in vivo tetap bervariasi dan toleransi siklus pertama memandu apakah dosis dapat dititrasi naik atau perlu diturunkan lagi",
       "Karena skor aktivitas 1,0 pasti berubah menjadi 2,0 setelah siklus pertama",
+      "Karena aktivitas DPD in vivo tetap bervariasi dan toleransi siklus pertama memandu apakah dosis dapat dititrasi naik atau perlu diturunkan lagi",
       "Karena 5-FU berubah menjadi karbamazepin di hati",
       "Karena pengurangan dosis 50% selalu menghilangkan kebutuhan hitung darah lengkap"
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: "CPIC menekankan bahwa pengurangan dosis awal 50% pada AS 1,0 harus diikuti oleh titrasi berbasis toleransi klinis (ANC, mukositis, diare) atau pemantauan paparan karena risiko under-dosing atau toksisitas residual tetap ada.",
     misconception: "Penyesuaian dosis farmakogenomik awal bukanlah 'atur sekali lalu lupakan' — evaluasi klinis dan laboratorium berkala tetap esensial dalam kemoterapi.",
     ref: { title: "CPIC Guideline for DPYD and Fluoropyrimidine Dosing (2017 Update)", url: "https://pubmed.ncbi.nlm.nih.gov/29152729/" }
@@ -536,19 +536,19 @@ const QUIZ_QUESTIONS = [
     topic: "Pemantauan Klinis",
     question: "Terkait penanganan sampel laboratorium dan komplikasi pada pasien yang menerima rasburicase, pernyataan manakah yang BENAR?",
     options: [
-      "Sampel darah asam urat harus didinginkan di es setelah pengambilan karena rasburicase tetap mendegradasi asam urat ex vivo pada suhu ruang",
       "Metilen biru merupakan terapi lini pertama yang aman pada hemolisis terkait defisiensi G6PD",
       "Rasburicase menginduksi enzim UGT1A1 sehingga menurunkan bilirubin",
-      "Aktivitas G6PD hanya memengaruhi pasien perempuan dan tidak pernah terjadi pada laki-laki"
+      "Aktivitas G6PD hanya memengaruhi pasien perempuan dan tidak pernah terjadi pada laki-laki",
+      "Sampel darah asam urat harus didinginkan di es setelah pengambilan karena rasburicase tetap mendegradasi asam urat ex vivo pada suhu ruang"
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     explanation: "Rasburicase tetap aktif secara enzimatik dalam tabung darah pada suhu ruang dan menyebabkan hasil asam urat rendah palsu jika sampel tidak segera ditempatkan di es dan dianalisis cepat. Selain itu, gen G6PD terletak di kromosom X sehingga laki-laki hemizigot sangat rentan.",
     misconception: "Metilen biru tidak efektif dan memperburuk hemolisis pada defisiensi G6PD; dan karena X-linked (Xq28), laki-laki hemizigot langsung mengekspresikan defisiensi secara penuh.",
     ref: { title: "Expanded CPIC Guideline for Medication Use in Context of G6PD Genotype (2022)", url: "https://pubmed.ncbi.nlm.nih.gov/36049896/" }
   },
   {
     id: "q21",
-    caseId: "case-7",
+    caseId: null,
     difficulty: "Advanced",
     topic: "Metabolisme Obat",
     question: "Pada terapi HIV-1 dengan efavirenz, mengapa individu dengan CYP2B6 *6/*6 atau *6/*18 berisiko lebih tinggi mengalami efek samping sistem saraf pusat dan penghentian terapi?",
@@ -565,51 +565,51 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: "q22",
-    caseId: "case-1",
+    caseId: null,
     difficulty: "Advanced",
     topic: "Interpretasi Farmakogenomik",
     question: "Pada pasien GERD yang menerima omeprazole jangka panjang (>12 minggu) dan telah mencapai kontrol gejala optimal, bagaimana rekomendasi CPIC bila pasien memiliki genotipe CYP2C19 Poor Metabolizer (*2/*2)?",
     options: [
-      "Pertimbangkan pengurangan dosis harian sebesar 50% selama pemeliharaan karena paparan PPI meningkat lebih tinggi",
       "Gandakan dosis omeprazole menjadi empat kali lipat setiap hari",
       "Hentikan semua PPI dan ganti dengan clopidogrel",
+      "Pertimbangkan pengurangan dosis harian sebesar 50% selama pemeliharaan karena paparan PPI meningkat lebih tinggi",
       "Pasien CYP2C19 *2/*2 tidak dapat mengabsorpsi omeprazole di usus"
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: "CYP2C19 Poor Metabolizer memiliki klirens omeprazole yang lambat dan supresi asam sangat kuat; bila terapi kronis tetap diperlukan setelah remisi gejala, CPIC menyarankan mempertimbangkan penurunan dosis 50% untuk meminimalkan paparan jangka panjang berlebih.",
     misconception: "Berbeda dengan clopidogrel (prodrug yang gagal pada *2/*2), omeprazole adalah obat aktif yang diinaktivasi oleh CYP2C19 sehingga *2/*2 justru menghasilkan kadar plasma lebih tinggi, bukan lebih rendah.",
-    ref: { title: "CPIC Guideline for CYP2C19 and Proton Pump Inhibitor Dosing (2020)", url: "https://pubmed.ncbi.nlm.nih.gov/32770672/" }
+    ref: { title: "CPIC Guideline for CYP2C19 and Proton Pump Inhibitor Dosing (2020/2021)", url: "https://pubmed.ncbi.nlm.nih.gov/32770672/" }
   },
   {
     id: "q23",
-    caseId: "case-10",
+    caseId: null,
     difficulty: "Advanced",
     topic: "Farmakologi & MoA",
     question: "Bagaimana peran genetik BRCA1/BRCA2 dan terapi olaparib berbeda dari mekanisme farmakogenomik enzim metabolisme seperti CYP2D6?",
     options: [
-      "BRCA1/2 adalah gen perbaikan DNA HRR tempat mutasi patogeniknya menciptakan kerentanan synthetic lethality terhadap inhibisi PARP, bukan enzim yang memetabolisme olaparib",
       "BRCA1/2 memetabolisme olaparib melalui oksidasi fase I di hepatosit",
       "Olaparib hanya efektif apabila pasien memiliki BRCA1/2 wild-type yang utuh",
-      "BRCA1/2 adalah transporter obat pada membran basolateral ginjal"
+      "BRCA1/2 adalah transporter obat pada membran basolateral ginjal",
+      "BRCA1/2 adalah gen perbaikan DNA HRR tempat mutasi patogeniknya menciptakan kerentanan synthetic lethality terhadap inhibisi PARP, bukan enzim yang memetabolisme olaparib"
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     explanation: "Mutasi patogenik BRCA1/2 menonaktifkan perbaikan DNA rekombinasi homolog (HRR) pada sel tumor sehingga inhibisi PARP oleh olaparib memicu kematian sel selektif (synthetic lethality). Olaparib sendiri dimetabolisme oleh CYP3A4.",
     misconception: "Tidak semua penanda farmakogenomik mengendalikan metabolisme atau transpor; dalam onkologi presisi, varian target/jalur sel tumor menentukan sensitivitas farmakodinamik terhadap terapi target.",
     ref: { title: "OlympiAD Trial — Olaparib in Germline BRCA-Mutated Breast Cancer (NEJM 2017)", url: "https://pubmed.ncbi.nlm.nih.gov/28578601/" }
   },
   {
     id: "q24",
-    caseId: "case-6",
+    caseId: null,
     difficulty: "Advanced",
     topic: "Interpretasi Farmakogenomik",
     question: "Saat menggunakan basis data seperti Open Targets untuk meninjau asosiasi gen dengan penyakit, bagaimana seharusnya skor asosiasi (association score 0–1) diinterpretasikan?",
     options: [
-      "Skor mencerminkan kekuatan bukti terintegrasi yang mengaitkan gen/target dengan penyakit di literatur/data genetik, BUKAN probabilitas pasien menderita penyakit atau probabilitas keberhasilan obat",
       "Skor 0,80 berarti 80% pasien dengan varian gen tersebut pasti mengalami penyakit",
+      "Skor mencerminkan kekuatan bukti terintegrasi yang mengaitkan gen/target dengan penyakit di literatur/data genetik, BUKAN probabilitas pasien menderita penyakit atau probabilitas keberhasilan obat",
       "Skor asosiasi merupakan persentase efektivitas dosis obat CPIC",
       "Skor asosiasi dapat langsung menggantikan pedoman dosis klinis tanpa referensi lain"
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: "Association score di Open Targets adalah metrik peringkat kekuatan bukti biologis/genetik/klinis antara target dan penyakit, bukan probabilitas risiko klinis individu maupun persentase respons terapi.",
     misconception: "Menganggap association score bioinformatika sebagai probabilitas klinis pasien merupakan kesalahan interpretasi data yang sering terjadi pada penelitian translasi.",
     ref: { title: "Open Targets Platform Documentation", url: "https://platform-docs.opentargets.org/" }
