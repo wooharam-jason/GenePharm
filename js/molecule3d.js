@@ -953,8 +953,8 @@
       if (!this.statusBadgeEl) return;
       this.statusBadgeEl.textContent = text;
       const styles = {
-        teal: 'bg-[#E6F6F4] text-[#155E5A] border-[#B8E7E3]',
-        slate: 'bg-[#EAF4FA] text-[#243447] border-[#CFE4F2]',
+        teal: 'bg-[#E8F6F5] text-[#1D5E5A] border-[#B9E2DF]',
+        slate: 'bg-[#EAF4FA] text-[#20364D] border-[#CFE4F2]',
         amber: 'bg-[#FEF7E6] text-[#9A5B06] border-[#F3D58D]'
       };
       this.statusBadgeEl.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold ${styles[tone] || styles.teal}`;

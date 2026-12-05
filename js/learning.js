@@ -679,52 +679,52 @@ function renderClinicalCases() {
     <article class="sci-card p-5 flex flex-col justify-between gap-3.5">
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-bold bg-[#E6F6F4] text-[#155E5A] border border-[#B8E7E3]">
+          <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-bold bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">
             Kasus #${c.number} · ${escapeHtml(c.area)}
           </span>
           <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-semibold bg-[#FEF7E6] text-[#9A5B06] border border-[#F3D58D]">
             Kasus Edukasi Fiktif
           </span>
         </div>
-        <h4 class="font-heading font-bold text-[15px] text-[#243447] mb-2">${escapeHtml(c.title)}</h4>
-        <p class="text-[13px] text-[#33485E] leading-relaxed mb-3"><strong class="text-[#243447]">Profil Pasien:</strong> ${escapeHtml(c.patientProfile)}</p>
-        <div class="bg-[#F8FAFC] rounded-xl p-3.5 border border-[#E2E8F0] space-y-1.5 text-xs">
-          <div><span class="text-[#64748B] font-mono font-semibold">Kondisi:</span> <span class="text-[#243447]">${escapeHtml(c.condition)}</span></div>
-          <div><span class="text-[#64748B] font-mono font-semibold">Terapi:</span> <span class="text-[#243447] font-medium">${escapeHtml(c.medication)}</span></div>
-          <div><span class="text-[#64748B] font-mono font-semibold">Hasil Genetik:</span> <span class="text-[#248F89] font-mono font-semibold">${escapeHtml(c.geneticResult)}</span></div>
-          <div><span class="text-[#64748B] font-mono font-semibold">Temuan Klinis:</span> <span class="text-[#33485E]">${escapeHtml(c.clinicalFindings)}</span></div>
+        <h4 class="font-heading font-bold text-[15px] text-[#20364D] mb-2">${escapeHtml(c.title)}</h4>
+        <p class="text-[13px] text-[#33485E] leading-relaxed mb-3"><strong class="text-[#20364D]">Profil Pasien:</strong> ${escapeHtml(c.patientProfile)}</p>
+        <div class="bg-[#F8FAFC] rounded-xl p-3.5 border border-[#E1ECEB] space-y-1.5 text-xs">
+          <div><span class="text-[#5E7387] font-mono font-semibold">Kondisi:</span> <span class="text-[#20364D]">${escapeHtml(c.condition)}</span></div>
+          <div><span class="text-[#5E7387] font-mono font-semibold">Terapi:</span> <span class="text-[#20364D] font-medium">${escapeHtml(c.medication)}</span></div>
+          <div><span class="text-[#5E7387] font-mono font-semibold">Hasil Genetik:</span> <span class="text-[#318F89] font-mono font-semibold">${escapeHtml(c.geneticResult)}</span></div>
+          <div><span class="text-[#5E7387] font-mono font-semibold">Temuan Klinis:</span> <span class="text-[#33485E]">${escapeHtml(c.clinicalFindings)}</span></div>
         </div>
         <div class="mt-3 text-[13px] text-[#33485E] leading-relaxed">
           <strong class="text-[#9A5B06]">Masalah Farmakogenomik:</strong> ${escapeHtml(c.pgxProblem)}
         </div>
         <div class="mt-3">
-          <div class="text-xs font-semibold text-[#243447] mb-1.5">Pertanyaan Penalaran Klinis:</div>
-          <ul class="list-disc list-inside text-xs text-[#64748B] space-y-1">
+          <div class="text-xs font-semibold text-[#20364D] mb-1.5">Pertanyaan Penalaran Klinis:</div>
+          <ul class="list-disc list-inside text-xs text-[#5E7387] space-y-1">
             ${c.reasoningQuestions.map(rq => `<li>${escapeHtml(rq)}</li>`).join('')}
           </ul>
         </div>
       </div>
 
       <div class="pt-3.5 border-t border-[#EDF2F7] space-y-3">
-        <details class="group bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] p-3.5">
-          <summary class="cursor-pointer text-xs font-semibold text-[#248F89] flex items-center justify-between select-none">
+        <details class="group bg-[#F8FAFC] rounded-xl border border-[#E1ECEB] p-3.5">
+          <summary class="cursor-pointer text-xs font-semibold text-[#318F89] flex items-center justify-between select-none">
             <span>Lihat Pembahasan Berbasis Bukti</span>
-            <span class="text-[10.5px] font-mono text-[#64748B] group-open:hidden">Klik untuk buka</span>
-            <span class="text-[10.5px] font-mono text-[#64748B] hidden group-open:inline">Tutup</span>
+            <span class="text-[10.5px] font-mono text-[#5E7387] group-open:hidden">Klik untuk buka</span>
+            <span class="text-[10.5px] font-mono text-[#5E7387] hidden group-open:inline">Tutup</span>
           </summary>
           <p class="mt-2.5 text-[13px] text-[#33485E] leading-[1.68]">${escapeHtml(c.discussion)}</p>
           <div class="mt-2.5">
-            <a href="${sanitizeUrl(c.reference.url)}" target="_blank" rel="noopener noreferrer" class="text-[11.5px] font-mono text-[#243447] hover:text-[#248F89] hover:underline">
+            <a href="${sanitizeUrl(c.reference.url)}" target="_blank" rel="noopener noreferrer" class="text-[11.5px] font-mono text-[#20364D] hover:text-[#318F89] hover:underline">
               Referensi: ${escapeHtml(c.reference.title)} (PMID: ${escapeHtml(c.reference.pmid)}) &nearr;
             </a>
           </div>
         </details>
 
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="openDiseaseFromLearning('${escapeHtml(c.diseaseId)}')" class="px-3.5 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#243447] transition">
+          <button type="button" onclick="openDiseaseFromLearning('${escapeHtml(c.diseaseId)}')" class="px-3.5 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-semibold text-[#20364D] transition">
             Buka Monograf di Database
           </button>
-          <button type="button" onclick="openSimulatorForDisease('${escapeHtml(c.diseaseId)}')" class="px-3.5 py-2 rounded-[10px] bg-[#E6F6F4] hover:bg-[#D5EFEA] border border-[#B8E7E3] text-xs font-semibold text-[#155E5A] transition">
+          <button type="button" onclick="openSimulatorForDisease('${escapeHtml(c.diseaseId)}')" class="px-3.5 py-2 rounded-[10px] bg-[#E8F6F5] hover:bg-[#D5EFEA] border border-[#B9E2DF] text-xs font-semibold text-[#1D5E5A] transition">
             Simulasikan di Simulator
           </button>
         </div>
@@ -776,9 +776,9 @@ function setQuizDifficulty(diff) {
   document.querySelectorAll('.quiz-diff-btn').forEach(btn => {
     const val = btn.getAttribute('data-diff');
     if (val === diff) {
-      btn.className = 'quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#248F89] text-white border border-[#248F89] transition';
+      btn.className = 'quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#318F89] text-white border border-[#318F89] transition';
     } else {
-      btn.className = 'quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#64748B] border border-[#E2E8F0] hover:border-[#248F89] hover:text-[#243447] transition';
+      btn.className = 'quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E7387] border border-[#E1ECEB] hover:border-[#318F89] hover:text-[#20364D] transition';
     }
   });
   renderQuizQuestion();
@@ -941,35 +941,35 @@ function renderQuizQuestion() {
           </div>
           ${relatedCase ? `<span class="text-[11px] text-[#4A6572] font-mono">Terkait Kasus #${relatedCase.number}</span>` : ''}
         </div>
-        <div class="w-full h-2 bg-[#EAF4FA] rounded-full overflow-hidden border border-[#E2E8F0]">
-          <div class="h-full bg-[#248F89] transition-all duration-300" style="width: ${progressPct}%"></div>
+        <div class="w-full h-2 bg-[#EAF4FA] rounded-full overflow-hidden border border-[#E1ECEB]">
+          <div class="h-full bg-[#318F89] transition-all duration-300" style="width: ${progressPct}%"></div>
         </div>
       </div>
 
-      <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-        <h4 class="font-heading font-bold text-[15px] sm:text-base text-[#243447] leading-relaxed">${escapeHtml(q.question)}</h4>
+      <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
+        <h4 class="font-heading font-bold text-[15px] sm:text-base text-[#20364D] leading-relaxed">${escapeHtml(q.question)}</h4>
       </div>
 
       <div class="space-y-2.5">
         ${q.options.map((opt, idx) => {
           const isSelected = quizState.selectedOption === idx;
           const isCorrectOpt = idx === q.correctIndex;
-          let optClass = 'bg-white border-[#E2E8F0] hover:border-[#248F89] hover:bg-[#F8FAFC] text-[#33485E]';
+          let optClass = 'bg-white border-[#E1ECEB] hover:border-[#318F89] hover:bg-[#F8FAFC] text-[#33485E]';
           if (quizState.submitted) {
             if (isCorrectOpt) {
-              optClass = 'bg-[#E6F6F4] border-[#248F89] text-[#243447] font-semibold';
+              optClass = 'bg-[#E8F6F5] border-[#318F89] text-[#20364D] font-semibold';
             } else if (isSelected && !isCorrectOpt) {
               optClass = 'bg-[#FDF0F2] border-[#C83349] text-[#B4233C]';
             } else {
               optClass = 'bg-[#F8FAFC] border-[#EDF2F7] text-[#7C8FA3]';
             }
           } else if (isSelected) {
-            optClass = 'bg-[#E6F6F4] border-[#248F89] text-[#243447] ring-2 ring-[#248F89]/20 font-medium';
+            optClass = 'bg-[#E8F6F5] border-[#318F89] text-[#20364D] ring-2 ring-[#318F89]/20 font-medium';
           }
           return `
             <button type="button" onclick="selectQuizOption(${idx})" ${quizState.submitted ? 'disabled' : ''}
               class="w-full text-left p-4 rounded-xl border text-[13px] sm:text-sm transition flex items-start gap-3 ${optClass}">
-              <span class="shrink-0 w-6 h-6 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#243447] flex items-center justify-center font-mono font-bold text-xs">${letters[idx]}</span>
+              <span class="shrink-0 w-6 h-6 rounded-lg bg-[#F8FAFC] border border-[#E1ECEB] text-[#20364D] flex items-center justify-center font-mono font-bold text-xs">${letters[idx]}</span>
               <span class="leading-relaxed">${escapeHtml(opt)}</span>
             </button>
           `;
@@ -980,17 +980,17 @@ function renderQuizQuestion() {
         <div class="flex items-center gap-2">
           ${!quizState.submitted ? `
             <button type="button" onclick="submitQuizAnswer()" ${quizState.selectedOption === null ? 'disabled' : ''}
-              class="px-5 py-2.5 rounded-[10px] text-xs font-semibold transition ${quizState.selectedOption === null ? 'bg-[#EAF4FA] text-[#94A3B8] border border-[#E2E8F0] cursor-not-allowed' : 'bg-[#248F89] hover:bg-[#1C7570] text-white'}">
+              class="px-5 py-2.5 rounded-[10px] text-xs font-semibold transition ${quizState.selectedOption === null ? 'bg-[#EAF4FA] text-[#94A3B8] border border-[#E1ECEB] cursor-not-allowed' : 'bg-[#318F89] hover:bg-[#267570] text-white'}">
               Kirim Jawaban
             </button>
           ` : `
             <button type="button" onclick="nextQuizQuestion()"
-              class="px-5 py-2.5 rounded-[10px] bg-[#248F89] hover:bg-[#1C7570] text-white text-xs font-semibold transition">
+              class="px-5 py-2.5 rounded-[10px] bg-[#318F89] hover:bg-[#267570] text-white text-xs font-semibold transition">
               ${quizState.currentIndex + 1 < total ? 'Soal Berikutnya &rarr;' : 'Lihat Skor Akhir &rarr;'}
             </button>
           `}
         </div>
-        <button type="button" onclick="restartQuiz(false)" class="px-3.5 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#64748B] hover:text-[#243447] transition">
+        <button type="button" onclick="restartQuiz(false)" class="px-3.5 py-2 rounded-[10px] bg-white hover:bg-[#F8FAFC] border border-[#E1ECEB] text-xs font-medium text-[#5E7387] hover:text-[#20364D] transition">
           Ulangi Kuis
         </button>
       </div>

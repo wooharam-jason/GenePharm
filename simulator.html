@@ -13,23 +13,23 @@
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/site.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#243447] antialiased custom-scroll">
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
 
   <!-- GLOBAL NAVIGATION BAR -->
   <div id="site-navbar"></div>
 
   <!-- PAGE HERO HEADER -->
-  <section class="bg-white border-b border-[#E2E8F0]">
+  <section class="page-ambient-header border-b border-[#E1ECEB]">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-9">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="max-w-3xl space-y-2">
-          <span class="inline-flex items-center px-3 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#E6F6F4] text-[#155E5A] border border-[#B8E7E3] uppercase">Simulasi Edukasi Interaktif</span>
-          <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#243447] tracking-tight">Simulator Pasien Virtual</h1>
-          <p class="text-sm sm:text-[15px] text-[#64748B] leading-relaxed">
+          <span class="inline-flex items-center px-3 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF] uppercase">Simulasi Edukasi Interaktif</span>
+          <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#20364D] tracking-tight">Simulator Pasien Virtual</h1>
+          <p class="text-sm sm:text-[15px] text-[#5E7387] leading-relaxed">
             Eksplorasi mengapa pasien dengan kondisi klinis dan obat yang sama dapat menunjukkan respons terapi atau risiko toksisitas berbeda akibat variasi genetik.
           </p>
         </div>
-        <div id="sim-mechanism-badge" class="px-4 py-2 rounded-xl bg-[#EAF4FA] border border-[#CFE4F2] text-xs font-mono font-semibold text-[#243447] shrink-0">-</div>
+        <div id="sim-mechanism-badge" class="px-4 py-2 rounded-xl bg-[#EAF4FA] border border-[#CFE4F2] text-xs font-mono font-semibold text-[#20364D] shrink-0">-</div>
       </div>
 
       <div class="mt-5 p-4 rounded-xl bg-[#FFFBEB] border border-[#F3D58D] text-xs sm:text-[13px] text-[#9A5B06] leading-relaxed">
@@ -45,16 +45,16 @@
     <section class="sci-card p-6">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-[13px]">
         <div>
-          <label for="sim-disease-select" class="block font-semibold text-[#243447] mb-1.5">1. Pilih Kondisi Klinis</label>
-          <select id="sim-disease-select" onchange="handleSimDiseaseChange(this.value)" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E2E8F0] text-[#243447] focus:outline-none focus:border-[#248F89] focus:ring-2 focus:ring-[#248F89]/15 transition"></select>
+          <label for="sim-disease-select" class="block font-semibold text-[#20364D] mb-1.5">1. Pilih Kondisi Klinis</label>
+          <select id="sim-disease-select" onchange="handleSimDiseaseChange(this.value)" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] text-[#20364D] focus:outline-none focus:border-[#318F89] focus:ring-2 focus:ring-[#318F89]/15 transition"></select>
         </div>
         <div>
-          <label class="block font-semibold text-[#243447] mb-1.5">2. Obat Terkait</label>
-          <div id="sim-drug-display" class="w-full p-2.5 rounded-xl bg-[#EAF4FA] border border-[#CFE4F2] text-[#243447] font-semibold">-</div>
+          <label class="block font-semibold text-[#20364D] mb-1.5">2. Obat Terkait</label>
+          <div id="sim-drug-display" class="w-full p-2.5 rounded-xl bg-[#EAF4FA] border border-[#CFE4F2] text-[#20364D] font-semibold">-</div>
         </div>
         <div id="sim-gene-selector-wrap">
-          <label for="sim-gene-select" class="block font-semibold text-[#243447] mb-1.5">3. Gen / Biomarker Farmakogenomik</label>
-          <select id="sim-gene-select" onchange="handleSimGeneChange(this.value)" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E2E8F0] text-[#248F89] font-mono font-semibold focus:outline-none focus:border-[#248F89] focus:ring-2 focus:ring-[#248F89]/15 transition"></select>
+          <label for="sim-gene-select" class="block font-semibold text-[#20364D] mb-1.5">3. Gen / Biomarker Farmakogenomik</label>
+          <select id="sim-gene-select" onchange="handleSimGeneChange(this.value)" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] text-[#318F89] font-mono font-semibold focus:outline-none focus:border-[#318F89] focus:ring-2 focus:ring-[#318F89]/15 transition"></select>
         </div>
       </div>
     </section>
@@ -62,7 +62,7 @@
     <!-- Unsupported Message Box -->
     <div id="sim-unsupported-box" class="hidden sci-card p-6 border-l-4 border-l-[#D97706] text-center space-y-2.5">
       <div class="text-sm font-heading font-bold text-[#9A5B06]">Data Simulasi Belum Tersedia</div>
-      <p id="sim-unsupported-text" class="text-[13px] text-[#64748B] max-w-2xl mx-auto leading-relaxed"></p>
+      <p id="sim-unsupported-text" class="text-[13px] text-[#5E7387] max-w-2xl mx-auto leading-relaxed"></p>
       <div class="pt-2">
         <a href="database.html" class="btn-primary px-4 py-2 text-xs">Kembali ke Explore Database</a>
       </div>
@@ -75,18 +75,18 @@
       <section class="sci-card overflow-hidden">
         <div class="sci-section-header flex-wrap">
           <div>
-            <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#243447]">4. Pilih Genotipe / Varian Genetik</h2>
-            <p id="sim-gene-role-note" class="text-xs text-[#64748B] font-mono mt-0.5"></p>
+            <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">4. Pilih Genotipe / Varian Genetik</h2>
+            <p id="sim-gene-role-note" class="text-xs text-[#5E7387] font-mono mt-0.5"></p>
           </div>
-          <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#64748B]">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#248F89]"></span>Normal</span>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#5E7387]">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#318F89]"></span>Normal</span>
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>Perhatian</span>
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C83349]"></span>Risiko Tinggi</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#243447]"></span>Meningkat / Target</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#20364D]"></span>Meningkat / Target</span>
           </div>
         </div>
         <div class="p-6 space-y-3.5 bg-white">
-          <div id="sim-gene-specific-note" class="hidden p-3.5 rounded-xl bg-[#EAF4FA] border border-[#CFE4F2] text-[13px] text-[#243447]"></div>
+          <div id="sim-gene-specific-note" class="hidden p-3.5 rounded-xl bg-[#EAF4FA] border border-[#CFE4F2] text-[13px] text-[#20364D]"></div>
           <div id="sim-genotype-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
         </div>
       </section>
@@ -94,8 +94,8 @@
       <!-- 5. Interactive 2D Biological Pathway Diagram -->
       <section class="sci-card overflow-hidden">
         <div class="sci-section-header">
-          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#243447]">5. Diagram Alur Biologis 2D (Hubungan Mekanistik)</h2>
-          <span class="font-mono text-[10.5px] text-[#155E5A] bg-[#E6F6F4] px-2.5 py-0.5 rounded-full border border-[#B8E7E3]">Pathway Visualizer</span>
+          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">5. Diagram Alur Biologis 2D (Hubungan Mekanistik)</h2>
+          <span class="font-mono text-[10.5px] text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">Pathway Visualizer</span>
         </div>
         <div class="p-6 bg-white">
           <div id="sim-2d-flowchart" class="flex flex-col md:flex-row items-stretch justify-between gap-2.5"></div>
@@ -105,23 +105,23 @@
       <!-- 6. Simulation Results & Pharmacist Interpretation -->
       <section class="sci-prose-section">
         <div class="sci-section-header">
-          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#243447]">6. Hasil Simulasi &amp; Interpretasi Farmasis</h2>
-          <span class="font-mono text-[11px] text-[#64748B]">Qualitative Mechanistic Output</span>
+          <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">6. Hasil Simulasi &amp; Interpretasi Farmasis</h2>
+          <span class="font-mono text-[11px] text-[#5E7387]">Qualitative Mechanistic Output</span>
         </div>
         <div class="p-6 space-y-5 bg-white">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-[13px]">
-            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><div class="text-[10px] font-mono text-[#64748B] uppercase">Kondisi Klinis</div><div id="sim-out-condition" class="font-bold text-[#243447] mt-1"></div></div>
-            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><div class="text-[10px] font-mono text-[#64748B] uppercase">Obat</div><div id="sim-out-drug" class="font-bold text-[#248F89] mt-1"></div></div>
-            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><div class="text-[10px] font-mono text-[#64748B] uppercase">Gen / Biomarker</div><div id="sim-out-gene" class="font-mono font-bold text-[#243447] mt-1"></div></div>
-            <div class="p-3.5 rounded-xl bg-[#E6F6F4] border border-[#B8E7E3]"><div class="text-[10px] font-mono text-[#155E5A] uppercase">Genotipe Dipilih</div><div id="sim-out-genotype" class="font-mono font-bold text-[#243447] mt-1"></div></div>
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]"><div class="text-[10px] font-mono text-[#5E7387] uppercase">Kondisi Klinis</div><div id="sim-out-condition" class="font-bold text-[#20364D] mt-1"></div></div>
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]"><div class="text-[10px] font-mono text-[#5E7387] uppercase">Obat</div><div id="sim-out-drug" class="font-bold text-[#318F89] mt-1"></div></div>
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]"><div class="text-[10px] font-mono text-[#5E7387] uppercase">Gen / Biomarker</div><div id="sim-out-gene" class="font-mono font-bold text-[#20364D] mt-1"></div></div>
+            <div class="p-3.5 rounded-xl bg-[#E8F6F5] border border-[#B9E2DF]"><div class="text-[10px] font-mono text-[#1D5E5A] uppercase">Genotipe Dipilih</div><div id="sim-out-genotype" class="font-mono font-bold text-[#20364D] mt-1"></div></div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-[13px]">
-            <div class="sci-editorial-block-teal py-1"><div class="text-[10.5px] font-mono font-bold text-[#243447] uppercase mb-1">Fenotipe / Status Biomarker</div><p id="sim-out-phenotype" class="text-[#248F89] font-bold"></p></div>
-            <div class="sci-editorial-block py-1"><div class="text-[10.5px] font-mono font-bold text-[#243447] uppercase mb-1">Fungsi Enzim / Protein</div><p id="sim-out-protein" class="text-[#33485E] leading-relaxed"></p></div>
-            <div class="sci-editorial-block py-1"><div class="text-[10.5px] font-mono font-bold text-[#243447] uppercase mb-1">Efek Metabolisme / Transpor / Imun</div><p id="sim-out-metabolism" class="text-[#33485E] leading-relaxed"></p></div>
-            <div class="sci-editorial-block-teal py-1"><div class="text-[10.5px] font-mono font-bold text-[#248F89] uppercase mb-1">Efek Paparan / Aktivasi Obat</div><p id="sim-out-exposure" class="text-[#33485E] leading-relaxed"></p></div>
-            <div class="sci-editorial-block-teal py-1"><div class="text-[10.5px] font-mono font-bold text-[#248F89] uppercase mb-1">Pengaruh Potensial Respons Terapi</div><p id="sim-out-response" class="text-[#33485E] leading-relaxed"></p></div>
+            <div class="sci-editorial-block-teal py-1"><div class="text-[10.5px] font-mono font-bold text-[#20364D] uppercase mb-1">Fenotipe / Status Biomarker</div><p id="sim-out-phenotype" class="text-[#318F89] font-bold"></p></div>
+            <div class="sci-editorial-block py-1"><div class="text-[10.5px] font-mono font-bold text-[#20364D] uppercase mb-1">Fungsi Enzim / Protein</div><p id="sim-out-protein" class="text-[#33485E] leading-relaxed"></p></div>
+            <div class="sci-editorial-block py-1"><div class="text-[10.5px] font-mono font-bold text-[#20364D] uppercase mb-1">Efek Metabolisme / Transpor / Imun</div><p id="sim-out-metabolism" class="text-[#33485E] leading-relaxed"></p></div>
+            <div class="sci-editorial-block-teal py-1"><div class="text-[10.5px] font-mono font-bold text-[#318F89] uppercase mb-1">Efek Paparan / Aktivasi Obat</div><p id="sim-out-exposure" class="text-[#33485E] leading-relaxed"></p></div>
+            <div class="sci-editorial-block-teal py-1"><div class="text-[10.5px] font-mono font-bold text-[#318F89] uppercase mb-1">Pengaruh Potensial Respons Terapi</div><p id="sim-out-response" class="text-[#33485E] leading-relaxed"></p></div>
             <div class="p-3.5 rounded-xl bg-[#FFF8F9] border border-[#F3C0CA]"><div class="text-[10.5px] font-mono font-bold text-[#B4233C] uppercase mb-1">Potensi Risiko ADR</div><p id="sim-out-adr" class="text-[#33485E] leading-relaxed"></p></div>
           </div>
 
@@ -130,14 +130,14 @@
               <div class="text-[11px] font-mono font-bold text-[#9A5B06] uppercase mb-1.5">Pertimbangan Pemantauan Klinis</div>
               <p id="sim-out-monitoring" class="text-[#33485E] leading-[1.7]"></p>
             </div>
-            <div class="p-5 rounded-xl bg-[#F4FBF9] border border-[#B8E7E3] border-l-4 border-l-[#248F89]">
-              <div class="text-[11px] font-mono font-bold text-[#155E5A] uppercase mb-1.5">Interpretasi Edukatif Farmasis</div>
+            <div class="p-5 rounded-xl bg-[#F4FBF9] border border-[#B9E2DF] border-l-4 border-l-[#318F89]">
+              <div class="text-[11px] font-mono font-bold text-[#1D5E5A] uppercase mb-1.5">Interpretasi Edukatif Farmasis</div>
               <p id="sim-out-interpretation" class="text-[#33485E] leading-[1.7]"></p>
             </div>
           </div>
 
           <div class="space-y-2 pt-3 border-t border-[#EDF2F7]">
-            <div class="text-[11px] font-mono font-semibold text-[#64748B] uppercase">Referensi Ilmiah Pendukung</div>
+            <div class="text-[11px] font-mono font-semibold text-[#5E7387] uppercase">Referensi Ilmiah Pendukung</div>
             <div id="sim-out-references" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
@@ -147,28 +147,28 @@
       <section class="sci-card overflow-hidden">
         <div class="sci-section-header">
           <div>
-            <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#243447]">7. Perbandingan Dua Profil Pasien Hipotetis (Side-by-Side)</h2>
-            <p class="text-xs text-[#64748B] mt-0.5">Membandingkan dua profil genetik pada kondisi klinis dan obat yang sama secara kualitatif.</p>
+            <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">7. Perbandingan Dua Profil Pasien Hipotetis (Side-by-Side)</h2>
+            <p class="text-xs text-[#5E7387] mt-0.5">Membandingkan dua profil genetik pada kondisi klinis dan obat yang sama secara kualitatif.</p>
           </div>
         </div>
         <div class="p-6 space-y-5 bg-white">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13px]">
             <div>
-              <label for="sim-compare-a" class="block font-semibold text-[#248F89] mb-1.5">Profil Pasien Hipotetis A</label>
-              <select id="sim-compare-a" onchange="handleSimCompareChange()" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E2E8F0] text-[#243447] focus:outline-none focus:border-[#248F89]"></select>
+              <label for="sim-compare-a" class="block font-semibold text-[#318F89] mb-1.5">Profil Pasien Hipotetis A</label>
+              <select id="sim-compare-a" onchange="handleSimCompareChange()" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] text-[#20364D] focus:outline-none focus:border-[#318F89]"></select>
             </div>
             <div>
               <label for="sim-compare-b" class="block font-semibold text-[#B4233C] mb-1.5">Profil Pasien Hipotetis B</label>
-              <select id="sim-compare-b" onchange="handleSimCompareChange()" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E2E8F0] text-[#243447] focus:outline-none focus:border-[#248F89]"></select>
+              <select id="sim-compare-b" onchange="handleSimCompareChange()" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] text-[#20364D] focus:outline-none focus:border-[#318F89]"></select>
             </div>
           </div>
 
-          <div class="overflow-x-auto custom-scroll rounded-xl border border-[#E2E8F0]">
+          <div class="overflow-x-auto custom-scroll rounded-xl border border-[#E1ECEB]">
             <table class="w-full text-left text-[13px] border-collapse">
-              <thead class="bg-[#F8FAFC] text-[#64748B] font-mono uppercase text-[10.5px] border-b border-[#E2E8F0]">
+              <thead class="bg-[#F8FAFC] text-[#5E7387] font-mono uppercase text-[10.5px] border-b border-[#E1ECEB]">
                 <tr>
                   <th class="py-3 px-4 font-semibold">Parameter Perbandingan</th>
-                  <th class="py-3 px-4 font-semibold text-[#248F89]">Pasien Hipotetis A</th>
+                  <th class="py-3 px-4 font-semibold text-[#318F89]">Pasien Hipotetis A</th>
                   <th class="py-3 px-4 font-semibold text-[#B4233C]">Pasien Hipotetis B</th>
                 </tr>
               </thead>

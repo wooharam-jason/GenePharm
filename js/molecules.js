@@ -43,19 +43,19 @@ function draw2DChemicalCanvas(moleculeType) {
     ctx.translate(w / 2, h / 2);
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(-148, -54, 296, 108);
-    ctx.strokeStyle = '#248F89';
+    ctx.strokeStyle = '#318F89';
     ctx.lineWidth = 1.8;
     ctx.setLineDash([5, 4]);
     ctx.strokeRect(-148, -54, 296, 108);
     ctx.setLineDash([]);
-    ctx.fillStyle = '#243447';
+    ctx.fillStyle = '#20364D';
     ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('OBAT BIOLOGIS (ENZIM REKOMBINAN)', 0, -20);
     ctx.fillStyle = '#33485E';
     ctx.font = '11px "Inter", sans-serif';
     ctx.fillText('Tetramer Urat Oksidase (~34 kDa/subunit)', 0, 4);
-    ctx.fillStyle = '#248F89';
+    ctx.fillStyle = '#318F89';
     ctx.font = '10px "JetBrains Mono", monospace';
     ctx.fillText('Struktur Rangka 2D Molekul Kecil: Not Applicable', 0, 28);
     ctx.restore();
@@ -78,16 +78,16 @@ function draw2DChemicalCanvas(moleculeType) {
   ctx.textBaseline = 'middle';
 
   const colors = {
-    C: '#243447',
+    C: '#20364D',
     N: '#0284C7',
     O: '#C81E3A',
     S: '#B45309',
-    F: '#248F89',
-    Cl: '#248F89',
-    H: '#64748B'
+    F: '#318F89',
+    Cl: '#318F89',
+    H: '#5E7387'
   };
 
-  function drawBond(x1, y1, x2, y2, isDouble = false, color = '#243447') {
+  function drawBond(x1, y1, x2, y2, isDouble = false, color = '#20364D') {
     ctx.strokeStyle = color;
     if (!isDouble) {
       ctx.beginPath();
