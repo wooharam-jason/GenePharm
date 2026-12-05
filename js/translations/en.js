@@ -601,6 +601,24 @@ window.GENEPHARM_I18N_EN = {
   "toast.pubchemSearching": "Searching \"{drug}\" on PubChem PUG REST API...",
   "toast.pubchemAutofillOk": "Retrieved from PubChem (CID {cid} — {title}). Please review values before saving.",
   "toast.pubchemAutofillToast": "Molecular data for {title} retrieved from PubChem.",
-  "toast.customSaved": "User-added entry saved (labeled Not Yet Verified)."
+  "toast.customSaved": "User-added entry saved (labeled Not Yet Verified).",
+
+  // UX Micro-Interactions & Progressive Disclosure
+  "ux.readMore": "Read more",
+  "ux.showLess": "Show less",
+  "ux.collapseSection": "Collapse section",
+  "ux.expandSection": "Expand section",
+  "ux.backToTop": "Back to top",
+  "ux.copySmiles": "Copy SMILES",
+  "ux.copied": "Copied",
+  "ux.smilesCopied": "SMILES copied to clipboard.",
+  "ux.sortLabel": "Sort:",
+  "ux.sortDefault": "Curated Order",
+  "ux.sortAZ": "Condition (A–Z)",
+  "ux.sortGene": "Gene (A–Z)",
+  "ux.sortCategory": "Category",
+  "ux.showAllRefs": "Show all {count} references",
+  "ux.showFewerRefs": "Show fewer references",
+  "ux.quizProgress": "Progress: {cur} / {total}"
 };
 

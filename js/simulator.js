@@ -1814,7 +1814,7 @@ function renderSimulatorGenotypeCards(geneObj) {
           : 'bg-[#C83349]';
     return `
       <button type="button" onclick="selectSimGenotype('${escapeHtml(g.id)}')"
-        class="text-left p-4 rounded-xl border transition-all ${active ? 'bg-[#E8F6F5] border-[#318F89] ring-2 ring-[#318F89]/20 shadow-xs' : 'bg-[#F8FAFC] border-[#E1ECEB] hover:bg-white hover:border-[#318F89]/60'}">
+        class="gp-card-lift text-left p-4 rounded-xl border transition-all ${active ? 'bg-[#E8F6F5] border-[#318F89] ring-2 ring-[#318F89]/20 shadow-xs' : 'bg-[#F8FAFC] border-[#E1ECEB] hover:bg-white hover:border-[#318F89]/60'}">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <span class="font-mono font-bold text-xs text-[#20364D]">${escapeHtml(g.label)}</span>
           <span class="w-2.5 h-2.5 rounded-full shrink-0 ${dotClass}"></span>
@@ -1860,7 +1860,7 @@ function renderSimulatorResults() {
            </div>`
         : '';
       return `
-        <div class="flex-1 min-w-0 p-4 rounded-xl border ${badgeColor[step.status] || badgeColor.normal} transition-all">
+        <div class="gp-card-lift flex-1 min-w-0 p-4 rounded-xl border ${badgeColor[step.status] || badgeColor.normal} transition-all">
           <div class="flex items-center justify-between gap-1.5 mb-1.5">
             <span class="text-[10px] font-mono uppercase font-semibold opacity-85">${escapeHtml(stepLabel)}</span>
             <span class="w-2 h-2 rounded-full shrink-0 ${dotColor[step.status] || dotColor.normal}"></span>
@@ -1896,6 +1896,12 @@ function renderSimulatorResults() {
         ${r.pmid && r.pmid !== 'Not Applicable' ? `<span class="font-mono text-[10.5px] text-[#5E7387]">PMID: ${escapeHtml(r.pmid)}</span>` : ''}
       </a>
     `).join('');
+  }
+
+  if (window.GenePharmUX) {
+    if (flowEl) window.GenePharmUX.triggerSwapFade(flowEl);
+    const simWs = document.getElementById('sim-active-workspace');
+    if (simWs) window.GenePharmUX.applyReadMore(simWs);
   }
 }
 

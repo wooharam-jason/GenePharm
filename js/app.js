@@ -9,6 +9,8 @@ const STORAGE_KEY = 'genepharm_master_db_v2';
 let masterDiseases = [];
 let activeDiseaseId = "clopidogrel-resistance";
 let activeCategory = "ALL";
+let activeSort = "default";
+let showAllSourcesRows = false;
 let cpicChartInstance = null;
 let lastPubChemResult = null;
 let lastLiveApiPayload = { diseaseId: null, pub: null, ot: null, cpic: null };
@@ -467,6 +469,46 @@ function setCategoryFilter(category) {
   renderDiseaseList();
 }
 
+function setDiseaseSort(sortMode) {
+  activeSort = sortMode || 'default';
+  renderDiseaseList();
+  const listEl = document.getElementById('disease-list-container');
+  if (listEl && window.GenePharmUX) window.GenePharmUX.triggerSwapFade(listEl);
+}
+
+function copyActiveSmiles() {
+  const smilesEl = document.getElementById('param-smiles');
+  const btn = document.getElementById('copy-smiles-btn');
+  const val = (smilesEl ? smilesEl.textContent : '').trim();
+  if (!val || val === '-' || val === 'Data Not Available' || val === 'Not Applicable') return;
+
+  const onSuccess = () => {
+    if (btn) {
+      const span = btn.querySelector('span');
+      if (span) span.textContent = _t('ux.copied');
+      btn.classList.add('bg-[#E8F6F5]', 'border-[#318F89]', 'text-[#1D5E5A]');
+      setTimeout(() => {
+        if (span) span.textContent = _t('ux.copySmiles');
+        btn.classList.remove('bg-[#E8F6F5]', 'border-[#318F89]', 'text-[#1D5E5A]');
+      }, 1800);
+    }
+    showToast(_t('ux.smilesCopied'), 'success');
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).then(onSuccess).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = val;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); onSuccess(); } catch (_) {}
+    ta.remove();
+  }
+}
+
 function renderDiseaseList() {
   const container = document.getElementById('disease-list-container');
   if (!container) return;
@@ -486,6 +528,14 @@ function renderDiseaseList() {
     const matchesQuery = searchable.toLowerCase().includes(rawQuery) || normalizeForSearch(searchable).includes(normQuery);
     return matchesCategory && matchesQuery;
   });
+
+  if (activeSort === 'az') {
+    filtered.sort((a, b) => (_locDisease(a).name || '').localeCompare(_locDisease(b).name || ''));
+  } else if (activeSort === 'gene') {
+    filtered.sort((a, b) => (a.geneSymbol || '').localeCompare(b.geneSymbol || ''));
+  } else if (activeSort === 'category') {
+    filtered.sort((a, b) => _locCategory(a.category).localeCompare(_locCategory(b.category)) || (_locDisease(a).name || '').localeCompare(_locDisease(b).name || ''));
+  }
 
   const badgeCount = document.getElementById('disease-badge-count');
   if (badgeCount) badgeCount.textContent = _t('db.entryCount', { count: filtered.length });
@@ -650,7 +700,7 @@ function selectDisease(id, shouldScrollOnMobile = true, isLangRefresh = false) {
     phenoContainer.innerHTML = disease.phenotypes.map(p => {
       const tone = mapSemanticCardTone(p.badge, `${p.name} ${p.risk}`);
       return `
-        <div class="p-4 rounded-xl border flex flex-col justify-between gap-2.5 ${tone.card}">
+        <div class="gp-card-lift p-4 rounded-xl border flex flex-col justify-between gap-2.5 ${tone.card}">
           <div>
             <div class="flex items-center justify-between gap-1.5 mb-2">
               <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold uppercase ${tone.pill}">${escapeHtml(p.score)}</span>
@@ -781,7 +831,7 @@ function selectDisease(id, shouldScrollOnMobile = true, isLangRefresh = false) {
     cpicGrid.innerHTML = disease.cpicRecs.map(rec => {
       const tone = mapSemanticCardTone(rec.badgeColor, `${rec.action} ${rec.phenotype}`);
       return `
-        <div class="p-4 sm:p-5 rounded-xl border flex flex-col justify-between gap-2 ${tone.card}">
+        <div class="gp-card-lift p-4 sm:p-5 rounded-xl border flex flex-col justify-between gap-2 ${tone.card}">
           <div>
             <span class="inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold uppercase tracking-wide mb-2.5 ${tone.pill}">${escapeHtml(rec.action)}</span>
             <h5 class="text-[13.5px] font-bold text-[#20364D] mb-1.5 font-heading leading-snug">${escapeHtml(rec.phenotype)}</h5>
@@ -822,6 +872,22 @@ function selectDisease(id, shouldScrollOnMobile = true, isLangRefresh = false) {
       url.searchParams.set('id', id);
       window.history.replaceState({}, '', url);
     } catch (_) {}
+  }
+
+  // Apply non-destructive Read More / Show Less for dense scientific prose & gentle swap animation
+  if (window.GenePharmUX) {
+    const rightPanel = document.getElementById('right-panel');
+    if (rightPanel) window.GenePharmUX.applyReadMore(rightPanel);
+    if (!isLangRefresh) {
+      window.GenePharmUX.triggerSwapFade(document.getElementById('sec-overview'));
+    }
+  }
+
+  // Toggle Copy SMILES button availability for biologic drugs without SMILES
+  const copySmilesBtn = document.getElementById('copy-smiles-btn');
+  if (copySmilesBtn) {
+    const hasSmiles = Boolean(params.smiles && params.smiles !== 'Data Not Available' && params.smiles !== 'Not Applicable');
+    copySmilesBtn.classList.toggle('hidden', !hasSmiles);
   }
 
   if (shouldScrollOnMobile && !isLangRefresh && window.innerWidth < 1024) {
@@ -1383,7 +1449,8 @@ function renderConsolidatedSourcesView() {
     });
   });
 
-  refBody.innerHTML = rows.map(r => `
+  const visibleRows = showAllSourcesRows ? rows : rows.slice(0, 8);
+  refBody.innerHTML = visibleRows.map(r => `
     <tr class="hover:bg-[#F8FAFC] transition">
       <td class="py-3 px-4 text-[#20364D] font-medium">${escapeHtml(r.condition)}</td>
       <td class="py-3 px-4 font-mono font-semibold text-[#318F89] whitespace-nowrap">${escapeHtml(r.gene)}</td>
@@ -1398,6 +1465,28 @@ function renderConsolidatedSourcesView() {
       </td>
     </tr>
   `).join('');
+
+  const toggleWrap = document.getElementById('sources-toggle-wrap');
+  if (toggleWrap) {
+    if (rows.length > 8) {
+      toggleWrap.classList.remove('hidden');
+      toggleWrap.innerHTML = `
+        <button type="button" onclick="toggleAllSourcesReferences()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E8F6F5] hover:bg-[#D5EFEA] border border-[#B9E2DF] text-xs font-mono font-semibold text-[#1D5E5A] transition">
+          <span>${escapeHtml(showAllSourcesRows ? _t('ux.showFewerRefs') : _t('ux.showAllRefs', { count: rows.length }))}</span>
+          <svg class="gp-chevron w-3.5 h-3.5 ${showAllSourcesRows ? 'is-rotated' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      `;
+    } else {
+      toggleWrap.classList.add('hidden');
+    }
+  }
+}
+
+function toggleAllSourcesReferences() {
+  showAllSourcesRows = !showAllSourcesRows;
+  renderConsolidatedSourcesView();
+  const refBody = document.getElementById('sources-all-references-tbody');
+  if (refBody && window.GenePharmUX) window.GenePharmUX.triggerSwapFade(refBody);
 }
 
 async function testAllApisConnectivity() {

@@ -507,21 +507,33 @@
     if (fallbackEl) fallbackEl.classList.add('hidden');
     canvas.classList.remove('hidden');
 
-    // Animation loop (auto-pauses on hidden tab for optimal performance)
+    // Animation loop (auto-pauses on hidden tab OR when hero scrolls out of viewport)
     const clock = new THREE.Clock();
     let rafId = null;
     let tabHidden = document.hidden;
+    let heroInView = true;
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver((entries) => {
+        heroInView = entries[0] ? entries[0].isIntersecting : true;
+        if (heroInView && !tabHidden) clock.getDelta();
+      }, { threshold: 0.02 });
+      io.observe(container);
+    }
+
     document.addEventListener('visibilitychange', () => {
       tabHidden = document.hidden;
-      if (!tabHidden) clock.getDelta();
+      if (!tabHidden && heroInView) clock.getDelta();
     });
 
+    let elapsed = 0;
     function animate() {
       rafId = requestAnimationFrame(animate);
-      if (tabHidden) return;
+      if (tabHidden || !heroInView) return;
 
       const dt = Math.min(clock.getDelta(), 0.05);
-      const t = clock.getElapsedTime();
+      elapsed += dt;
+      const t = elapsed;
 
       if (!reducedMotion) {
         // Continuous graceful DNA helix rotation
@@ -580,6 +592,7 @@
     if (fallbackEl) fallbackEl.classList.add('hidden');
     canvas.classList.remove('hidden');
 
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let phase = 0;
     function draw() {
       const w = container.clientWidth || window.innerWidth || 1200;
@@ -632,8 +645,10 @@
         ctx.fill();
       }
       ctx.restore();
-      phase += 0.012;
-      requestAnimationFrame(draw);
+      if (!reducedMotion) {
+        phase += 0.012;
+        requestAnimationFrame(draw);
+      }
     }
     draw();
   }
