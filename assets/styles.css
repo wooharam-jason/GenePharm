@@ -777,13 +777,16 @@ button:not(:disabled):active {
   pointer-events: auto;
 }
 
-/* Greeting Speech Bubble (Glassmorphism, matches reference top-right bubble) */
+/* Greeting Speech Bubble (Glassmorphism, floats above Geno without taking layout height) */
 .geno-speech-bubble {
-  position: relative;
-  max-width: 245px;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: 248px;
   padding: 0.72rem 2rem 0.72rem 0.95rem;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(185, 226, 223, 0.95);
@@ -1070,14 +1073,17 @@ button:not(:disabled):active {
   object-fit: contain;
 }
 
-/* Glassmorphism Interactive Assistant Panel */
+/* Glassmorphism Interactive AI Assistant Panel (Anchored cleanly beside Geno — never clips top!) */
 .geno-panel {
-  width: min(372px, calc(100vw - 24px));
-  max-height: min(530px, calc(100vh - 138px));
+  position: absolute;
+  right: calc(100% + 14px);
+  bottom: 0;
+  width: min(400px, calc(100vw - 190px));
+  max-height: min(540px, calc(100vh - 106px));
   display: flex;
   flex-direction: column;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(185, 226, 223, 0.95);
@@ -1085,17 +1091,24 @@ button:not(:disabled):active {
   overflow: hidden;
   transform-origin: bottom right;
   opacity: 0;
-  transform: translateY(12px) scale(0.94);
+  transform: translateX(10px) scale(0.95);
   pointer-events: none;
   visibility: hidden;
   transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
               visibility 0.24s ease;
+}
+
+.geno-panel.is-expanded {
+  width: min(540px, calc(100vw - 190px));
+  max-height: min(620px, calc(100vh - 96px));
 }
 
 .geno-panel.is-open {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateX(0) scale(1);
   pointer-events: auto;
   visibility: visible;
 }
@@ -1141,12 +1154,11 @@ button:not(:disabled):active {
 }
 
 .geno-msg {
-  max-width: 90%;
-  padding: 0.68rem 0.88rem;
+  max-width: 94%;
+  padding: 0.72rem 0.92rem;
   border-radius: 16px;
   font-size: 12.5px;
-  line-height: 1.56;
-  white-space: pre-line;
+  line-height: 1.58;
   animation: genoMsgIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -1160,10 +1172,157 @@ button:not(:disabled):active {
 
 .geno-msg-user {
   align-self: flex-end;
+  white-space: pre-wrap;
   background: linear-gradient(135deg, #318F89 0%, #267570 100%);
   color: #FFFFFF;
   border-bottom-right-radius: 5px;
   box-shadow: 0 6px 14px -6px rgba(49, 143, 137, 0.45);
+}
+
+/* Crisp Markdown Styling Inside Geno AI Replies */
+.geno-md h3, .geno-md h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 800;
+  color: #20364D;
+  font-size: 13px;
+  margin: 0.55rem 0 0.28rem;
+}
+
+.geno-md h3:first-child, .geno-md h4:first-child {
+  margin-top: 0;
+}
+
+.geno-md p {
+  margin: 0.32rem 0;
+}
+
+.geno-md p:first-child {
+  margin-top: 0;
+}
+
+.geno-md p:last-child {
+  margin-bottom: 0;
+}
+
+.geno-md ul, .geno-md ol {
+  margin: 0.35rem 0 0.4rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.geno-md ul {
+  list-style-type: disc;
+}
+
+.geno-md ol {
+  list-style-type: decimal;
+}
+
+.geno-md code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 0.08rem 0.34rem;
+  border-radius: 6px;
+  background: #E8F6F5;
+  color: #1D5E5A;
+  border: 1px solid #C7E6E3;
+}
+
+.geno-md blockquote {
+  margin: 0.45rem 0;
+  padding: 0.42rem 0.65rem;
+  border-left: 3px solid #318F89;
+  background: rgba(232, 246, 245, 0.6);
+  border-radius: 0 8px 8px 0;
+  color: #33485E;
+  font-size: 11.5px;
+}
+
+.geno-md-table-wrap {
+  overflow-x: auto;
+  margin: 0.45rem 0;
+  border-radius: 10px;
+  border: 1px solid #D4E6E4;
+}
+
+.geno-md table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.2px;
+  background: #FFFFFF;
+}
+
+.geno-md th {
+  background: #EAF4FA;
+  color: #20364D;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.38rem 0.5rem;
+  border-bottom: 1px solid #CFE4F2;
+}
+
+.geno-md td {
+  padding: 0.36rem 0.5rem;
+  border-bottom: 1px solid #EDF2F7;
+  color: #33485E;
+  vertical-align: top;
+}
+
+.geno-stream-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: #318F89;
+  animation: genoCursorBlink 0.75s ease-in-out infinite;
+}
+
+@keyframes genoCursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+.geno-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.48rem;
+  padding-top: 0.42rem;
+  border-top: 1px solid rgba(199, 230, 227, 0.7);
+}
+
+.geno-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: #5E7387;
+  background: #FFFFFF;
+  border: 1px solid #D9EAE8;
+  cursor: pointer;
+}
+
+.geno-action-btn:hover {
+  color: #1D5E5A;
+  border-color: #318F89;
+  background: #E8F6F5;
+}
+
+.geno-citations-box {
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #D9EAE8;
+  font-size: 10.5px;
 }
 
 .geno-typing-dot {
@@ -1267,6 +1426,21 @@ button:not(:disabled):active {
   .geno-dock {
     right: 0.85rem;
     bottom: 0.85rem;
+  }
+  .geno-panel,
+  .geno-panel.is-expanded {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+    max-height: calc(100vh - 96px);
+    z-index: 55;
+    transform-origin: bottom center;
+    transform: translateY(12px) scale(0.96);
+  }
+  .geno-panel.is-open {
+    transform: translateY(0) scale(1);
   }
   .geno-mascot-btn {
     width: 73px;
