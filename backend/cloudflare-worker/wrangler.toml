@@ -1,0 +1,9 @@
+name = "genepharm-geno-ai"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GENO_AI_PROVIDER = "gemini"
+GENO_AI_MODEL = "gemini-2.5-flash"
+GENO_ALLOWED_ORIGINS = "https://wooharam-jason.github.io"
+
