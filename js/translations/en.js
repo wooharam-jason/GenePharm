@@ -684,6 +684,12 @@ window.GENEPHARM_I18N_EN = {
   "geno.react.knowledge": "Ready to test your skills? Try the 24-question Quiz or 10 Clinical Cases!",
   "geno.react.about": "You can test live PubChem, Open Targets, and CPIC API connectivity here!",
   "geno.react.diseaseSelected": "Now viewing {gene} · {drug}! Want to simulate this pair?",
-  "geno.react.simChanged": "Pathway updated for {gene} ({geno})!"
+  "geno.react.simChanged": "Pathway updated for {gene} ({geno})!",
+  "geno.fb.label": "Rate reply:",
+  "geno.fb.helpful": "Helpful",
+  "geno.fb.inaccurate": "Inaccurate",
+  "geno.fb.irrelevant": "Irrelevant",
+  "geno.fb.incomplete": "Incomplete",
+  "geno.fb.thanks": "Feedback saved for expert review"
 };
 

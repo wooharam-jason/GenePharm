@@ -13,6 +13,9 @@
   const STORAGE_SOUND = 'genepharm_geno_sound';
   const SESSION_GREETED = 'genepharm_geno_greeted';
   const SESSION_HISTORY = 'genepharm_geno_history_v2';
+  const SESSION_ID_KEY = 'genepharm_geno_session_id_v2';
+  const SESSION_CHAT_LANG = 'genepharm_geno_chat_lang_v2';
+  const LOCAL_FEEDBACK_KEY = 'genepharm_geno_feedback_log_v1';
 
   // Compact curated index of all 20 monographs for offline fallback & instant navigation
   const CURATED_INDEX = [
@@ -49,7 +52,52 @@
   let isStreaming = false;
   let activeAbortCtrl = null;
   let backendStatus = { checked: false, online: false, aiConfigured: false, model: '' };
-  let conversation = []; // [{ role: 'user'|'assistant', content, citations?, dbLinks? }]
+  let conversation = []; // [{ role: 'user'|'assistant', content, citations?, dbLinks?, messageId?, intent?, feedbackRating? }]
+  let sessionId = '';
+  let chatLang = null; // Sticky per-conversation language ('id' | 'en' | null)
+
+  function setChatLang(lang) {
+    if (lang !== 'id' && lang !== 'en') return;
+    chatLang = lang;
+    try { sessionStorage.setItem(SESSION_CHAT_LANG, lang); } catch (_) {}
+  }
+
+  function getActiveChatLang() {
+    return chatLang || getLang();
+  }
+
+  // Translate chat-internal controls using the active conversation language (so starting in ID adapts all chat UI labels to ID!)
+  function gtChat(key, params) {
+    const lang = getActiveChatLang();
+    const dict = lang === 'id' ? window.GENEPHARM_I18N_ID : window.GENEPHARM_I18N_EN;
+    let str = (dict && dict[key]) || gt(key, params);
+    if (params && typeof str === 'string') {
+      Object.keys(params).forEach(p => {
+        str = str.replace(new RegExp(`\\{${p}\\}`, 'g'), String(params[p]));
+      });
+    }
+    return str;
+  }
+
+  function generateSessionId() {
+    return 'gp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function ensureSessionId() {
+    if (sessionId) return sessionId;
+    try {
+      const existing = sessionStorage.getItem(SESSION_ID_KEY);
+      if (existing && existing.trim()) {
+        sessionId = existing.trim();
+        return sessionId;
+      }
+      sessionId = generateSessionId();
+      sessionStorage.setItem(SESSION_ID_KEY, sessionId);
+    } catch (_) {
+      sessionId = generateSessionId();
+    }
+    return sessionId;
+  }
 
   function gt(key, params) {
     return typeof window.t === 'function' ? window.t(key, params) : key;
@@ -191,13 +239,16 @@
   }
 
   function loadPrefsAndHistory() {
+    ensureSessionId();
     try {
       isMinimized = localStorage.getItem(STORAGE_MINIMIZED) === '1';
       soundEnabled = localStorage.getItem(STORAGE_SOUND) === 'on';
+      const savedLang = sessionStorage.getItem(SESSION_CHAT_LANG);
+      if (savedLang === 'id' || savedLang === 'en') chatLang = savedLang;
       const savedHist = sessionStorage.getItem(SESSION_HISTORY);
       if (savedHist) {
         const parsed = JSON.parse(savedHist);
-        if (Array.isArray(parsed)) conversation = parsed.slice(-24);
+        if (Array.isArray(parsed)) conversation = parsed.slice(-30);
       }
     } catch (_) {
       conversation = [];
@@ -206,7 +257,7 @@
 
   function saveHistory() {
     try {
-      sessionStorage.setItem(SESSION_HISTORY, JSON.stringify(conversation.slice(-24)));
+      sessionStorage.setItem(SESSION_HISTORY, JSON.stringify(conversation.slice(-30)));
     } catch (_) {}
   }
 
@@ -388,8 +439,8 @@
     const done = () => {
       if (btnEl) {
         const sp = btnEl.querySelector('span');
-        if (sp) sp.textContent = gt('geno.copiedReply');
-        setTimeout(() => { if (sp) sp.textContent = gt('geno.copyReply'); }, 1600);
+        if (sp) sp.textContent = gtChat('geno.copiedReply');
+        setTimeout(() => { if (sp) sp.textContent = gtChat('geno.copyReply'); }, 1600);
       }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -414,7 +465,7 @@
       const dbA = document.createElement('a');
       dbA.href = safeUrl(item.database_url);
       dbA.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#318F89] hover:bg-[#267570] text-white text-[10.5px] font-semibold transition shadow-xs';
-      dbA.textContent = `${item.label} (${gt('geno.openInDb')}) →`;
+      dbA.textContent = `${item.label} (${gtChat('geno.openInDb')}) →`;
       if (detectCurrentPage() === 'database' && typeof window.selectDisease === 'function' && item.disease_id) {
         dbA.addEventListener('click', (e) => {
           e.preventDefault();
@@ -427,7 +478,7 @@
         const simA = document.createElement('a');
         simA.href = safeUrl(item.simulator_url);
         simA.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF4FA] hover:bg-[#DCEEF8] text-[#20364D] border border-[#CFE4F2] text-[10.5px] font-semibold transition';
-        simA.textContent = `${gt('geno.openInSim')} →`;
+        simA.textContent = `${gtChat('geno.openInSim')} →`;
         row.appendChild(simA);
       }
     });
@@ -440,19 +491,22 @@
     details.className = 'geno-citations-box';
     const summary = document.createElement('summary');
     summary.className = 'cursor-pointer font-mono font-semibold text-[#1D5E5A] flex items-center justify-between select-none';
-    summary.innerHTML = `<span>${esc(gt('geno.sourcesTitle', { count: citations.length }))}</span><span class="text-[#5E7387]">▾</span>`;
+    summary.innerHTML = `<span>${esc(gtChat('geno.sourcesTitle', { count: citations.length }))}</span><span class="text-[#5E7387]">▾</span>`;
     details.appendChild(summary);
 
     const ul = document.createElement('ul');
     ul.className = 'mt-1.5 space-y-1 text-[10.5px] text-[#33485E]';
     citations.forEach(c => {
       const li = document.createElement('li');
-      const pmid = c.pmid && c.pmid !== 'Not Applicable' && c.pmid !== 'Data Not Available' ? ` · PMID: ${c.pmid}` : '';
+      const org = c.organization ? `${c.organization} — ` : '';
       const yr = c.year ? ` (${c.year})` : '';
+      const pmid = c.pmid && c.pmid !== 'Not Applicable' && c.pmid !== 'Data Not Available' ? ` · PMID: ${c.pmid}` : '';
+      const doi = c.doi && c.doi !== 'Not Applicable' && c.doi !== 'Data Not Available' ? ` · DOI: ${c.doi}` : '';
+      const label = `${org}${c.title}${yr}${pmid}${doi}`;
       if (c.url) {
-        li.innerHTML = `<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer" class="text-[#20364D] hover:text-[#318F89] hover:underline font-medium">${esc(c.title)}${esc(yr)}${esc(pmid)} ↗</a>`;
+        li.innerHTML = `<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer" class="text-[#20364D] hover:text-[#318F89] hover:underline font-medium">${esc(label)} ↗</a>`;
       } else {
-        li.textContent = `${c.title}${yr}${pmid}`;
+        li.textContent = label;
       }
       ul.appendChild(li);
     });
@@ -460,7 +514,53 @@
     return details;
   }
 
-  function createBotBubbleElement(msg, isLastAssistant) {
+  async function submitFeedback(msgIndex, rating) {
+    const msg = conversation[msgIndex];
+    if (!msg || msg.role !== 'assistant') return;
+    msg.feedbackRating = rating;
+    saveHistory();
+
+    // Find preceding user question for evaluation context
+    let userQ = '';
+    for (let i = msgIndex - 1; i >= 0; i--) {
+      if (conversation[i] && conversation[i].role === 'user') {
+        userQ = conversation[i].content || '';
+        break;
+      }
+    }
+
+    const payload = {
+      rating,
+      sessionId: ensureSessionId(),
+      messageId: msg.messageId || `local-${msgIndex}`,
+      userQuestion: userQ.slice(0, 400),
+      assistantExcerpt: (msg.content || '').slice(0, 400),
+      intent: msg.intent || '',
+      lang: getLang()
+    };
+
+    // Always record a lightweight local evaluation record (never alters verified KB data)
+    try {
+      const existing = JSON.parse(localStorage.getItem(LOCAL_FEEDBACK_KEY) || '[]');
+      existing.push({ ...payload, timestamp: new Date().toISOString() });
+      localStorage.setItem(LOCAL_FEEDBACK_KEY, JSON.stringify(existing.slice(-60)));
+    } catch (_) {}
+
+    const base = getApiBaseUrl();
+    if (base !== null) {
+      try {
+        await fetch(`${base}/api/geno/feedback`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
+    }
+
+    renderConversationUI();
+  }
+
+  function createBotBubbleElement(msg, isLastAssistant, msgIndex = -1) {
     const wrap = document.createElement('div');
     wrap.className = 'geno-msg geno-msg-bot';
 
@@ -482,7 +582,7 @@
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = 'geno-action-btn';
-      copyBtn.innerHTML = `<span>${esc(gt('geno.copyReply'))}</span>`;
+      copyBtn.innerHTML = `<span>${esc(gtChat('geno.copyReply'))}</span>`;
       copyBtn.addEventListener('click', () => copyTextToClipboard(msg.content, copyBtn));
       actions.appendChild(copyBtn);
 
@@ -490,12 +590,48 @@
         const regenBtn = document.createElement('button');
         regenBtn.type = 'button';
         regenBtn.className = 'geno-action-btn';
-        regenBtn.innerHTML = `<span>${esc(gt('geno.regenerate'))}</span>`;
+        regenBtn.innerHTML = `<span>${esc(gtChat('geno.regenerate'))}</span>`;
         regenBtn.addEventListener('click', () => regenerateLastReply());
         actions.appendChild(regenBtn);
       }
 
       wrap.appendChild(actions);
+
+      // Safe User Feedback Evaluation Row (helpful / inaccurate / irrelevant / incomplete)
+      if (msgIndex >= 0 && msg.intent !== 'casual_greeting') {
+        const fbRow = document.createElement('div');
+        fbRow.className = 'geno-feedback-row';
+
+        const lbl = document.createElement('span');
+        lbl.className = 'geno-fb-label';
+        lbl.textContent = gtChat('geno.fb.label');
+        fbRow.appendChild(lbl);
+
+        const options = [
+          { code: 'helpful', key: 'geno.fb.helpful', neg: false },
+          { code: 'inaccurate', key: 'geno.fb.inaccurate', neg: true },
+          { code: 'irrelevant', key: 'geno.fb.irrelevant', neg: true },
+          { code: 'incomplete', key: 'geno.fb.incomplete', neg: true }
+        ];
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const selected = msg.feedbackRating === opt.code;
+          btn.className = `geno-fb-btn${selected ? ' is-selected' : ''}${selected && opt.neg ? ' is-negative' : ''}`;
+          btn.textContent = gtChat(opt.key);
+          btn.setAttribute('aria-pressed', String(selected));
+          btn.addEventListener('click', () => submitFeedback(msgIndex, opt.code));
+          fbRow.appendChild(btn);
+        });
+
+        if (msg.feedbackRating) {
+          const thanks = document.createElement('span');
+          thanks.className = 'geno-fb-thanks';
+          thanks.textContent = `✓ ${gtChat('geno.fb.thanks')}`;
+          fbRow.appendChild(thanks);
+        }
+        wrap.appendChild(fbRow);
+      }
     }
 
     return wrap;
@@ -530,7 +666,7 @@
     msgBox.innerHTML = '';
 
     // Welcome bubble at top
-    msgBox.appendChild(createBotBubbleElement({ content: gt('geno.chatGreeting'), isGreeting: true }, false));
+    msgBox.appendChild(createBotBubbleElement({ content: gtChat('geno.chatGreeting'), isGreeting: true }, false));
 
     if (conversation.length === 0) {
       msgBox.appendChild(renderSuggestedQuestionsBox());
@@ -546,7 +682,7 @@
           u.textContent = msg.content;
           msgBox.appendChild(u);
         } else {
-          msgBox.appendChild(createBotBubbleElement(msg, idx === lastAsstIdx));
+          msgBox.appendChild(createBotBubbleElement(msg, idx === lastAsstIdx, idx));
         }
       });
     }
@@ -571,14 +707,84 @@
     updateStreamingControls();
   }
 
-  function buildOfflineFallbackReply(userText) {
-    const q = userText.toLowerCase();
-    const matches = CURATED_INDEX.filter(item =>
-      item.gene.toLowerCase().includes(q) ||
-      item.drug.toLowerCase().includes(q) ||
-      item.keywords.includes(q) ||
-      q.split(/\s+/).some(tok => tok.length >= 3 && item.keywords.includes(tok))
+  function detectClientLang(text) {
+    const raw = String(text || '').trim();
+    if (/\b(?:bahasa\s+indonesia|pakai\s+bindo|pake\s+bindo|in\s+indonesian)\b/i.test(raw)) return 'id';
+    if (/\b(?:in\s+english|speak\s+english|pakai\s+bahasa\s+inggris)\b/i.test(raw)) return 'en';
+
+    const words = (raw.toLowerCase().match(/[a-z]+/g) || []);
+    const idSet = new Set([
+      'apa', 'apakah', 'kenapa', 'knp', 'mengapa', 'bagaimana', 'gimana', 'gmn', 'bedanya', 'perbedaan',
+      'hai', 'halo', 'hallo', 'pagi', 'siang', 'sore', 'malam', 'selamat', 'obat', 'dosis', 'pasien',
+      'fungsinya', 'fungsi', 'aktivitasnya', 'hubungannya', 'dampaknya', 'makasih', 'terima', 'kasih',
+      'jelaskan', 'jelasin', 'tolong', 'bisa', 'kalau', 'kalo', 'jika', 'yang', 'yg', 'dan', 'atau',
+      'dengan', 'dgn', 'untuk', 'utk', 'dari', 'pada', 'dalam', 'adalah', 'itu', 'ini', 'saja', 'aja',
+      'boleh', 'tanya', 'dong', 'sih', 'nih', 'ya', 'iya', 'nggak', 'gak', 'ga', 'tidak', 'cara', 'kerja',
+      'buat', 'tentang', 'lanjut', 'terus', 'contohnya', 'maksudnya', 'efek', 'samping', 'risiko',
+      'miopati', 'trombosit', 'agregasi', 'dipengaruhi', 'memengaruhi', 'menurun', 'meningkat',
+      'farmakogenomik', 'farmakologi', 'metabolisme', 'fenotipe', 'genotipe', 'pedoman', 'aku', 'saya', 'kamu'
+    ]);
+    const enStrictSet = new Set([
+      'what', 'why', 'how', 'when', 'where', 'which', 'who', 'explain', 'compare', 'difference', 'between',
+      'does', 'do', 'can', 'could', 'should', 'would', 'is', 'are', 'the', 'and', 'with', 'for', 'from',
+      'about', 'this', 'that', 'its', 'hello', 'hi', 'hey', 'thanks', 'thank', 'please', 'tell', 'give', 'show'
+    ]);
+    const idHits = words.filter(w => idSet.has(w) || (w.length >= 5 && w.endsWith('nya'))).length;
+    const enHits = words.filter(w => enStrictSet.has(w)).length;
+
+    if (chatLang === 'id') {
+      if (enHits >= 2 && idHits === 0) return 'en';
+      return 'id';
+    }
+    if (chatLang === 'en') {
+      if (idHits >= 2 && enHits === 0) return 'id';
+      return 'en';
+    }
+    if (idHits > enHits && idHits >= 1) return 'id';
+    if (enHits > idHits && enHits >= 1) return 'en';
+    if (idHits >= 1) return 'id';
+    return getLang();
+  }
+
+  function buildOfflineFallbackReply(userText, historyForApi = []) {
+    const raw = String(userText || '').trim();
+    const lang = detectClientLang(raw);
+    const isId = lang === 'id';
+
+    // Friendly natural greeting handling even offline
+    if (/^(?:hai|halo|hello|hi|hey|selamat\s+(?:pagi|siang|sore|malam)|good\s+(?:morning|afternoon|evening)|makasih|terima\s+kasih|thanks|thank\s+you)(?:\s+geno)?[\s!.,?🧬]*$/i.test(raw)) {
+      return {
+        content: isId
+          ? 'Hai! Aku **Geno** 🧬, asisten lab GenePharm kamu. Senang bertemu denganmu! Ada topik gen, obat, atau fitur GenePharm yang ingin kita jelajahi hari ini?'
+          : 'Hi there! I\'m **Geno** 🧬, your GenePharm lab assistant. Great to see you! Which gene, drug, or GenePharm feature would you like to explore today?',
+        dbLinks: [],
+        citations: [],
+        intent: 'casual_greeting'
+      };
+    }
+
+    // Carry forward topic from recent conversation turns so follow-ups still resolve cleanly offline
+    let searchHay = raw.toLowerCase();
+    const directMatches = CURATED_INDEX.filter(item =>
+      item.gene.toLowerCase().includes(searchHay) ||
+      item.drug.toLowerCase().includes(searchHay) ||
+      searchHay.split(/\s+/).some(tok => tok.length >= 3 && item.keywords.includes(tok))
     );
+    let matches = directMatches;
+    if (matches.length === 0 && Array.isArray(historyForApi) && historyForApi.length > 0) {
+      for (let i = historyForApi.length - 1; i >= 0; i--) {
+        if (historyForApi[i].role !== 'user') continue;
+        const prev = String(historyForApi[i].content || '').toLowerCase();
+        const prevMatches = CURATED_INDEX.filter(item =>
+          prev.split(/\s+/).some(tok => tok.length >= 3 && item.keywords.includes(tok))
+        );
+        if (prevMatches.length > 0) {
+          matches = prevMatches;
+          break;
+        }
+      }
+    }
+
     const dbLinks = matches.slice(0, 3).map(m => ({
       disease_id: m.id,
       gene: m.gene,
@@ -589,22 +795,45 @@
     }));
 
     if (matches.length > 0) {
+      // If DEFAULT_CPIC_DISEASES is loaded on the current page, provide a grounded snippet from it!
+      if (Array.isArray(window.DEFAULT_CPIC_DISEASES)) {
+        const entry = window.DEFAULT_CPIC_DISEASES.find(d => d.id === matches[0].id);
+        if (entry) {
+          const loc = (!isId && window.GenePharmI18n && typeof window.GenePharmI18n.localizeDisease === 'function')
+            ? window.GenePharmI18n.localizeDisease(entry)
+            : entry;
+          const refs = (loc.references || []).slice(0, 2);
+          return {
+            content: (isId
+              ? `### ${loc.geneSymbol} · ${loc.drugName}\n\n**Fungsi Normal Gen:** ${loc.normalGeneFunction}\n\n**Pengaruh Genetik:** ${loc.geneticInfluenceOnDrug}\n\n> ${gt('geno.errOffline')}`
+              : `### ${loc.geneSymbol} · ${loc.drugName}\n\n**Normal Gene Function:** ${loc.normalGeneFunction}\n\n**Genetic Influence:** ${loc.geneticInfluenceOnDrug}\n\n> ${gt('geno.errOffline')}`),
+            dbLinks,
+            citations: refs,
+            intent: 'gene_drug_interaction'
+          };
+        }
+      }
       return {
         content: `${gt('geno.reply.matchFound', { count: matches.length })}\n\n> ${gt('geno.errOffline')}`,
         dbLinks,
-        citations: []
+        citations: [],
+        intent: 'gene_drug_interaction'
       };
     }
-    if (/\b(sim|simulator|simulasi|pasien|patient|pathway)\b/i.test(q)) {
-      return { content: `${gt('geno.reply.simulator')}\n\n> ${gt('geno.errOffline')}`, dbLinks: [], citations: [] };
+
+    if (/\b(sim|simulator|simulasi|pasien|patient|pathway)\b/i.test(searchHay)) {
+      return { content: `${gt('geno.reply.simulator')}\n\n> ${gt('geno.errOffline')}`, dbLinks: [], citations: [], intent: 'platform_database' };
     }
-    if (/\b(quiz|kuis|case|kasus|learn|knowledge|cpic|snp|metabolizer|farmakogenomik|pharmacogenomics)\b/i.test(q)) {
-      return { content: `${gt('geno.reply.learn')}\n\n> ${gt('geno.errOffline')}`, dbLinks: [], citations: [] };
+    if (/\b(quiz|kuis|case|kasus|learn|knowledge|cpic|snp|metabolizer|farmakogenomik|pharmacogenomics)\b/i.test(searchHay)) {
+      return { content: `${gt('geno.reply.learn')}\n\n> ${gt('geno.errOffline')}`, dbLinks: [], citations: [], intent: 'general_scientific' };
     }
     return {
-      content: `${gt('geno.reply.noMatch')}\n\n> ${gt('geno.errOffline')}`,
+      content: (isId
+        ? `Informasi untuk pertanyaan tersebut belum tersedia di panduan offline GenePharm saat ini, dan saya tidak akan mengarang rekomendasi klinis.\n\n> ${gt('geno.errOffline')}`
+        : `Information for that query is not currently available in GenePharm's offline guide, and I will not fabricate clinical recommendations.\n\n> ${gt('geno.errOffline')}`),
       dbLinks: [],
-      citations: []
+      citations: [],
+      intent: 'out_of_kb'
     };
   }
 
@@ -615,7 +844,9 @@
     playSoftTone('click');
     triggerBounce('is-clicked', 380);
 
-    const historyForApi = conversation.slice(-12).map(m => ({ role: m.role, content: m.content }));
+    const historyForApi = conversation.slice(-16).map(m => ({ role: m.role, content: m.content }));
+    const inferredLang = detectClientLang(text);
+    setChatLang(inferredLang);
     if (!isRegenerate) {
       conversation.push({ role: 'user', content: text });
       saveHistory();
@@ -631,10 +862,16 @@
 
     const baseUrl = getApiBaseUrl();
     if (baseUrl === null) {
-      // Static GitHub Pages without external backend URL configured yet
-      await new Promise(r => setTimeout(r, 260));
-      const fb = buildOfflineFallbackReply(text);
-      conversation.push({ role: 'assistant', content: fb.content, dbLinks: fb.dbLinks, citations: fb.citations });
+      await new Promise(r => setTimeout(r, 240));
+      const fb = buildOfflineFallbackReply(text, historyForApi);
+      conversation.push({
+        role: 'assistant',
+        content: fb.content,
+        dbLinks: fb.dbLinks,
+        citations: fb.citations,
+        intent: fb.intent || '',
+        messageId: 'offline-' + Date.now().toString(36)
+      });
       saveHistory();
       renderConversationUI();
       return;
@@ -650,6 +887,8 @@
     let fullText = '';
     let metaCitations = [];
     let metaDbLinks = [];
+    let metaMessageId = '';
+    let metaIntent = '';
     let streamErrored = false;
 
     try {
@@ -659,7 +898,9 @@
         body: JSON.stringify({
           message: text,
           history: historyForApi,
+          sessionId: ensureSessionId(),
           lang: getLang(),
+          conversationLang: chatLang,
           page: detectCurrentPage()
         }),
         signal: activeAbortCtrl.signal
@@ -705,6 +946,11 @@
           if (currentEvent === 'meta') {
             metaCitations = parsed.citations || [];
             metaDbLinks = parsed.dbLinks || [];
+            metaMessageId = parsed.messageId || '';
+            metaIntent = parsed.intent || '';
+            if (parsed.detectedLang === 'id' || parsed.detectedLang === 'en') {
+              setChatLang(parsed.detectedLang);
+            }
             backendStatus.aiConfigured = Boolean(parsed.aiConfigured);
             backendStatus.model = parsed.model || '';
             updateStatusBadge();
@@ -724,7 +970,9 @@
           role: 'assistant',
           content: fullText.trim(),
           citations: metaCitations,
-          dbLinks: metaDbLinks
+          dbLinks: metaDbLinks,
+          messageId: metaMessageId,
+          intent: metaIntent
         });
         saveHistory();
         renderConversationUI();
@@ -738,14 +986,16 @@
           role: 'assistant',
           content: fullText.trim(),
           citations: metaCitations,
-          dbLinks: metaDbLinks
+          dbLinks: metaDbLinks,
+          messageId: metaMessageId,
+          intent: metaIntent
         });
         saveHistory();
         renderConversationUI();
       } else if (!wasAbort) {
         backendStatus.online = false;
         updateStatusBadge();
-        const fb = buildOfflineFallbackReply(text);
+        const fb = buildOfflineFallbackReply(text, historyForApi);
         const errNote = err && err.message && !String(err.message).startsWith('HTTP') && !String(err.message).includes('Failed to fetch')
           ? `> **Error**: ${err.message}`
           : fb.content;
@@ -753,7 +1003,8 @@
           role: 'assistant',
           content: errNote,
           dbLinks: fb.dbLinks,
-          citations: fb.citations
+          citations: fb.citations,
+          intent: fb.intent || ''
         });
         saveHistory();
         renderConversationUI();
@@ -781,10 +1032,25 @@
 
   function startNewConversation() {
     stopStreaming();
+    const oldSession = sessionId;
     conversation = [];
+    chatLang = null;
+    sessionId = generateSessionId();
+    try {
+      sessionStorage.setItem(SESSION_ID_KEY, sessionId);
+      sessionStorage.removeItem(SESSION_CHAT_LANG);
+    } catch (_) {}
     saveHistory();
     renderConversationUI();
     playSoftTone('click');
+    const base = getApiBaseUrl();
+    if (base !== null && oldSession) {
+      fetch(`${base}/api/geno/session/reset`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId: oldSession })
+      }).catch(() => {});
+    }
   }
 
   function renderQuickActionChips() {
