@@ -50,21 +50,29 @@ def _stream_gemini(cfg, system_prompt, rag_context, history, user_message, timeo
     url = f"{cfg['base_url']}/models/{cfg['model']}:streamGenerateContent?alt=sse&key={cfg['api_key']}"
 
     contents = []
-    for msg in (history or [])[-12:]:
+    for msg in (history or [])[-16:]:
         role = "model" if msg.get("role") == "assistant" else "user"
         text = (msg.get("content") or "").strip()
-        if text:
+        if not text:
+            continue
+        # Merge consecutive same-role messages to keep Gemini turn alternation valid
+        if contents and contents[-1]["role"] == role:
+            contents[-1]["parts"][0]["text"] += "\n\n" + text[:2500]
+        else:
             contents.append({"role": role, "parts": [{"text": text[:3500]}]})
 
     enriched_user = f"{rag_context}\n\n[USER QUESTION]\n{user_message}"
-    contents.append({"role": "user", "parts": [{"text": enriched_user}]})
+    if contents and contents[-1]["role"] == "user":
+        contents[-1]["parts"][0]["text"] += "\n\n" + enriched_user
+    else:
+        contents.append({"role": "user", "parts": [{"text": enriched_user}]})
 
     payload = {
         "systemInstruction": {"parts": [{"text": system_prompt}]},
         "contents": contents,
         "generationConfig": {
-            "temperature": float(os.environ.get("GENO_TEMPERATURE", "0.35")),
-            "maxOutputTokens": int(os.environ.get("GENO_MAX_TOKENS", "1400")),
+            "temperature": float(os.environ.get("GENO_TEMPERATURE", "0.3")),
+            "maxOutputTokens": int(os.environ.get("GENO_MAX_TOKENS", "1600")),
             "topP": 0.9
         }
     }
@@ -119,7 +127,7 @@ def _stream_openai_compatible(cfg, system_prompt, rag_context, history, user_mes
     url = f"{cfg['base_url']}/chat/completions"
 
     messages = [{"role": "system", "content": system_prompt}]
-    for msg in (history or [])[-12:]:
+    for msg in (history or [])[-16:]:
         role = "assistant" if msg.get("role") == "assistant" else "user"
         text = (msg.get("content") or "").strip()
         if text:
@@ -129,8 +137,8 @@ def _stream_openai_compatible(cfg, system_prompt, rag_context, history, user_mes
     payload = {
         "model": cfg["model"],
         "messages": messages,
-        "temperature": float(os.environ.get("GENO_TEMPERATURE", "0.35")),
-        "max_tokens": int(os.environ.get("GENO_MAX_TOKENS", "1400")),
+        "temperature": float(os.environ.get("GENO_TEMPERATURE", "0.3")),
+        "max_tokens": int(os.environ.get("GENO_MAX_TOKENS", "1600")),
         "stream": True
     }
     headers = {

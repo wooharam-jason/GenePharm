@@ -1310,6 +1310,59 @@ button:not(:disabled):active {
   cursor: pointer;
 }
 
+.geno-feedback-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+  margin-top: 0.36rem;
+}
+
+.geno-fb-label {
+  font-size: 9.8px;
+  font-family: 'JetBrains Mono', monospace;
+  color: #7C90A3;
+  margin-right: 0.12rem;
+}
+
+.geno-fb-btn {
+  padding: 0.14rem 0.44rem;
+  border-radius: 9999px;
+  font-size: 9.8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: #5E7387;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #DCEBE9;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.geno-fb-btn:hover {
+  color: #1D5E5A;
+  border-color: #318F89;
+  background: #E8F6F5;
+}
+
+.geno-fb-btn.is-selected {
+  color: #FFFFFF;
+  background: #318F89;
+  border-color: #318F89;
+}
+
+.geno-fb-btn.is-selected.is-negative {
+  color: #FFFFFF;
+  background: #B45309;
+  border-color: #B45309;
+}
+
+.geno-fb-thanks {
+  font-size: 9.8px;
+  font-family: 'JetBrains Mono', monospace;
+  color: #1D5E5A;
+  margin-left: 0.2rem;
+}
+
 .geno-action-btn:hover {
   color: #1D5E5A;
   border-color: #318F89;

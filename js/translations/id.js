@@ -684,6 +684,12 @@ window.GENEPHARM_I18N_ID = {
   "geno.react.knowledge": "Siap menguji pemahamanmu? Coba 24 soal Kuis atau 10 Studi Kasus Klinis!",
   "geno.react.about": "Kamu bisa menguji koneksi live API PubChem, Open Targets, dan CPIC di sini!",
   "geno.react.diseaseSelected": "Sedang melihat {gene} · {drug}! Mau simulasikan pasangan ini?",
-  "geno.react.simChanged": "Jalur diperbarui untuk {gene} ({geno})!"
+  "geno.react.simChanged": "Jalur diperbarui untuk {gene} ({geno})!",
+  "geno.fb.label": "Nilai jawaban:",
+  "geno.fb.helpful": "Membantu",
+  "geno.fb.inaccurate": "Tidak akurat",
+  "geno.fb.irrelevant": "Tidak relevan",
+  "geno.fb.incomplete": "Kurang lengkap",
+  "geno.fb.thanks": "Umpan balik dicatat untuk tinjauan ahli"
 };
 

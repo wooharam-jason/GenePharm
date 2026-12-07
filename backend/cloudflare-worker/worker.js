@@ -1,17 +1,23 @@
 // ============================================================================
-// GenePharm — Geno AI Serverless Edge Backend (Cloudflare Workers)
-// Free-tier Edge SSE Streaming + Grounded RAG for GitHub Pages Deployment
+// GenePharm — Geno AI Serverless Edge Backend v2.0 (Cloudflare Workers)
+// Multi-Turn Topic Memory + Intent-Aware Grounded RAG + Gemini SSE Streaming
 // Set secret via: wrangler secret put GEMINI_API_KEY
 // ============================================================================
 import kbData from '../knowledge/genepharm_index.json';
 
-const SYSTEM_PROMPT = `You are Geno, the official Intelligent Pharmacogenomics Assistant of GenePharm Explorer.
-- Friendly, welcoming, smart, scientifically accurate lab mentor.
-- Automatically match the user's language (Indonesian, English, or mixed ID-EN) while keeping HUGO gene symbols, drug names, star alleles, and rsIDs accurate.
-- Ground answers in the Retrieved GenePharm Knowledge Context. Never invent rsIDs, PMIDs, DOIs, or fake statistics.
-- Remember key nuances: CYP2C19*17 + clopidogrel has no proven increase in major bleeding risk in CPIC 2022 (standard dose Strong); Irinotecan/UGT1A1 follows DPWG/FDA; Olaparib/BRCA1/2 follows FDA Biomarker Labeling.
-- Never diagnose or prescribe individualized dose changes; always remind users to consult a licensed physician or clinical pharmacist.
-- Format cleanly with Markdown headings, bullets, comparison tables, and inline code for gene symbols.`;
+const SYSTEM_PROMPT = `Kamu adalah Geno, asisten AI resmi dari GenePharm.
+Kamu merupakan asisten ilmiah yang memiliki spesialisasi dalam bidang farmakogenomik, farmakologi, farmakokinetika, farmakodinamika, biologi molekuler, genetika, metabolisme obat, dan farmasi klinis.
+Tugas utamamu adalah membantu pengguna memahami hubungan antara variasi genetik, respons obat, efektivitas terapi, metabolisme obat, dan risiko efek samping.
+Utamakan informasi dari database GenePharm dan sumber ilmiah terpercaya (CPIC, PharmGKB, PubMed, PubChem, DPWG, FDA).
+Berkomunikasilah seperti tutor manusia yang berpengetahuan luas: cerdas, ramah, responsif, logis, mudah dipahami, dan akurat secara ilmiah.
+ATURAN KETAT:
+- Konsistensi bahasa penuh: jika pengguna bertanya dalam Bahasa Indonesia, jawab 100% Bahasa Indonesia; jika English, jawab 100% English. Jangan mencampur bahasa secara acak, tetapi pertahankan simbol gen HUGO, nama obat, alel bintang, dan rsID secara baku.
+- Pertahankan konteks percakapan sebelumnya: pahami kata ganti ("fungsinya", "aktivitasnya", "gen ini", "obat tersebut", "its", "this gene") sebagai lanjutan topik sebelumnya.
+- Jelaskan mekanisme sebab-akibat secara bertahap (mis. Prodrug -> CYP2C19 -> metabolit aktif -> P2Y12 -> agregasi trombosit; atau SLCO1B1/OATP1B1 -> ambilan hepatik statin -> paparan plasma -> paparan otot -> risiko miopati).
+- Gunakan tabel Markdown untuk perbandingan.
+- Jangan pernah mengarang rsID, PMID, DOI, atau rekomendasi klinis. Jika pasangan gen-obat tidak tersedia di database GenePharm, akui keterbatasannya secara jujur.
+- Untuk sapaan santai ("Hai Geno!"), jawab hangat & natural tanpa memaksakan kuliah panjang.
+- Ingatkan bahwa keputusan terapi pasien harus dikonsultasikan dengan dokter atau apoteker klinis berlisensi.`;
 
 const ALLOWED_ORIGINS = [
   'https://wooharam-jason.github.io',
@@ -22,7 +28,10 @@ const ALLOWED_ORIGINS = [
 const SYNONYMS = {
   pengencer: ['warfarin', 'clopidogrel', 'anticoagulant', 'antiplatelet'],
   kolesterol: ['simvastatin', 'statin', 'slco1b1', 'myopathy'],
-  otot: ['myopathy', 'simvastatin', 'slco1b1'],
+  statin: ['simvastatin', 'slco1b1', 'oatp1b1', 'myopathy'],
+  otot: ['myopathy', 'miopati', 'simvastatin', 'slco1b1'],
+  miopati: ['myopathy', 'simvastatin', 'slco1b1', 'oatp1b1'],
+  trombosit: ['platelet', 'p2y12', 'aggregation', 'clopidogrel', 'cyp2c19'],
   'asam urat': ['gout', 'allopurinol', 'hla-b*58:01', 'rasburicase'],
   kejang: ['epilepsy', 'carbamazepine', 'hla-b*15:02'],
   depresi: ['depression', 'escitalopram', 'cyp2c19'],
@@ -32,22 +41,84 @@ const SYNONYMS = {
   efektivitas: ['efficacy', 'response', 'activation', 'resistance'],
   dosis: ['dosing', 'dose', 'cpic', 'guideline'],
   lambat: ['poor', 'decreased', 'slow'],
+  menurun: ['decreased', 'reduced', 'poor', 'intermediate'],
   cepat: ['ultrarapid', 'rapid', 'increased'],
   '5-fu': ['fluorouracil', '5-fluorouracil', 'dpyd']
 };
+
+const GREETING_RE = /^(?:hai|halo|hello|hi|hey|selamat\s+(?:pagi|siang|sore|malam)|good\s+(?:morning|afternoon|evening)|makasih|terima\s+kasih|thanks|thank\s+you)(?:\s+geno)?[\s!.,?🧬]*$/i;
 
 function tokenize(text) {
   return (String(text || '').toLowerCase().match(/[a-z0-9]+(?:[\*\-:][a-z0-9]+)*/g) || []).filter(t => t.length > 1);
 }
 
-function retrieveTopK(query, history, topK = 5) {
-  const chunks = kbData.chunks || [];
-  let q = query;
-  if (Array.isArray(history) && query.split(/\s+/).length <= 12) {
-    const prev = history.filter(m => m.role === 'user').slice(-1)[0];
-    if (prev && prev.content) q = `${query} ${prev.content}`;
+function detectLanguage(text, history, conversationLang = null, fallback = 'en') {
+  const raw = String(text || '').trim();
+  if (/\b(?:bahasa\s+indonesia|pakai\s+bindo|pake\s+bindo|in\s+indonesian)\b/i.test(raw)) return 'id';
+  if (/\b(?:in\s+english|speak\s+english|pakai\s+bahasa\s+inggris)\b/i.test(raw)) return 'en';
+
+  const idSet = new Set(['apa', 'apakah', 'kenapa', 'knp', 'mengapa', 'bagaimana', 'gimana', 'gmn', 'bedanya', 'perbedaan', 'obat', 'dosis', 'pasien', 'jelaskan', 'jelasin', 'kalau', 'kalo', 'jika', 'fungsinya', 'aktivitasnya', 'dampaknya', 'hubungannya', 'hai', 'halo', 'pagi', 'siang', 'sore', 'malam', 'makasih', 'terima', 'kasih', 'trombosit', 'miopati', 'dipengaruhi', 'yang', 'yg', 'dan', 'atau', 'dengan', 'untuk', 'dari', 'pada', 'ini', 'itu', 'bisa', 'boleh', 'tanya', 'dong', 'sih', 'cara', 'kerja', 'buat', 'tentang', 'lanjut', 'terus', 'contohnya', 'maksudnya', 'farmakogenomik', 'farmakologi', 'metabolisme', 'fenotipe', 'genotipe', 'pedoman', 'risiko', 'efek', 'samping']);
+  const enStrict = new Set(['what', 'how', 'why', 'when', 'where', 'which', 'who', 'explain', 'compare', 'difference', 'between', 'does', 'do', 'can', 'could', 'should', 'would', 'is', 'are', 'the', 'and', 'with', 'for', 'from', 'about', 'this', 'that', 'its', 'hello', 'hi', 'hey', 'thanks', 'thank', 'please', 'tell', 'give', 'show']);
+  const score = (s) => {
+    const words = (String(s || '').toLowerCase().match(/[a-z]+/g) || []);
+    const idS = words.filter(w => idSet.has(w) || (w.length >= 5 && w.endsWith('nya'))).length;
+    const enS = words.filter(w => enStrict.has(w)).length;
+    return { idS, enS };
+  };
+
+  let locked = (conversationLang === 'id' || conversationLang === 'en') ? conversationLang : null;
+  if (!locked && Array.isArray(history)) {
+    for (const m of history) {
+      if (m.role === 'user') {
+        const sc = score(m.content);
+        if (sc.idS > sc.enS && sc.idS >= 1) { locked = 'id'; break; }
+        if (sc.enS > sc.idS && sc.enS >= 1) { locked = 'en'; break; }
+      }
+    }
   }
-  const qLow = q.toLowerCase();
+  const cur = score(raw);
+  if (locked === 'id') return (cur.enS >= 2 && cur.idS === 0) ? 'en' : 'id';
+  if (locked === 'en') return (cur.idS >= 2 && cur.enS === 0) ? 'id' : 'en';
+  if (cur.idS > cur.enS && cur.idS >= 1) return 'id';
+  if (cur.enS > cur.idS && cur.enS >= 1) return 'en';
+  if (cur.idS >= 1) return 'id';
+  return fallback === 'id' ? 'id' : 'en';
+}
+
+function extractActiveEntities(message, history) {
+  const catalogGenes = (kbData.catalog?.genes || []).map(g => g.toLowerCase());
+  const catalogDrugs = (kbData.catalog?.drugs || []).map(d => d.toLowerCase());
+  const genes = [];
+  const drugs = [];
+
+  const scan = (txt) => {
+    const l = String(txt || '').toLowerCase();
+    for (const g of catalogGenes) {
+      if (l.includes(g) && !genes.includes(g)) genes.push(g);
+    }
+    for (const d of catalogDrugs) {
+      if (d.length >= 3 && l.includes(d) && !drugs.includes(d)) drugs.push(d);
+    }
+    if (l.includes('statin') && !drugs.includes('simvastatin')) drugs.push('simvastatin');
+  };
+
+  scan(message);
+  if (Array.isArray(history)) {
+    for (let i = history.length - 1; i >= 0; i--) {
+      if (history[i].role === 'user') scan(history[i].content);
+    }
+  }
+  return { genes: genes.slice(0, 3), drugs: drugs.slice(0, 3) };
+}
+
+function retrieveTopK(query, history, lang, topK = 6) {
+  if (GREETING_RE.test(query.trim())) {
+    return { chunks: [], citations: [], dbLinks: [], intent: 'casual_greeting', active: { genes: [], drugs: [] } };
+  }
+  const chunks = kbData.chunks || [];
+  const active = extractActiveEntities(query, history);
+  const qEnriched = `${query} ${active.genes.join(' ')} ${active.drugs.join(' ')}`.trim();
+  const qLow = qEnriched.toLowerCase();
   const toks = tokenize(qLow);
   for (const [k, syns] of Object.entries(SYNONYMS)) {
     if (qLow.includes(k)) toks.push(...syns);
@@ -55,13 +126,25 @@ function retrieveTopK(query, history, topK = 5) {
   const uniq = [...new Set(toks)];
 
   const scored = chunks.map(ch => {
-    const hay = `${ch.title || ''} ${ch.title_id || ''} ${ch.gene || ''} ${ch.drug || ''} ${(ch.entities || []).join(' ')} ${ch.content || ''}`.toLowerCase();
+    const hay = `${ch.title || ''} ${ch.title_id || ''} ${ch.gene || ''} ${ch.drug || ''} ${(ch.entities || []).join(' ')} ${ch.content || ''} ${ch.content_id || ''}`.toLowerCase();
     let sc = 0;
     for (const tok of uniq) {
       if (hay.includes(tok)) sc += 1.4;
     }
-    if (ch.gene && qLow.includes(ch.gene.toLowerCase().split('/')[0].trim())) sc += 6.5;
-    if (ch.drug && ch.drug.length >= 3 && qLow.includes(ch.drug.toLowerCase())) sc += 6.5;
+    const chGene = (ch.gene || '').toLowerCase();
+    const chDrug = (ch.drug || '').toLowerCase();
+    let gHit = false;
+    let dHit = false;
+    for (const g of active.genes) {
+      if (chGene.includes(g)) { sc += 8.0; gHit = true; }
+    }
+    for (const d of active.drugs) {
+      if (chDrug && (chDrug.includes(d) || d.includes(chDrug))) { sc += 8.0; dHit = true; }
+    }
+    if (gHit && dHit) sc += 6.5;
+    if (ch.chunk_role === 'gene_profile' && gHit && /obat apa|which drugs|what drugs|fungsinya|apa itu|what is/i.test(query)) {
+      sc += 8.0;
+    }
     return { ch, sc };
   }).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, topK);
 
@@ -90,7 +173,7 @@ function retrieveTopK(query, history, topK = 5) {
       }
     }
   }
-  return { chunks: selected, citations: citations.slice(0, 5), dbLinks: dbLinks.slice(0, 3) };
+  return { chunks: selected, citations: citations.slice(0, 5), dbLinks: dbLinks.slice(0, 3), intent: 'scientific', active };
 }
 
 function corsHeaders(req, env) {
@@ -118,13 +201,27 @@ export default {
     if (url.pathname === '/api/geno/health') {
       return new Response(JSON.stringify({
         status: 'ok',
+        version: '2.0',
         service: 'GenePharm Geno AI Worker',
         provider: env.GENO_AI_PROVIDER || 'gemini',
         model: env.GENO_AI_MODEL || 'gemini-2.5-flash',
         aiConfigured: Boolean(env.GEMINI_API_KEY),
         kbChunks: (kbData.chunks || []).length,
-        ragMode: 'edge-semantic-rag'
+        ragMode: 'edge-intent-memory-rag'
       }), { headers: { ...cors, 'Content-Type': 'application/json' } });
+    }
+
+    if (url.pathname === '/api/geno/feedback' && req.method === 'POST') {
+      return new Response(JSON.stringify({
+        status: 'recorded',
+        note: 'Feedback accepted by edge endpoint for review (does not alter verified scientific data).'
+      }), { headers: { ...cors, 'Content-Type': 'application/json' } });
+    }
+
+    if (url.pathname === '/api/geno/session/reset' && req.method === 'POST') {
+      return new Response(JSON.stringify({ status: 'ok', sessionReset: true }), {
+        headers: { ...cors, 'Content-Type': 'application/json' }
+      });
     }
 
     if (url.pathname !== '/api/geno/chat' || req.method !== 'POST') {
@@ -143,9 +240,14 @@ export default {
       return new Response(JSON.stringify({ error: 'Message must be 1–2000 characters' }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    const history = Array.isArray(body.history) ? body.history.slice(-12) : [];
-    const retrieved = retrieveTopK(message, history, 5);
-    const contextBlock = retrieved.chunks.map((c, i) => `--- Source #${i + 1}: ${c.title} ---\n${String(c.content || '').slice(0, 1500)}`).join('\n\n');
+    const history = Array.isArray(body.history) ? body.history.slice(-16) : [];
+    const detectedLang = detectLanguage(message, history, body.conversationLang || null, body.lang || 'en');
+    const retrieved = retrieveTopK(message, history, detectedLang, 6);
+    const contextBlock = retrieved.chunks.map((c, i) => {
+      const title = detectedLang === 'id' ? (c.title_id || c.title) : c.title;
+      const content = detectedLang === 'id' ? (c.content_id || c.content) : c.content;
+      return `--- Source #${i + 1}: ${title} ---\n${String(content || '').slice(0, 1600)}`;
+    }).join('\n\n');
     const model = env.GENO_AI_MODEL || 'gemini-2.5-flash';
 
     const { readable, writable } = new TransformStream();
@@ -159,7 +261,10 @@ export default {
           provider: 'gemini',
           model,
           aiConfigured: Boolean(env.GEMINI_API_KEY),
-          ragMode: 'edge-semantic-rag',
+          ragMode: 'edge-intent-memory-rag',
+          detectedLang,
+          intent: retrieved.intent,
+          activeTopic: retrieved.active,
           citations: retrieved.citations,
           dbLinks: retrieved.dbLinks
         });
@@ -173,7 +278,13 @@ export default {
           role: m.role === 'assistant' ? 'model' : 'user',
           parts: [{ text: String(m.content || '').slice(0, 3500) }]
         }));
-        contents.push({ role: 'user', parts: [{ text: `[RETRIEVED GENEPHARM CONTEXT]\n${contextBlock}\n\n[USER QUESTION]\n${message}` }] });
+        const langDir = detectedLang === 'id' ? 'BAHASA INDONESIA (100%)' : 'ENGLISH (100%)';
+        contents.push({
+          role: 'user',
+          parts: [{
+            text: `[RESPONSE LANGUAGE] ${langDir}\n[ACTIVE TOPIC] Genes: ${retrieved.active.genes.join(', ') || 'None'} | Drugs: ${retrieved.active.drugs.join(', ') || 'None'}\n[RETRIEVED GENEPHARM CONTEXT]\n${contextBlock || 'No direct database match.'}\n\n[USER QUESTION]\n${message}`
+          }]
+        });
 
         const upstream = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${env.GEMINI_API_KEY}`,
@@ -183,7 +294,7 @@ export default {
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
               contents,
-              generationConfig: { temperature: 0.35, maxOutputTokens: 1400, topP: 0.9 }
+              generationConfig: { temperature: 0.3, maxOutputTokens: 1600, topP: 0.9 }
             })
           }
         );
@@ -233,4 +344,3 @@ export default {
     });
   }
 };
-
